@@ -1,0 +1,80 @@
+name: Woodblock Alpha
+on:
+  push:
+    branches: [development]
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: woodblock-pages
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/development'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          node scripts/check.cjs
+          bash scripts/pages.sh test
+          bash scripts/request_test.sh
+          bash scripts/pages.sh build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: woodblock-development
+          path: development
+      - id: guard_development
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/pages.sh guard development
+      - uses: actions/deploy-pages@v4
+        with:
+          artifact_name: woodblock-development
+      - run: bash scripts/pages.sh check development
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: woodblock-staging
+          path: staging
+      - id: guard_staging
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/pages.sh guard staging
+      - uses: actions/deploy-pages@v4
+        with:
+          artifact_name: woodblock-staging
+      - run: bash scripts/pages.sh check staging
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: woodblock-production
+          path: production
+      - id: guard_production
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/pages.sh guard production
+      - uses: actions/deploy-pages@v4
+        # The mandatory live verification below resolves an interrupted upload response.
+        continue-on-error: true
+        with:
+          artifact_name: woodblock-production
+      - run: bash scripts/pages.sh check production
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - id: recovery
+        if: failure() && steps.guard_production.outcome == 'success'
+        run: bash scripts/pages.sh failed
+      - id: restore
+        if: failure() && steps.recovery.outputs.restore == 'true'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: woodblock-staging
+      - if: failure() && steps.restore.outcome == 'success'
+        run: bash scripts/pages.sh restored
