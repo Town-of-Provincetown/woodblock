@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="woodblock.svg">
+<link rel="stylesheet" href="styles.css">
+<script defer src="woodblock.js"></script>
+<title>Woodblock · Provincetown Public Code</title>
+<meta name="description" content="Explore open-source tools from the Town of Provincetown and learn how the Public Code pilot works.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="woodblock.svg" alt=""><span>Woodblock</span></a>
+<nav aria-label="Main">
+<a href="./" aria-current="page">Home</a>
+<details id="tools"><summary>Tools</summary><div class="menu"><a href="/tools/bigboard/" data-task="Track releases">Bigboard</a>
+<a href="/tools/harbormaster-forecast/" data-task="Explore wind and tides">Harbormaster Forecast</a>
+<a href="/data-catalog/" data-task="Find public datasets">Data Catalog</a>
+<a href="/lex/Lex.html" data-task="Look up a bylaw">Lex</a>
+<a href="/tools/bid-manager/" data-task="Follow Town bids">Bid Manager</a>
+<a href="/tools/water-level/" data-task="Check tides and surge">Water Level</a>
+<a href="/macmillan/" data-task="Explore the pier in 3D">MacMillan Pier</a>
+<a href="/design-system/" data-task="Try design patterns">Design System</a>
+<a href="https://pierkeeper.com/provincetown-ma" data-task="Manage moorings">PierKeeper</a></div></details>
+<a href="/tools/bigboard/">Status</a>
+<a href="about.html">About</a>
+</nav>
+<button id="search" hidden aria-label="Search tools"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span>Search</span><kbd>⌘ K</kbd></button>
+</div></header>
+<main class="wrap" id="main"><div class="welcome">
+<section class="mission"><div><h1>Public data.<br>Publicly owned and developed software.</h1><p>Woodblock is a collection of tools that enables people to access public data, view information, make decisions, and get work done. It is developed by the Town of Provincetown and released as open-source software as part of the Provincetown Public Code initiative.</p></div></section>
+<section class="squares" id="projects" aria-label="Woodblock tools"><a class="square" href="/tools/bigboard/"><img src="prints/bigboard.svg" alt=""><div><h2>Bigboard</h2><p>Track releases</p></div><span aria-hidden="true">↗</span></a>
+<a class="square" href="/tools/harbormaster-forecast/"><img src="prints/forecast.svg" alt=""><div><h2>Harbormaster Forecast</h2><p>Explore wind and tides</p></div><span aria-hidden="true">↗</span></a>
+<a class="square" href="/data-catalog/"><img src="prints/data-catalog.svg" alt=""><div><h2>Data Catalog</h2><p>Find public datasets</p></div><span aria-hidden="true">↗</span></a>
+<a class="square" href="/lex/Lex.html"><img src="prints/lex.svg" alt=""><div><h2>Lex</h2><p>Look up a bylaw</p></div><span aria-hidden="true">↗</span></a>
+<a class="square" href="/tools/bid-manager/"><img src="prints/bid-manager.svg" alt=""><div><h2>Bid Manager</h2><p>Follow Town bids</p></div><span aria-hidden="true">↗</span></a>
+<a class="square" href="/tools/water-level/"><img src="prints/water-level.svg" alt=""><div><h2>Water Level</h2><p>Check tides and surge</p></div><span aria-hidden="true">↗</span></a>
+<a class="square" href="/macmillan/"><img src="prints/macmillan.svg" alt=""><div><h2>MacMillan Pier</h2><p>Explore the pier in 3D</p></div><span aria-hidden="true">↗</span></a>
+<a class="square" href="/design-system/"><img src="prints/design-system.svg" alt=""><div><h2>Design System</h2><p>Try design patterns</p></div><span aria-hidden="true">↗</span></a>
+<a class="square" href="https://pierkeeper.com/provincetown-ma"><img src="prints/pierkeeper.svg" alt=""><div><h2>PierKeeper</h2><p>Manage moorings</p></div><span aria-hidden="true">↗</span></a></section>
+</div>
+<section class="feed"><div class="bar"><h2>Recent activity</h2><a href="/tools/bigboard/">View Bigboard ↗</a></div>
+<div id="activity"><p>Follow project updates on <a href="/tools/bigboard/">Bigboard</a>.</p></div></section></main>
+<footer class="wrap bar"><span>Woodblock · Town of Provincetown</span><a href="/tools/harbor-tools.html">Harbor tools and saved views ↗</a><a href="https://github.com/Town-of-Provincetown/woodblock">Source on GitHub ↗</a></footer>
+<dialog aria-labelledby="search-title">
+<div class="bar"><h2 id="search-title">Search tools</h2><form method="dialog"><button aria-label="Close search">✕</button></form></div>
+<input type="search" placeholder="Tool name or task" aria-label="Tool name or task" autofocus>
+<div id="results"></div></dialog>
+</body></html>

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="woodblock.svg">
+<link rel="stylesheet" href="styles.css">
+<script defer src="woodblock.js"></script>
+<title>Provincetown Public Code · About Woodblock</title>
+<meta name="description" content="Explore open-source tools from the Town of Provincetown and learn how the Public Code pilot works.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="woodblock.svg" alt=""><span>Woodblock</span></a>
+<nav aria-label="Main">
+<a href="./">Home</a>
+<details id="tools"><summary>Tools</summary><div class="menu"><a href="/tools/bigboard/" data-task="Track releases">Bigboard</a>
+<a href="/tools/harbormaster-forecast/" data-task="Explore wind and tides">Harbormaster Forecast</a>
+<a href="/data-catalog/" data-task="Find public datasets">Data Catalog</a>
+<a href="/lex/Lex.html" data-task="Look up a bylaw">Lex</a>
+<a href="/tools/bid-manager/" data-task="Follow Town bids">Bid Manager</a>
+<a href="/tools/water-level/" data-task="Check tides and surge">Water Level</a>
+<a href="/macmillan/" data-task="Explore the pier in 3D">MacMillan Pier</a>
+<a href="/design-system/" data-task="Try design patterns">Design System</a>
+<a href="https://pierkeeper.com/provincetown-ma" data-task="Manage moorings">PierKeeper</a></div></details>
+<a href="/tools/bigboard/">Status</a>
+<a href="about.html" aria-current="page">About</a>
+</nav>
+<button id="search" hidden aria-label="Search tools"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span>Search</span><kbd>⌘ K</kbd></button>
+</div></header>
+<main class="wrap" id="main"><div class="project">
+ <aside aria-label="On this page"><strong>On this page</strong>
+ <a href="#overview">About the project</a>
+ <a href="#principles">Pilot principles</a>
+ <a href="#example">A permit example</a>
+ <a href="#development">How we build</a>
+ <a href="#stewardship">Maintenance &amp; reuse</a>
+ </aside>
+ <article><section id="overview"><h1>Provincetown Public Code</h1>
+ <p>The Town of Provincetown builds open-source software so staff and residents can work with public data and other towns can adapt the tools.</p>
+ <p>Woodblock is a platform where the public and Town staff can find and use Provincetown’s public data. Its tools let you look up a bylaw, check harbor conditions or follow a Town bid.</p></section>
+ <section id="principles">
+        <small>How we build · For residents, staff and Town IT</small>
+        <h2>Public Code Pilot Principles</h2>
+        <p>
+          Keep public information and the rules for using it in shared Town collections. Build small
+          tools that draw from those collections. When a better tool comes along, we can switch
+          without losing the work behind it.
+        </p>
+        <div class="steps">
+          <div>
+            <small>01 / Data Catalog</small>
+            <h3>One home for public data</h3>
+            <p>
+              Bring every public dataset the Town holds into one structured collection. Give
+              parcels, permits, agendas and notices stable identifiers so people can follow the
+              connections. Publish the source, date and history of each version.
+            </p>
+          </div>
+          <div>
+            <small>02 / Lex</small>
+            <h3>Make the law drive the process</h3>
+            <p>
+              Collect the laws, bylaws and regulations that authorize Town action. Link each
+              practical requirement to the exact passage, effective date and reviewed
+              interpretation. When the text changes, show which forms and steps need review.
+            </p>
+          </div>
+          <div>
+            <small>03 / Independent tools</small>
+            <h3>Separate components, unified structure</h3>
+            <p>
+              A map, a permit form and a notification service should all read the same parcel record
+              through a documented connection. Each can change independently. Switching email
+              providers should leave the permit history intact.
+            </p>
+          </div>
+        </div>
+        <div class="case" id="example">
+          <small>Imagine a future Town service</small>
+          <h3>“We’d like to install a sign here. What comes next?”</h3>
+          <p>
+            Pick a location once. The same public information could answer three questions that now
+            take several searches.
+          </p>
+          <div class="steps">
+            <div>
+              <b>Who needs to know?</b>
+              <p>
+                The map finds nearby parcels. The applicable notice rule helps staff identify which
+                neighbors need notice and check the list before sending.
+              </p>
+            </div>
+            <div>
+              <b>Which approvals apply?</b>
+              <p>
+                Lex connects the site and sign type to the relevant provisions. The tool shows which
+                boards may need to review the proposal and links to their agendas.
+              </p>
+            </div>
+            <div>
+              <b>How do I apply?</b>
+              <p>
+                A permit tool puts the forms, supporting documents and review steps in order. Each
+                requirement links back to its source so applicants and staff can check it.
+              </p>
+            </div>
+          </div>
+        </div>
+        <h3 id="development">How do non-technical employees develop working software?</h3>
+        <p>
+          The same way many software teams do. They pair people who know the work and can describe
+          the problem in plain language with people who can build a solution.
+        </p>
+        <p>
+          Imagine a harbor employee saying, “When a boat owner corrects a renewal form, I need to
+          see what changed.” A user researcher watches how staff compare the forms today. A product
+          designer sketches a screen that highlights the differences. A software developer makes it
+          work.
+        </p>
+        <p>
+          In the pilot, staff can ask an AI assistant to draft a working version from that
+          description. A reviewer checks the code, and the employee tries a sample renewal to see
+          whether the change solves the problem.
+        </p>
+        <p>
+          Think of GitHub as the Town’s filing cabinet for software. Each project has a folder
+          called a repository. It holds the code, the instructions and a history of who changed what
+          and why.
+        </p>
+        <p>
+          In Tools, we keep three versions at separate web addresses so staff can try new ideas
+          while everyone else keeps working.
+        </p>
+        <div class="steps">
+          <div>
+            <small>01 / Development</small>
+            <h3>Try the idea</h3>
+            <p>
+              Experiment with ways to show the original and corrected answers using sample forms.
+            </p>
+          </div>
+          <div>
+            <small>02 / Staging</small>
+            <h3>Test the whole renewal</h3>
+            <p>
+              Try the change alongside the rest of the software. Check that staff can spot the
+              correction and finish the renewal.
+            </p>
+          </div>
+          <div>
+            <small>03 / Production</small>
+            <h3>Put it to work</h3>
+            <p>
+              This is the live version residents and staff use. Once the change goes live, harbor
+              staff can see corrections as they review renewals.
+            </p>
+          </div>
+        </div>
+        <p>
+          Automated checks test how each change works with the existing code and help prepare it for
+          release. Developers call this continuous integration and continuous delivery (CI/CD).
+          <a href="/tools/bigboard/">
+            Follow a change on Bigboard →
+          </a>
+        </p>
+        <details id="stewardship">
+          <summary>
+            <b>Maintenance</b>
+            <span>Share the knowledge to run each tool</span>
+          </summary>
+          <div>
+            <p>
+              Name a maintainer and backup. Have the backup install the software, run the checks and
+              restore a test copy from written instructions. Agree on support hours and when to
+              return to paper.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <b>Security &amp; compliance</b>
+            <span>Publish public records and protect restricted information</span>
+          </summary>
+          <div>
+            <p>
+              Make approved public data easy to search and download. Limit who can edit it and keep
+              restricted records, credentials and private contact details out of public releases.
+              Test access controls, use fictional examples and review privacy, retention,
+              accessibility and incident response with the responsible Town officials.
+            </p>
+            <a
+              href="https://github.com/Town-of-Provincetown/tools/tree/production/public-code-policy"
+            >
+              Read the employee policy discussion draft ↗
+            </a>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <b>Ownership &amp; reuse</b>
+            <span>What can another town copy?</span>
+          </summary>
+          <div>
+            <p>
+              The goal is for Provincetown to own the work it commissions and have the rights to
+              share and change it. Verify those rights in contracts and check each project’s
+              license. Where Apache 2.0 applies, others can use, modify and redistribute the
+              software under its terms, including preserving required notices and marking changed
+              files. It grants no access to Town records.
+            </p>
+            <a href="https://www.apache.org/licenses/LICENSE-2.0">Read Apache 2.0 ↗</a>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <b>Foundation for Public Code</b>
+            <span>How can towns work together?</span>
+          </summary>
+          <div>
+            <p>
+              The Foundation for Public Code’s standard offers a guide to writing software and
+              documenting the policies behind it so another community can understand, adapt and
+              maintain it.
+            </p>
+            <a href="https://standard.publiccode.net/">Explore the Standard for Public Code ↗</a>
+          </div>
+        </details>
+      </section></article></div></main>
+<footer class="wrap bar"><span>Woodblock · Town of Provincetown</span><a href="/tools/harbor-tools.html">Harbor tools and saved views ↗</a><a href="https://github.com/Town-of-Provincetown/woodblock">Source on GitHub ↗</a></footer>
+<dialog aria-labelledby="search-title">
+<div class="bar"><h2 id="search-title">Search tools</h2><form method="dialog"><button aria-label="Close search">✕</button></form></div>
+<input type="search" placeholder="Tool name or task" aria-label="Tool name or task" autofocus>
+<div id="results"></div></dialog>
+</body></html>
