@@ -25,6 +25,7 @@
       "properties": {
         "id": {"$ref": "#/$defs/id"},
         "name": {"$ref": "#/$defs/text"},
+        "template": {"enum": ["content","tool-home","workspace"]},
         "entry": {"type": "string", "pattern": "^\\./(?:[a-z0-9-]+/)*$", "default": "./"},
         "description": {"$ref": "#/$defs/text"},
         "keywords": {"type": "array", "items": {"$ref": "#/$defs/text"}}

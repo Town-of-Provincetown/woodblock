@@ -17,7 +17,8 @@ function filter() {
   selected = -1
   field.removeAttribute('aria-activedescendant')
   results.replaceChildren(...matches.map((a, i) => {
-    const option = a.cloneNode(true)
+    const option = a.cloneNode(false)
+    option.textContent = a.textContent
     option.id = 'result-' + i
     option.tabIndex = -1
     option.setAttribute('role', 'option')
@@ -91,40 +92,7 @@ document.addEventListener('keydown', e => {
   }
 })
 
-async function activity(container) {
-  const response = await fetch('https://raw.githubusercontent.com/Town-of-Provincetown/tools/bigboard-cache/snapshot.json',
-    {signal: AbortSignal.timeout(10000), credentials: 'omit'})
-  if (!response.ok) return
-  const data = await response.json()
-  if (data.version !== 1) return
-  const changes = []
-  for (const [repo, project] of Object.entries(data.repos)) {
-    if (!/^[a-z0-9-]+$/i.test(repo)) continue
-    for (const [id, item] of Object.entries(project.pulls || {})) {
-      const number = id.split('#')[1]
-      if (!/^\d+$/.test(number) || !item.title || !Date.parse(item.merged)) continue
-      changes.push({repo, number, title:item.title, date:new Date(item.merged)})
-    }
-  }
-  if (!changes.length) return
-  const dates = new Intl.DateTimeFormat('en-US', {dateStyle:'medium', timeStyle:'short', timeZone:'America/New_York'})
-  const rows = changes.sort((a,b) => b.date-a.date).slice(0,3).map(change => {
-    const a = document.createElement('a')
-    a.className = 'change'
-    a.href = 'https://github.com/Town-of-Provincetown/' + change.repo + '/pull/' + change.number
-    const name = document.createElement('strong')
-    name.textContent = change.repo + ' #' + change.number
-    const text = document.createElement('span')
-    text.textContent = change.title
-    const time = document.createElement('time')
-    time.dateTime = change.date.toISOString()
-    time.textContent = dates.format(change.date) + ' ET'
-    a.append(name, text, time)
-    return a
-  })
-  container.replaceChildren(...rows)
-}
-const feed = document.querySelector('#activity')
+const homePage = document.querySelector('.welcome')
 
 
 const tools = integrations.map(integrate)
@@ -157,7 +125,7 @@ for (const tool of tools) {
       const current = resolveRoute()
       if (current && current.direct.href !== active.direct.href) showRoute()
       else buildMenu(active)
-    } else if (!active && feed && resolveRoute()) showRoute()
+    } else if (!active && homePage && resolveRoute()) showRoute()
   }).catch(() => { /* Static catalog remains usable offline. */ })
 }
 updateSearch()
@@ -171,7 +139,7 @@ const brand = menu.querySelector('.brand')
 const originalBrand = brand.innerHTML
 const homeLabel = document.querySelector('.tool-name')
 const homeTitle = document.title
-const homeLink = menu.querySelector('a')
+const menuHomeLabel = menu.querySelector('.menu a span')
 const footer = document.querySelector('footer')
 function dismiss() {
   for (const el of trail.querySelectorAll('details')) el.open = false
@@ -220,7 +188,7 @@ function header(state) {
   const {tool,section} = state
   brand.classList.add('compact')
   brand.innerHTML = '<span class="word"><b><span>W</span></b><b><span>B</span></b></span>'
-  homeLink.textContent = 'WoodBlock Home'
+  menuHomeLabel.textContent = 'WoodBlock Home'
   const slash = () => {
     const s = document.createElement('span')
     s.className = 'slash'
@@ -289,6 +257,7 @@ function load(state) {
   progress.append('Loading ' + state.tool.name + '… ',anchor(state.direct,'Open directly ↗'))
   state.progress = progress
   src.searchParams.set('embed','woodblock')
+  src.searchParams.set('layout','v1')
   frame.src = src
   frame.onerror = () => fail(state)
   frame.onload = () => {
@@ -326,13 +295,14 @@ function showRoute() {
     document.body.classList.remove('embedded',last.tool.id,'review','explorer')
     clearTimeout(last.timer)
   }
+  main.dataset.template = next ? pageTemplate(next.section) : "home"
   active = next
   footer.hidden = !!next
   if (!next) {
     document.title = homeTitle
     brand.classList.remove('compact')
     brand.innerHTML = originalBrand
-    homeLink.textContent = 'Home'
+    menuHomeLabel.textContent = 'Home'
     trail.replaceChildren(menu,trail.querySelector('.slash'),homeLabel)
     main.replaceChildren(...homeNodes)
     if (last) menu.querySelector('summary').focus({preventScroll:true})
@@ -358,8 +328,23 @@ function showRoute() {
   }
   window.scrollTo(0,0)
 }
+// Keep the header mounted on return to the clean Home URL.
+menu.addEventListener('click', e => {
+  const link = e.target.closest('a')
+  if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  menu.open = false
+  if (!homePage || (link.href !== homeURL.href && link.href !== location.href)) return
+  e.preventDefault()
+  menu.querySelector('summary').focus({preventScroll:true})
+  if (link.href === homeURL.href && location.href !== link.href) {
+    history.pushState(null, '', link.href)
+    changeRoute()
+  }
+})
 function changeRoute() {
-  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  dismiss()
+  field.blur()
+  if (!document.documentElement.hasAttribute("data-still") && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const root = document.documentElement
     root.classList.toggle('section-change',!!active && active.tool === resolveRoute()?.tool)
     const transition = document.startViewTransition(showRoute)
@@ -401,7 +386,7 @@ window.addEventListener('message', e => {
     buildMenu(s)
   } else location.href = url
 })
-if (feed) {
+if (homePage) {
   const params = new URLSearchParams(location.search)
   const legacy = tools.find(t => t.id === params.get('tool'))
   if (legacy) {
@@ -409,6 +394,5 @@ if (feed) {
     history.replaceState(null,'',linkTo(legacy,validPath(path) ? path : ''))
   }
   showRoute()
-  activity(feed).catch(() => {})
   window.addEventListener('hashchange', changeRoute)
 }

@@ -5,7 +5,8 @@ const home = read('index.html'), about = read('about.html')
 for (const page of [home,about]) {
   assert(!/localhost|127\.0\.0\.1|Sample activity|data-logo|contenteditable|<iframe/i.test(page))
   for (const [, file] of page.matchAll(/(?:src|href)="([^"]+)"/g)) {
-    if (file.startsWith('#')) assert(page.includes('id="' + file.slice(1) + '"'))
+    if (file === '#/design-system') assert(read('registry.js').includes("id: 'design-system'"))
+    else if (file.startsWith('#')) assert(page.includes('id="' + file.slice(1) + '"'))
     else if (!/^(https:\/\/|\/|\.\/)/.test(file)) assert(fs.statSync('site/' + file).isFile())
   }
 }
@@ -17,6 +18,11 @@ for (const page of [home,about]) {
 }
 assert(about.includes('Public Code Pilot Principles'))
 assert(home.includes('woodblock.svg'))
+for (const page of [home,about]) {
+  assert(page.includes('/design-system/system.js') && page.includes('/design-system/shared.css'))
+  assert(!/identity-preview|account\.js|previewAccount/.test(page))
+}
+require('node:child_process').execFileSync(process.execPath, ['--check','site/templates.js'])
 require('node:child_process').execFileSync(process.execPath, ['--check', 'site/woodblock.js'])
 require('node:child_process').execFileSync(process.execPath, ['--check', 'site/registry.js'])
 assert(!/contentDocument|contentWindow\.document/.test(read('woodblock.js')))

@@ -5,10 +5,10 @@ const integrations = [
     id: 'design-system', name: 'Design System', root: '/design-system/',
     logo: 'prints/design-system.svg', saved: true,
     sections: [
-      ['home','Home'], ['motion','Color and Motion'], ['directions','Directions'],
+      ['home','Home'], ['templates','Templates','./templates/'], ['motion','Color and Motion'], ['directions','Directions'],
       ['studies','App Studies'], ['mix','Mix & Match'],
       ['explorer','Explorer','./explorer/'], ['review','Review App Screens','./review/']
-    ].map(([id,name,entry='./']) => ({id,name,entry}))
+    ].map(([id,name,entry='./']) => ({id,name,entry,template:['explorer','review','templates','mix'].includes(id)?'workspace':'content'}))
   }
 ]
 
@@ -43,6 +43,7 @@ async function enrich(tool) {
     if (typeof s.id !== 'string' || !/^[a-z][a-z0-9-]{0,47}$/.test(s.id) ||
         ids.has(s.id) || !text(s.name) || typeof entry !== 'string' ||
         !/^\.\/(?:[a-z0-9-]+\/)*$/.test(entry) ||
+        (s.template !== undefined && !['content','tool-home','workspace'].includes(s.template)) ||
         (s.description !== undefined && !text(s.description)) ||
         (s.keywords !== undefined && (!Array.isArray(s.keywords) || !s.keywords.every(text)))) {
       throw Error('Invalid section')

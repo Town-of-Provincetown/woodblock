@@ -26,9 +26,14 @@ const ds = home + '#/design-system'
  assert.equal(await p.locator('.square').count(),9)
  assert.equal(await p.locator('.square[href*="water-level"]').getAttribute('href'),'https://town-of-provincetown.github.io/tools/water-level/')
  const initial = await p.evaluate(()=>history.length)
+ assert.equal(await p.locator('main').getAttribute('data-template'),'home')
+ const padding = await p.locator('main').evaluate(el=>getComputedStyle(el).padding)
  await p.click('.square[href*="design-system"]')
  await f.locator('.workshop-home').waitFor()
  await wait('Home')
+ assert.equal(await p.locator('main').getAttribute('data-template'),'tool-home')
+ assert.equal(await p.locator('main').evaluate(el=>getComputedStyle(el).padding),padding)
+ assert.equal(await f.locator('body').evaluate(el=>getComputedStyle(el).padding),'0px')
  assert.equal(await p.evaluate(()=>history.length),initial+1)
  // Exercise Back immediately, before the header transition can finish.
  await f.locator('.workshop-home a[href="#motion"]').click()
@@ -75,7 +80,7 @@ const ds = home + '#/design-system'
  for(const prefix of ['development/','staging/','']){
    await p.goto(home+prefix+'#/design-system/explorer/reader')
    await f.getByRole('heading',{name:'Lex reader',exact:true}).waitFor()
-   assert.equal(await p.locator('iframe').getAttribute('src'),origin+'/design-system/'+prefix+'explorer/?embed=woodblock#reader')
+   assert.equal(await p.locator('iframe').getAttribute('src'),origin+'/design-system/'+prefix+'explorer/?embed=woodblock&layout=v1#reader')
  }
  assert.equal(errors.length,0)
  console.log('Navigation passed')

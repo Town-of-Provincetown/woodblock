@@ -1,0 +1,30 @@
+/* A single outer page box for native pages and embedded documents. */
+:root {
+  --page-gap:var(--wb-gap,32px);
+  --page-radius:var(--wb-radius,8px);
+  --page-x:clamp(16px,var(--wb-sides,4vw),96px);
+  --page-y:clamp(16px,min(var(--wb-vertical,3vw),8dvh),80px);
+}
+body > main[data-template] {
+  box-sizing:border-box;width:100%;max-width:none;margin:0;
+  padding:var(--page-y) var(--page-x);background:white;
+}
+body > footer.wrap {width:auto;margin:0 var(--page-x)}
+[data-template=home] [data-slot=home] {
+  display:grid;grid-template-columns:var(--wb-split,46%) minmax(0,1fr);
+  gap:var(--page-gap) 6%;margin:0;grid-template-rows:auto 1fr;
+}
+@media(min-width:951px){
+  [data-template=home] [data-slot=tools]{grid-area:1/2/3/3;grid-auto-rows:1fr}
+}
+@media(max-width:950px){
+  [data-template=home] [data-slot=home]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:min(24px,var(--page-gap))}
+}
+[data-template=content] .project {margin:0}
+[data-template=content] [data-slot=prose] p {max-width:var(--wb-measure,82ch)}
+[data-template] .embed-fallback {padding:0}
+[data-template] iframe {display:block;width:100%;height:100%}
+html[data-still] header *,html[data-still] header *::after {transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){
+  header *,header *::after {transition:none!important;animation:none!important}
+}
