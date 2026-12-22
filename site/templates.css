@@ -22,7 +22,9 @@ body > footer.wrap {width:auto;margin:0 var(--page-x)}
 }
 [data-template=content] .project {margin:0}
 [data-template=content] [data-slot=prose] p {max-width:var(--wb-measure,82ch)}
+body > main[data-template=full] {padding:0}
 [data-template] .embed-fallback {padding:0}
+[data-template=full] .embed-fallback {padding:var(--page-y) var(--page-x)}
 [data-template] iframe {display:block;width:100%;height:100%}
 html[data-still] header *,html[data-still] header *::after {transition:none!important;animation:none!important}
 @media(prefers-reduced-motion:reduce){

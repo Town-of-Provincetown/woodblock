@@ -1,17 +1,5 @@
-// Only enrolled tools may receive shell messages. Plain links in the HTML
-// remain the source of truth for standalone destinations and search tasks.
-const integrations = [
-  {
-    id: 'design-system', name: 'Design System', root: '/design-system/',
-    logo: 'prints/design-system.svg', saved: true,
-    sections: [
-      ['home','Home'], ['templates','Templates','./templates/'], ['motion','Color and Motion'], ['directions','Directions'],
-      ['studies','App Studies'], ['mix','Mix & Match'],
-      ['explorer','Explorer','./explorer/'], ['review','Review App Screens','./review/']
-    ].map(([id,name,entry='./']) => ({id,name,entry,template:['explorer','review','templates','mix'].includes(id)?'workspace':'content'}))
-  }
-]
-
+// Only tools with a "shell" entry in tools.json may load inside WoodBlock or
+// receive its messages. tools.js holds that generated list.
 function integrate(config) {
   const stage = location.pathname.match(/^\/woodblock\/(development|staging)\//)?.[1]
   // Loopback-only mount override for adjacent checkouts on the same server.
@@ -23,7 +11,9 @@ function integrate(config) {
       if (/^\/(?:[a-z0-9-]+\/)+$/.test(path)) mount = path
     } catch {}
   }
-  const root = new URL(mount + (stage ? stage + '/' : ''), location.origin)
+  // Tools that share a repository keep the stage first: /tools/staging/name/.
+  const base = config.mount && mount === config.root ? config.mount : mount
+  const root = new URL(base + (stage ? stage + '/' : '') + mount.slice(base.length), location.origin)
   return {...config, destination:config.root, root, manifest: new URL('woodblock.json',root)}
 }
 
@@ -42,8 +32,8 @@ async function enrich(tool) {
     const entry = s.entry ?? './'
     if (typeof s.id !== 'string' || !/^[a-z][a-z0-9-]{0,47}$/.test(s.id) ||
         ids.has(s.id) || !text(s.name) || typeof entry !== 'string' ||
-        !/^\.\/(?:[a-z0-9-]+\/)*$/.test(entry) ||
-        (s.template !== undefined && !['content','tool-home','workspace'].includes(s.template)) ||
+        !/^\.\/(?:[a-z0-9-]+\/)*(?:[a-z0-9-]+\.html)?$/.test(entry) ||
+        (s.template !== undefined && !['content','tool-home','workspace','full'].includes(s.template)) ||
         (s.description !== undefined && !text(s.description)) ||
         (s.keywords !== undefined && (!Array.isArray(s.keywords) || !s.keywords.every(text)))) {
       throw Error('Invalid section')

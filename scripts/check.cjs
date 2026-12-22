@@ -5,11 +5,12 @@ const home = read('index.html'), about = read('about.html')
 for (const page of [home,about]) {
   assert(!/localhost|127\.0\.0\.1|Sample activity|data-logo|contenteditable|<iframe/i.test(page))
   for (const [, file] of page.matchAll(/(?:src|href)="([^"]+)"/g)) {
-    if (file === '#/design-system') assert(read('registry.js').includes("id: 'design-system'"))
+    if (file === '#/design-system') assert(read('tools.js').includes('"id": "design-system"'))
     else if (file.startsWith('#')) assert(page.includes('id="' + file.slice(1) + '"'))
     else if (!/^(https:\/\/|\/|\.\/)/.test(file)) assert(fs.statSync('site/' + file).isFile())
   }
 }
+require('node:child_process').execFileSync(process.execPath, ['scripts/tools.cjs','--check'])
 const urls = [...home.matchAll(/class="square" href="([^"]+)"/g)].map(m => m[1])
 assert.equal(new Set(urls).size, 9)
 for (const page of [home,about]) {
