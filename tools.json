@@ -1,5 +1,6 @@
 [
-  {"id": "bigboard", "name": "Bigboard", "task": "Track releases", "logo": "prints/bigboard.svg", "url": "https://town-of-provincetown.github.io/tools/bigboard/"},
+  {"id": "bigboard", "name": "Bigboard", "task": "Track releases", "logo": "prints/bigboard.svg", "url": "https://town-of-provincetown.github.io/tools/bigboard/",
+    "shell": {"root": "/tools/bigboard/", "mount": "/tools/", "sections": []}},
   {
     "id": "harbormaster-forecast", "name": "Harbormaster Forecast", "short": "Forecast", "task": "Explore wind and tides", "logo": "prints/forecast.svg", "url": "https://town-of-provincetown.github.io/tools/harbormaster-forecast/",
     "shell": {
