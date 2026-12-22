@@ -18,15 +18,19 @@ verify() {
 }
 live_marker() { read_live publication.txt; }
 wait_for() {
-  for i in {1..30}; do
-    if [[ $(live_marker) == "$1" ]]; then return 0; fi
+  local observed
+  for i in {1..45}; do
+    observed=$(live_marker) || observed=unavailable
+    if [[ $observed == "$1" ]]; then return 0; fi
+    echo "Waiting for $1, observed ${observed:0:80} ($i/45)"
     sleep 4
   done
   return 1
 }
 confirm_live() {
   local stage=$1 prefix=$2 pass
-  for pass in 1 2 3; do
+  # A new publication marker can arrive before the corresponding HTML.
+  for pass in {1..12}; do
     if [[ $(live_marker) == "$run-$stage" ]] &&
        [[ $(read_live "${prefix}revision.txt") == "$GITHUB_SHA" ]] &&
        verify candidate "$prefix" && [[ $(live_marker) == "$run-$stage" ]]; then
@@ -52,6 +56,10 @@ if [[ $1 == test ]]; then
   verify() { count=$((count+1)); [[ $count -gt 1 ]]; }
   confirm_live production ''
   test "$count" = 2
+  count=0
+  verify() { count=$((count+1)); [[ $count -eq 8 ]]; }
+  confirm_live production ''
+  test "$count" = 8
   live=newer
   if confirm_live production ''; then exit 1; fi
   exit 0
@@ -94,6 +102,9 @@ case "$1" in
       echo "$run-$stage" > "$stage/publication.txt"
     done ;;
   guard)
+    # Separate consecutive Pages deployments before rechecking refs and
+    # the live staging archive. No hold is acquired during this delay.
+    if [[ $2 == production ]]; then sleep 35; fi
     # Pages may not see a newly finalized artifact immediately.
     for attempt in {1..10}; do
       if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" |
