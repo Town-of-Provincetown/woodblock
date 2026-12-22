@@ -1,6 +1,16 @@
 [
   {"id": "bigboard", "name": "Bigboard", "task": "Track releases", "logo": "prints/bigboard.svg", "url": "https://town-of-provincetown.github.io/tools/bigboard/"},
-  {"id": "harbormaster-forecast", "name": "Harbormaster Forecast", "task": "Explore wind and tides", "logo": "prints/forecast.svg", "url": "https://town-of-provincetown.github.io/tools/harbormaster-forecast/"},
+  {
+    "id": "harbormaster-forecast", "name": "Harbormaster Forecast", "short": "Forecast", "task": "Explore wind and tides", "logo": "prints/forecast.svg", "url": "https://town-of-provincetown.github.io/tools/harbormaster-forecast/",
+    "shell": {
+      "root": "/tools/harbormaster-forecast/",
+      "mount": "/tools/",
+      "sections": [
+        {"id": "home", "name": "Storm Map", "template": "workspace"},
+        {"id": "data", "name": "Forecast Data", "entry": "./models.html"}
+      ]
+    }
+  },
   {"id": "data-catalog", "name": "Data Catalog", "task": "Find public datasets", "logo": "prints/data-catalog.svg", "url": "https://town-of-provincetown.github.io/data-catalog/"},
   {"id": "lex", "name": "Lex", "task": "Look up a bylaw", "logo": "prints/lex.svg", "url": "https://town-of-provincetown.github.io/lex/Lex.html"},
   {"id": "bid-manager", "name": "Bid Manager", "task": "Follow Town bids", "logo": "prints/bid-manager.svg", "url": "https://town-of-provincetown.github.io/tools/bid-manager/"},
