@@ -19,6 +19,7 @@ body > footer.wrap {width:auto;margin:0 var(--page-x)}
 }
 @media(max-width:950px){
   [data-template=home] [data-slot=home]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:min(24px,var(--page-gap))}
+  [data-template=home] [data-slot=why]{order:1}
 }
 [data-template=content] .project {margin:0}
 [data-template=content] [data-slot=prose] p {max-width:var(--wb-measure,82ch)}
