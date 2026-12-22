@@ -1,0 +1,28 @@
+[
+  {"id": "bigboard", "name": "Bigboard", "task": "Track releases", "logo": "prints/bigboard.svg", "url": "https://town-of-provincetown.github.io/tools/bigboard/"},
+  {"id": "harbormaster-forecast", "name": "Harbormaster Forecast", "task": "Explore wind and tides", "logo": "prints/forecast.svg", "url": "https://town-of-provincetown.github.io/tools/harbormaster-forecast/"},
+  {"id": "data-catalog", "name": "Data Catalog", "task": "Find public datasets", "logo": "prints/data-catalog.svg", "url": "https://town-of-provincetown.github.io/data-catalog/"},
+  {"id": "lex", "name": "Lex", "task": "Look up a bylaw", "logo": "prints/lex.svg", "url": "https://town-of-provincetown.github.io/lex/Lex.html"},
+  {"id": "bid-manager", "name": "Bid Manager", "task": "Follow Town bids", "logo": "prints/bid-manager.svg", "url": "https://town-of-provincetown.github.io/tools/bid-manager/"},
+  {"id": "water-level", "name": "Water Level", "task": "Check tides and surge", "logo": "prints/water-level.svg", "url": "https://town-of-provincetown.github.io/tools/water-level/"},
+  {"id": "macmillan", "name": "MacMillan Pier", "task": "Explore the pier in 3D", "logo": "prints/macmillan.svg", "url": "https://town-of-provincetown.github.io/macmillan/"},
+  {
+    "id": "design-system", "name": "Design System", "task": "Try design patterns", "logo": "prints/design-system.svg", "url": "https://town-of-provincetown.github.io/design-system/",
+    "shell": {
+      "root": "/design-system/",
+      "saved": true,
+      "sections": [
+        {"id": "home", "name": "Home"},
+        {"id": "kit", "name": "Tool Kit", "entry": "./kit/"},
+        {"id": "templates", "name": "Templates", "entry": "./templates/", "template": "workspace"},
+        {"id": "motion", "name": "Color and Motion"},
+        {"id": "directions", "name": "Directions"},
+        {"id": "studies", "name": "App Studies"},
+        {"id": "mix", "name": "Mix & Match", "template": "workspace"},
+        {"id": "explorer", "name": "Explorer", "entry": "./explorer/", "template": "workspace"},
+        {"id": "review", "name": "Review App Screens", "entry": "./review/", "template": "workspace"}
+      ]
+    }
+  },
+  {"id": "pierkeeper", "name": "PierKeeper", "task": "Manage moorings", "logo": "prints/pierkeeper.svg", "url": "https://pierkeeper.com/provincetown-ma"}
+]

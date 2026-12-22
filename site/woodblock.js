@@ -51,7 +51,7 @@ field.onkeydown = e => {
   if (e.key === 'Escape' && !results.hidden) {
     e.preventDefault()
     closeResults()
-    if (document.body.matches(".design-system") && matchMedia("(max-width:565px)").matches) field.blur()
+    if (document.body.matches(".embedded") && matchMedia("(max-width:565px)").matches) field.blur()
     return
   }
   if (e.key === 'Enter' && !results.hidden) {
@@ -201,7 +201,17 @@ function header(state) {
   logo.className = 'tool-logo'
   logo.alt = ''
   const name = document.createElement('span')
-  name.textContent = tool.name
+  const full = document.createElement('span')
+  full.className = 'full-name'
+  full.textContent = tool.name
+  if (tool.short) {
+    const short = document.createElement('span')
+    short.className = 'short-name'
+    short.setAttribute('aria-hidden','true')
+    short.textContent = tool.short
+    name.append(short)
+  }
+  name.append(full)
   const current = document.createElement('div')
   current.className = 'tool-name'
   current.id = 'page'
@@ -292,7 +302,7 @@ function showRoute() {
   field.value = ''
   menu.querySelector('.direct-link')?.remove()
   if (last) {
-    document.body.classList.remove('embedded',last.tool.id,'review','explorer')
+    document.body.classList.remove('embedded','long')
     clearTimeout(last.timer)
   }
   main.dataset.template = next ? pageTemplate(next.section) : "home"
@@ -307,8 +317,8 @@ function showRoute() {
     main.replaceChildren(...homeNodes)
     if (last) menu.querySelector('summary').focus({preventScroll:true})
   } else {
-    document.body.classList.add('embedded',next.tool.id)
-    if (['review','explorer'].includes(next.section?.id)) document.body.classList.add(next.section.id)
+    document.body.classList.add('embedded')
+    document.body.classList.toggle('long',next.section?.name.length > 16)
     header(next)
     if (last?.frame && last.ready && last.direct.pathname === next.direct.pathname && last.tool === next.tool) {
       next.frame = last.frame

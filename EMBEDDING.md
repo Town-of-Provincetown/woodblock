@@ -8,9 +8,9 @@ Same-origin frames share a trust boundary, including storage. Only enroll truste
 
 ## Discovery and routes
 
-The home tiles and menu in HTML hold names, tasks and standalone URLs, including when scripts fail. The registry in site/registry.js opts specific tools into framing and supplies a fallback section list. Only Design System is enrolled. Fetch woodblock.json from the tool root without credentials, redirects or a blocking dependency. Reject malformed manifests, mismatched IDs, duplicate section IDs and changes between single and multiple sections. After 2.5 seconds use the static list. Trusted roots, logos and standalone destinations stay under shell control.
+[tools.json](tools.json) is the one list of tools. Run node scripts/tools.cjs after changing it to rewrite the menu, homepage tiles and site/tools.js. The links stay in the HTML, so the directory still works when scripts fail. A tool without a shell entry opens at its own address and shows an outward arrow. A shell entry opts a tool into framing and supplies its root, fallback sections and, for a repository that publishes several tools, the mount folder that comes before the stage. Use short for a brief name on phones. Fetch woodblock.json from the tool root without credentials, redirects or a blocking dependency. Reject malformed manifests, mismatched IDs, duplicate section IDs and changes between single and multiple sections. After 2.5 seconds use the static list. Trusted roots, logos and standalone destinations stay under shell control.
 
-[Manifest schema](woodblock.schema.json) uses JSON Schema 2020-12. Section IDs must also be unique. An empty list means single screen. Otherwise the first section is home. Optional descriptions and keywords enrich nonempty search queries. A section can specify a relative subdirectory such as ./explorer/ with its own document. Root sections use their ID as a fragment. A subdirectory uses the remaining path as its fragment. An embedded document receives ?embed=woodblock&layout=v1 and forces a light canvas. Standalone URLs omit that parameter and retain local controls.
+[Manifest schema](woodblock.schema.json) uses JSON Schema 2020-12. Section IDs must also be unique. An empty list means single screen. Otherwise the first section is home. Optional descriptions and keywords enrich nonempty search queries. A section can specify a relative subdirectory such as ./explorer/ or a page such as ./models.html with its own document. Root sections use their ID as a fragment. A subdirectory uses the remaining path as its fragment. An embedded document receives ?embed=woodblock&layout=v1 and forces a light canvas. Standalone URLs omit that parameter and retain local controls.
 
 | WoodBlock directory | Design System root |
 | --- | --- |
@@ -46,6 +46,12 @@ Release the Design System first and verify its standalone pages, manifest and em
 
 ## Shared page templates
 
-Design System supplies /design-system/system.js and /design-system/shared.css. Publish and verify the compatible Design System first. The shell provides the outer white page and responsive padding. The layout=v1 parameter tells enrolled documents to omit their legacy outer padding. Use the home template for the directory and content for About. Tool home is automatic for the home section. Other sections may declare template as content, workspace or tool-home. The default is content.
+Design System supplies /design-system/system.js and /design-system/shared.css. Publish and verify the compatible Design System first. The shell provides the outer white page and responsive padding. The layout=v1 parameter tells enrolled documents to omit their legacy outer padding. Use the home template for the directory and content for About. Tool home is automatic for the home section. Any section may declare template as content, workspace, tool-home or full. Full removes the padding for a map or 3D view. The default is content.
 
 An embedded tool should load the Design System settings and shared CSS and use the appropriate data-slot attributes for headings, features, prose, or workspace and rail. Browser edits are scoped by environment. Shared defaults change through Design System source review. The homepage updates list is curated for major releases only.
+
+## Add a tool
+
+1. Copy the [starter](https://github.com/Town-of-Provincetown/design-system/tree/production/kit/starter) or add the kit script to an existing page. The script handles every message in the table above.
+2. Publish the tool with its woodblock.json and verify it at its own address.
+3. Add its shell entry to tools.json and run node scripts/tools.cjs. Release this step last. Until the tool is live, WoodBlock would show its loading error.

@@ -12,6 +12,7 @@ verify() {
   fi
   if [[ -f "$dir/templates.js" ]]; then files+=(templates.js templates.css); fi
   if [[ -f "$dir/registry.js" ]]; then files+=(registry.js); fi
+  if [[ -f "$dir/tools.js" ]]; then files+=(tools.js); fi
   for f in "${files[@]}"; do
     read_live "$prefix$f" | cmp - "$dir/$f" || return 1
   done
