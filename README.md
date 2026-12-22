@@ -4,11 +4,9 @@
 
 ## Release runbook
 
-Follow the [Town CI/CD standard](https://github.com/Town-of-Provincetown/.github/blob/production/CI-CD-standard.md). Run `bash scripts/pages.sh test`, `bash scripts/request_test.sh` and `node scripts/check.cjs`. Preview with `python3 -m http.server --directory site 8080`. Only site files are published. Push to development. Woodblock Alpha builds once, deploys and checks /woodblock/development/, /woodblock/staging/ and /woodblock/ in order. Check the publication marker and revision at each stage. The protected Town controller records verified promotions. Keep the app key only in its branch-restricted environment.
+Follow the [Town CI/CD standard](https://github.com/Town-of-Provincetown/.github/blob/production/CI-CD-standard.md). This site uses Direct Alpha. Start from production and open a pull request directly to production. Run `bash scripts/pages.sh test`. The required **Alpha production checks** job tests the proposal. Merge only when the checks pass and conversations are resolved. The merge publishes once. Verify the workflow, production revision.txt, publication.txt and the live site. Development and staging retain their earlier verified snapshots. Use the production branch for new work.
 
-## Recovery
-
-On failure check the parent and controller runs, live publication.txt, revision.txt, all branch tips and production-hold. A failed production switch can restore the verified staging archive containing the prior root when the failed deployment is still current. The initial archive contains a link back to the existing Public Code site. Verify the restored root against that archive. Keep a hold if evidence conflicts. For a healthy deployment with an incomplete branch update, follow the Town forward recovery procedure and verify the exact artifact, current deployment, controller checks and target before reconciling. Do not release over an unresolved hold.
+The publisher archives the prior verified site before upload and checks the new revision and files. On failure it can restore that archive only for the still-current publication. Stop on conflicting evidence. Verify live recovery and reconcile a failed change via a production revert PR before continuing. No force pushes or direct branch writes.
 
 ## Integrated tools
 
