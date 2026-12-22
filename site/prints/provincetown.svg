@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480"><defs><clipPath id="b"><rect width="400" height="480" rx="3"/></clipPath>
+<filter id="g" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".009 .22" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 1.9 0 0 -.78"/></filter></defs>
+<g clip-path="url(#b)"><g stroke="#fff" stroke-width="3.5" stroke-linejoin="round"><path fill="#f6d9a8" d="M292 128L907 208L784 505Z"/>
+<path fill="#f2c48d" d="M292 128L784 505L530 701Z"/>
+<path fill="#f7e3bd" d="M292 128L530 701L212 743Z"/>
+<path fill="#efb884" d="M292 128L212 743L-85 620Z"/>
+<path fill="#f6d3a0" d="M292 128L-85 620L-281 366Z"/>
+<path fill="#f3cb98" d="M292 128L-281 366L-323 48Z"/>
+<path fill="#f8e6c6" d="M292 128L-323 48L-200 -249Z"/>
+<path fill="#f0bd8a" d="M292 128L-200 -249L54 -445Z"/>
+<path fill="#f5d6a6" d="M292 128L54 -445L372 -487Z"/>
+<path fill="#f2c794" d="M292 128L372 -487L669 -364Z"/>
+<path fill="#f7dfb6" d="M292 128L669 -364L865 -110Z"/>
+<path fill="#efb27c" d="M292 128L865 -110L907 208Z"/>
+<circle cx="292" cy="128" r="62" fill="#f3a45f"/><circle cx="292" cy="128" r="42" fill="#e4502f"/>
+<path fill="#8fa66f" d="M-10 262Q70 206 150 226T300 232T410 214V340H-10Z"/>
+<path fill="#5f8567" d="M-10 290Q60 246 130 256T270 262T410 246V350H-10Z"/>
+<path fill="#8a93a3" d="M108 92H146L151 262H103Z"/>
+<path fill="#5d6880" d="M127 92H146L151 262H127Z"/>
+<path fill="#46526b" d="M101 74H109V66H117V74H123V66H131V74H137V66H145V74H153V94H101Z"/>
+<path fill="#8a93a3" d="M114 48H140V66H114Z"/>
+<path fill="#2b3850" d="M121 112h12v18h-12z"/>
+<path fill="#2b3850" d="M121 146h12v18h-12z"/>
+<path fill="#2b3850" d="M121 180h12v18h-12z"/>
+<path fill="#f4e4cc" d="M8 272h52v64h-52z"/>
+<path fill="#c8452c" d="M2 272L34.0 242L66 272Z"/>
+<path fill="#2f5f73" d="M18 284h12v16h-12z"/>
+<path fill="#2f5f73" d="M38 284h12v16h-12z"/>
+<path fill="#e4502f" d="M66 284h40v52h-40z"/>
+<path fill="#203e60" d="M60 284L86.0 260L112 284Z"/>
+<path fill="#f8e6c6" d="M80 296h12v16h-12z"/>
+<path fill="#f0c25c" d="M158 276h56v60h-56z"/>
+<path fill="#7a3b4e" d="M152 276L186.0 244L220 276Z"/>
+<path fill="#203e60" d="M169 288h12v16h-12z"/>
+<path fill="#203e60" d="M190 288h12v16h-12z"/>
+<path fill="#7fb0b5" d="M222 288h42v48h-42z"/>
+<path fill="#203e60" d="M216 288L243.0 264L270 288Z"/>
+<path fill="#f8e6c6" d="M237 300h12v16h-12z"/>
+<path fill="#f4e4cc" d="M272 270h54v66h-54z"/>
+<path fill="#2f6a5c" d="M266 270L299.0 238L332 270Z"/>
+<path fill="#c8452c" d="M283 282h12v16h-12z"/>
+<path fill="#c8452c" d="M303 282h12v16h-12z"/>
+<path fill="#d9774a" d="M334 284h60v52h-60z"/>
+<path fill="#46526b" d="M328 284L364.0 256L400 284Z"/>
+<path fill="#f8e6c6" d="M346 296h12v16h-12z"/>
+<path fill="#f8e6c6" d="M369 296h12v16h-12z"/>
+<path fill="#2f7f8c" d="M-10 332Q50 341 105 332T210 332T315 332T420 332V500H-10Z"/>
+<path fill="#1f5f7a" d="M-10 358Q50 349 105 358T210 358T315 358T420 358V500H-10Z"/>
+<path fill="#58a3a3" d="M-10 382Q50 391 105 382T210 382T315 382T420 382V500H-10Z"/>
+<path fill="#203e60" d="M-10 408Q50 399 105 408T210 408T315 408T420 408V500H-10Z"/>
+<path fill="#3a8b94" d="M-10 434Q50 443 105 434T210 434T315 434T420 434V500H-10Z"/>
+<path fill="#1a4a68" d="M-10 462Q50 453 105 462T210 462T315 462T420 462V500H-10Z"/>
+<path fill="#e4502f" d="M262 350Q292 342 322 350Q292 359 262 350Z"/>
+<path fill="#f3a45f" d="M270 372Q292 364 314 372Q292 381 270 372Z"/>
+<path fill="#e4502f" d="M260 396Q292 388 324 396Q292 405 260 396Z"/>
+<path fill="#f3a45f" d="M274 420Q292 412 310 420Q292 429 274 420Z"/>
+<path fill="#7a3b4e" d="M-10 344H176V358H-10Z"/>
+<path fill="#4c2a3c" d="M10 358h10v44h-10z"/>
+<path fill="#4c2a3c" d="M50 358h10v44h-10z"/>
+<path fill="#4c2a3c" d="M90 358h10v44h-10z"/>
+<path fill="#4c2a3c" d="M130 358h10v44h-10z"/>
+<path fill="#4c2a3c" d="M162 358h10v44h-10z"/>
+<path fill="#f8e6c6" d="M214 262L214 398H146Q190 340 214 262Z"/>
+<path fill="#f0c25c" d="M222 282Q262 344 270 398H222Z"/>
+<path fill="#c8452c" d="M132 406H288Q276 442 252 446H164Q142 440 132 406Z"/>
+<path fill="#7a2c22" d="M150 428H274Q264 444 252 446H164Q154 442 150 428Z"/></g><rect width="400" height="480" filter="url(#g)" opacity=".5"/></g></svg>
