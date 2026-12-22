@@ -1,0 +1,45 @@
+# WoodBlock embedding v1
+
+## Decision
+
+Use an iframe for the first integration. The header persists and the tool owns its code, styles, releases and standalone operation. A shared custom element would simplify native history, printing and dialogs. A versioned vendored copy would avoid a live dependency but require upgrades in each consuming repository. Choose that model if native top-level navigation becomes more important than a persistent shell.
+
+Same-origin frames share a trust boundary, including storage. Only enroll trusted Town applications. Source and origin checks prevent unrelated windows from steering the shell. They cannot sandbox malicious same-origin code. Do not send credentials, local notes or report contents in messages. External applications remain ordinary links.
+
+## Discovery and routes
+
+The home tiles and menu in HTML hold names, tasks and standalone URLs, including when scripts fail. The registry in site/registry.js opts specific tools into framing and supplies a fallback section list. Only Design System is enrolled. Fetch woodblock.json from the tool root without credentials, redirects or a blocking dependency. Reject malformed manifests, mismatched IDs, duplicate section IDs and changes between single and multiple sections. After 2.5 seconds use the static list. Trusted roots, logos and standalone destinations stay under shell control.
+
+[Manifest schema](woodblock.schema.json) uses JSON Schema 2020-12. Section IDs must also be unique. An empty list means single screen. Otherwise the first section is home. Optional descriptions and keywords enrich nonempty search queries. A section can specify a relative subdirectory such as ./explorer/ with its own document. Root sections use their ID as a fragment. A subdirectory uses the remaining path as its fragment. An embedded document receives ?embed=woodblock and forces a light canvas. Standalone URLs omit that parameter and retain local controls.
+
+| WoodBlock directory | Design System root |
+| --- | --- |
+| /woodblock/development/ | /design-system/development/ |
+| /woodblock/staging/ | /design-system/staging/ |
+| /woodblock/ | /design-system/ |
+
+Both paths use the current origin. The same build runs on loopback. To use a different local path, set localStorage key woodblock.mount.design-system to a directory such as /fixtures/design-system/ and reload. The override is ignored off loopback. Serve the tools on one port because v1 accepts same-origin messages only.
+
+Canonical URLs use /woodblock/#/design-system, /woodblock/#/design-system/motion and /woodblock/#/design-system/explorer/reader. Old Design System query links are normalized with replaceState. The shell owns history. It replaces the frame element on document changes, and reuses it for section changes. A tool can apply a local selection immediately with replaceState, then report one user action. The shell changes its fragment once. On Back or Forward it sends the requested route to the existing document or loads a fresh frame at that route.
+
+## Messages
+
+Every message has version 1, tool equal to the registered ID and type as below. Use the exact origin for postMessage. Check origin, source window, version, tool and payload before acting. Paths are slash-separated alphanumeric or hyphen segments, at most three segments and 160 characters. A request is a shell-issued integer.
+
+| Direction | Type | Payload and effect |
+| --- | --- | --- |
+| Tool to shell | tool.ready | path after initial render. Required for a multi-section tool. |
+| Shell to tool | tool.navigate | path and request. Replace internal state and render. The Design System additionally supports saved as a dialog action. |
+| Tool to shell | tool.location | path and mode push for a new user selection, replace for detail changes within the section, or ack with the matching request for a shell navigation. Never push an ack. |
+| Tool to shell | tool.shortcut | action search on Command K or Control K. Prevent browser default. |
+| Tool to shell | tool.interact | No payload. Sent on pointerdown or focusin to close shell menus and results. |
+
+No child DOM reads, height messages or shared header scripts are required. The header consumes its intrinsic height and the iframe fills the rest of 100dvh. The tool owns scrolling and dialogs. Its title and the shell heading identify the pane. For full-document printing or bookmarking outside the shell, use Open directly. Review links identify a capture but cannot restore a private report file. Load that file again when needed.
+
+A ready or navigation timeout of nine seconds exposes the standalone escape link. A passive single-screen document uses load plus a same-origin HEAD reachability check. This checks HTTP availability only. A silent client-side rendering failure cannot be detected without a bridge. The direct link stays available in the menu.
+
+## Verification and rollout
+
+Run node scripts/check.cjs, bash scripts/pages.sh test and bash scripts/request_test.sh. With Playwright installed, set TEST_ORIGIN to a loopback server serving both sites at the paths above, including the environment aliases. Run node scripts/embedded.cjs and node scripts/resilience.cjs. Set CHROMIUM_EXECUTABLE to select a headless executable. The tests use synthetic faults and never publish.
+
+Release the Design System first and verify its standalone pages, manifest and embedded views at every stage before enabling the shell. Preserve direct destinations for other tools. At review, both apps are Alpha, governed by Town standard 48a0e6cd417ec7588fdac519b7d886482bc64e4e. Both release automatically from development through staging to production. Recheck the current standard and runbooks before a release. Before making WoodBlock the operational entry point for GA tools, seek human approval for reclassification based on outage impact. Keep GA code and approvals in the owning repository.

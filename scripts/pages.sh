@@ -10,6 +10,7 @@ verify() {
   if [[ -f "$dir/woodblock.svg" ]]; then
     files+=(about.html styles.css woodblock.svg woodblock.js inter.woff2)
   fi
+  if [[ -f "$dir/registry.js" ]]; then files+=(registry.js); fi
   for f in "${files[@]}"; do
     read_live "$prefix$f" | cmp - "$dir/$f" || return 1
   done

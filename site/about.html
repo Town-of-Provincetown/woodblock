@@ -5,29 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="woodblock.svg">
 <link rel="stylesheet" href="styles.css">
+<script defer src="registry.js"></script>
 <script defer src="woodblock.js"></script>
-<title>Provincetown Public Code · About Woodblock</title>
+<title>Provincetown Public Code · About WoodBlock</title>
 <meta name="description" content="Explore open-source tools from the Town of Provincetown and learn how the Public Code pilot works.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
-<a class="brand" href="./"><img src="woodblock.svg" alt=""><span>Woodblock</span></a>
-<nav aria-label="Main">
-<a href="./">Home</a>
-<details id="tools"><summary>Tools</summary><div class="menu"><a href="/tools/bigboard/" data-task="Track releases">Bigboard</a>
-<a href="/tools/harbormaster-forecast/" data-task="Explore wind and tides">Harbormaster Forecast</a>
-<a href="/data-catalog/" data-task="Find public datasets">Data Catalog</a>
-<a href="/lex/Lex.html" data-task="Look up a bylaw">Lex</a>
-<a href="/tools/bid-manager/" data-task="Follow Town bids">Bid Manager</a>
-<a href="/tools/water-level/" data-task="Check tides and surge">Water Level</a>
-<a href="/macmillan/" data-task="Explore the pier in 3D">MacMillan Pier</a>
-<a href="/design-system/" data-task="Try design patterns">Design System</a>
-<a href="https://pierkeeper.com/provincetown-ma" data-task="Manage moorings">PierKeeper</a></div></details>
-<a href="/tools/bigboard/">Status</a>
-<a href="about.html" aria-current="page">About</a>
-</nav>
-<button id="search" hidden aria-label="Search tools"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span>Search</span><kbd>⌘ K</kbd></button>
+<div class="location"><details id="tools"><summary aria-label="WoodBlock tools" title="Switch tools"><span class="brand"><img src="woodblock.svg" alt=""><span>WoodBlock</span></span></summary><div class="menu"><a href="./">Home</a>
+<a href="https://town-of-provincetown.github.io/tools/bigboard/" data-task="Track releases">Bigboard</a>
+<a href="https://town-of-provincetown.github.io/tools/harbormaster-forecast/" data-task="Explore wind and tides">Harbormaster Forecast</a>
+<a href="https://town-of-provincetown.github.io/data-catalog/" data-task="Find public datasets">Data Catalog</a>
+<a href="https://town-of-provincetown.github.io/lex/Lex.html" data-task="Look up a bylaw">Lex</a>
+<a href="https://town-of-provincetown.github.io/tools/bid-manager/" data-task="Follow Town bids">Bid Manager</a>
+<a href="https://town-of-provincetown.github.io/tools/water-level/" data-task="Check tides and surge">Water Level</a>
+<a href="https://town-of-provincetown.github.io/macmillan/" data-task="Explore the pier in 3D">MacMillan Pier</a>
+<a href="https://town-of-provincetown.github.io/design-system/" data-task="Try design patterns">Design System</a>
+<a href="https://pierkeeper.com/provincetown-ma" data-task="Manage moorings">PierKeeper</a></div></details><span class="slash" aria-hidden="true">/</span><div class="tool-name"><span id="page" aria-current="page">About</span></div></div>
+<div id="search" role="search" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="query" type="search" placeholder="Search" aria-label="Search tools" autocomplete="off" aria-controls="results" aria-expanded="false" role="combobox" aria-haspopup="listbox" aria-autocomplete="list">
+<kbd aria-hidden="true">⌘ K</kbd>
+<div id="results" role="listbox" aria-label="Matching tools" hidden></div></div>
 </div></header>
 <main class="wrap" id="main"><div class="project">
  <aside aria-label="On this page"><strong>On this page</strong>
@@ -39,7 +37,7 @@
  </aside>
  <article><section id="overview"><h1>Provincetown Public Code</h1>
  <p>The Town of Provincetown builds open-source software so staff and residents can work with public data and other towns can adapt the tools.</p>
- <p>Woodblock is a platform where the public and Town staff can find and use Provincetown’s public data. Its tools let you look up a bylaw, check harbor conditions or follow a Town bid.</p></section>
+ <p>WoodBlock is a platform where the public and Town staff can find and use Provincetown’s public data. Its tools let you look up a bylaw, check harbor conditions or follow a Town bid.</p></section>
  <section id="principles">
         <small>How we build · For residents, staff and Town IT</small>
         <h2>Public Code Pilot Principles</h2>
@@ -161,7 +159,7 @@
         <p>
           Automated checks test how each change works with the existing code and help prepare it for
           release. Developers call this continuous integration and continuous delivery (CI/CD).
-          <a href="/tools/bigboard/">
+          <a href="https://town-of-provincetown.github.io/tools/bigboard/">
             Follow a change on Bigboard →
           </a>
         </p>
@@ -228,9 +226,5 @@
           </div>
         </details>
       </section></article></div></main>
-<footer class="wrap bar"><span>Woodblock · Town of Provincetown</span><a href="/tools/harbor-tools.html">Harbor tools and saved views ↗</a><a href="https://github.com/Town-of-Provincetown/woodblock">Source on GitHub ↗</a></footer>
-<dialog aria-labelledby="search-title">
-<div class="bar"><h2 id="search-title">Search tools</h2><form method="dialog"><button aria-label="Close search">✕</button></form></div>
-<input type="search" placeholder="Tool name or task" aria-label="Tool name or task" autofocus>
-<div id="results"></div></dialog>
+<footer class="wrap bar"><span>WoodBlock · Town of Provincetown</span><a href="https://town-of-provincetown.github.io/tools/harbor-tools.html">Harbor tools and saved views ↗</a><a href="https://github.com/Town-of-Provincetown/woodblock">Source on GitHub ↗</a></footer>
 </body></html>

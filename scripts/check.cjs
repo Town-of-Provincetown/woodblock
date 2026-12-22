@@ -18,3 +18,8 @@ for (const page of [home,about]) {
 assert(about.includes('Public Code Pilot Principles'))
 assert(home.includes('woodblock.svg'))
 require('node:child_process').execFileSync(process.execPath, ['--check', 'site/woodblock.js'])
+require('node:child_process').execFileSync(process.execPath, ['--check', 'site/registry.js'])
+assert(!/contentDocument|contentWindow\.document/.test(read('woodblock.js')))
+assert(!fs.existsSync('site/workshop') && !fs.existsSync('site/water-level'))
+assert(urls.includes('https://pierkeeper.com/provincetown-ma'))
+assert(urls.includes('https://town-of-provincetown.github.io/tools/water-level/'))
