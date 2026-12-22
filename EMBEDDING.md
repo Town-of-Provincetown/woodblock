@@ -56,4 +56,4 @@ An embedded tool should load the Design System settings and shared CSS and use t
 2. Publish the tool with its woodblock.json and verify it at its own address.
 3. Add its shell entry to tools.json and run node scripts/tools.cjs. Release this step last. Until the tool is live, WoodBlock would show its loading error.
 
-With WoodBlock, Design System and Tools served at their live paths on one port, node scripts/tools-test.cjs checks the starter and Harbormaster Forecast at three widths.
+With WoodBlock, Design System and Tools served at their live paths on one port, node scripts/tools-test.cjs checks the starter, Harbormaster Forecast and Bigboard at three widths.
