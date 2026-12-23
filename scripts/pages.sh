@@ -56,7 +56,31 @@ guard() {
   hold=$(remote_hold)
   test -z "$hold"
 }
+# Pages looks up archives by name across all attempts for this workflow run.
+# Require both release and recovery to be visible before the final live guard.
+wait_artifacts() {
+  local endpoint="repos/${GITHUB_REPOSITORY:?}/actions/runs/${GITHUB_RUN_ID:?}/artifacts"
+  local attempt payload state
+  for attempt in {1..30}; do
+    if payload=$(gh api --paginate "$endpoint"); then
+      state=$(jq -ser --arg suffix "-pages-${GITHUB_RUN_ATTEMPT:?}" '
+        [.[].artifacts[] | select(.expired == false) | .name] as $names |
+        ["prior", "production"] | map((. + $suffix) as $target |
+          [$names[] | select(. == $target)] | length) |
+        if max > 1 then "duplicate" elif min == 1 then "ready" else "waiting" end
+      ' <<<"$payload")
+      case "$state" in
+        ready) return 0 ;;
+        duplicate) echo "Duplicate Pages archive for this attempt" >&2; return 1 ;;
+      esac
+    fi
+    sleep 2
+  done
+  echo "Pages archives unavailable for this attempt" >&2
+  return 1
+}
 case "$1" in
+  wait-artifacts) wait_artifacts ;;
   test)
     node scripts/check.cjs
     test -s index.html || test -s site/index.html
