@@ -24,7 +24,7 @@ const ds = home + '#/design-system'
  }
  await p.goto(home)
  assert.equal(await p.locator('.square').count(),9)
- assert.equal(await p.locator('.square[href*="water-level"]').getAttribute('href'),'https://town-of-provincetown.github.io/tools/water-level/')
+ assert.equal(await p.locator('.square[href*="water-level"]').getAttribute('href'),home+'#/water-level')
  const initial = await p.evaluate(()=>history.length)
  assert.equal(await p.locator('main').getAttribute('data-template'),'home')
  const padding = await p.locator('main').evaluate(el=>getComputedStyle(el).padding)

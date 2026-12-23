@@ -2,6 +2,10 @@
 // remain the source of truth for standalone destinations and search tasks.
 const integrations = [
   {
+    id: 'water-level', name: 'Water Level', root: '/tools/water-level/',
+    mount: '/tools/', logo: 'prints/water-level.svg', sections: []
+  },
+  {
     id: 'design-system', name: 'Design System', root: '/design-system/',
     logo: 'prints/design-system.svg', saved: true,
     sections: [
@@ -16,14 +20,15 @@ function integrate(config) {
   const stage = location.pathname.match(/^\/woodblock\/(development|staging)\//)?.[1]
   // Loopback-only mount override for adjacent checkouts on the same server.
   const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname)
-  let mount = config.root
+  const base = config.mount || config.root
+  let mount = base
   if (local) {
     try {
       const path = localStorage.getItem('woodblock.mount.' + config.id)
       if (/^\/(?:[a-z0-9-]+\/)+$/.test(path)) mount = path
     } catch {}
   }
-  const root = new URL(mount + (stage ? stage + '/' : ''), location.origin)
+  const root = new URL(mount + (stage ? stage + '/' : '') + config.root.slice(base.length), location.origin)
   return {...config, destination:config.root, root, manifest: new URL('woodblock.json',root)}
 }
 
