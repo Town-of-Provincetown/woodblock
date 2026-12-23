@@ -1,0 +1,57 @@
+// Serve the Lex Pages artifact, Design System and WoodBlock on one origin.
+const {chromium} = require('playwright')
+const assert = require('node:assert/strict')
+const origin = process.env.TEST_ORIGIN || 'http://127.0.0.1:8474'
+;(async () => {
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE})
+  try {
+    for (const width of [1280,390,320]) {
+      const p = await browser.newPage({viewport:{width,height:840}})
+      p.setDefaultTimeout(9000)
+      const errors = []
+      p.on('pageerror', e => errors.push(e.message))
+      if (width === 320) await p.route('**/lex/woodblock.json', r => r.abort())
+      await p.goto(origin + '/woodblock/')
+      await p.locator('a.square[href$="#/lex"]').click()
+      const f = p.frameLocator('main iframe')
+      const menu = p.locator('#sections summary')
+      const select = async name => {
+        await menu.click()
+        await p.locator('#sections').getByText(name,{exact:true}).click()
+      }
+      await f.locator('.catalog').waitFor()
+      await p.locator('.embed-progress').waitFor({state:'detached'})
+      assert.equal(await f.locator('header nav').isVisible(),false)
+      assert.equal(await f.locator('body').evaluate(b => b.scrollWidth <= innerWidth),true)
+      await f.getByText('Quahog size test').click()
+      await p.waitForURL('**/#/lex/lab')
+      await f.getByText('Quahog size limits',{exact:true}).waitFor()
+      await p.goBack()
+      await f.locator('.catalog').waitFor()
+      await select('Review')
+      await f.getByText('Review an amendment').waitFor()
+      await select('Structure')
+      await f.locator('#view select').first().waitFor({state:'attached'})
+      await select('Library')
+      await f.locator('.catalog').waitFor()
+      await select('Review')
+      await f.getByText('Review an amendment').waitFor()
+      await f.locator('#find input').fill('parking')
+      await f.locator('.hit').first().waitFor()
+      await p.waitForURL('**/#/lex')
+      await f.locator('.hit').first().click()
+      await f.locator('#law').waitFor()
+      assert.equal(new URL(p.url()).hash,'#/lex')
+      await p.context().grantPermissions(['clipboard-read','clipboard-write'])
+      await f.locator('#copy').click()
+      await f.getByText('Citation copied',{exact:true}).waitFor()
+      const citation = await p.evaluate(() => navigator.clipboard.readText())
+      assert(citation.includes('/lex/Lex.html#code/'),citation)
+      await menu.click()
+      assert.equal(await p.locator('#sections a').last().getAttribute('href'),origin+'/lex/#home')
+      assert.deepEqual(errors,[])
+      await p.close()
+      console.log('Lex passed at',width)
+    }
+  } finally { await browser.close() }
+})()

@@ -14,7 +14,13 @@
     }
   },
   {"id": "data-catalog", "name": "Data Catalog", "task": "Find public datasets", "logo": "prints/data-catalog.svg", "url": "https://town-of-provincetown.github.io/data-catalog/"},
-  {"id": "lex", "name": "Lex", "task": "Look up a bylaw", "logo": "prints/lex.svg", "url": "https://town-of-provincetown.github.io/lex/Lex.html"},
+  {"id": "lex", "name": "Lex", "task": "Look up a bylaw", "logo": "prints/lex.svg", "url": "https://town-of-provincetown.github.io/lex/",
+    "shell": {"root": "/lex/", "sections": [
+      {"id": "home", "name": "Library", "template": "workspace"},
+      {"id": "structure", "name": "Structure", "template": "workspace", "keywords": ["editor", "group provisions"]},
+      {"id": "review", "name": "Review", "keywords": ["example amendment"]},
+      {"id": "lab", "name": "Rule lab", "keywords": ["shellfish", "quahog"]}
+    ]}},
   {"id": "bid-manager", "name": "Bid Manager", "task": "Follow Town bids", "logo": "prints/bid-manager.svg", "url": "https://town-of-provincetown.github.io/tools/bid-manager/"},
   {"id": "water-level", "name": "Water Level", "task": "Check tides and surge", "logo": "prints/water-level.svg", "url": "https://town-of-provincetown.github.io/tools/water-level/"},
   {"id": "macmillan", "name": "MacMillan Pier", "task": "Explore the pier in 3D", "logo": "prints/macmillan.svg", "url": "https://town-of-provincetown.github.io/macmillan/"},

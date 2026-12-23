@@ -57,3 +57,11 @@ An embedded tool should load the Design System settings and shared CSS and use t
 3. Add its shell entry to tools.json and run node scripts/tools.cjs. Release this step last. Until the tool is live, WoodBlock would show its loading error.
 
 With WoodBlock, Design System and Tools served at their live paths on one port, node scripts/tools-test.cjs checks the starter, Harbormaster Forecast and Bigboard at three widths.
+
+## Lex
+
+Use `#/lex` for the Library catalog, with `/structure`, `/review` and `/lab` for the other sections. The Lex Pages root forwards the query and fragment to Lex.html. Keep the redirect in the test setup. The static reader owns its search, editorial state and detailed routes. Use Copy citation for a specific provision.
+
+Serve the Lex Pages artifact (Lex.html, src/pages-index.html renamed to index.html and src/woodblock.json) under /lex/, this site's files under /woodblock/ and Design System under /design-system/ on the same loopback origin. Run `TEST_ORIGIN=http://127.0.0.1:8474 CHROMIUM_EXECUTABLE=/usr/bin/chromium node scripts/lex-test.cjs`. For development or staging previews, mount the matching Lex artifact under /lex/development/ or /lex/staging/ as well.
+
+Under Town standard 7ef85bd both projects use Direct Alpha. Verify the Lex production PR and Pages publication first, including the manifest, kit handshake and standalone citations. Only then release the WoodBlock production PR. Lex Lean remains independent.
