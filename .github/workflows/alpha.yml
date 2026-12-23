@@ -29,6 +29,7 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     steps:
@@ -40,18 +41,21 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: prior
-          name: prior-pages
+          name: prior-pages-${{ github.run_attempt }}
           retention-days: 7
       - uses: actions/upload-pages-artifact@v3
         with:
           path: candidate
-          name: production-pages
+          name: production-pages-${{ github.run_attempt }}
           retention-days: 7
+      - run: bash scripts/pages.sh wait-artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: bash scripts/pages.sh guard
       - uses: actions/deploy-pages@v4
         continue-on-error: true
         with:
-          artifact_name: production-pages
+          artifact_name: production-pages-${{ github.run_attempt }}
       - id: verify
         run: bash scripts/pages.sh check
       - id: recovery
@@ -61,6 +65,6 @@ jobs:
         if: failure() && steps.recovery.outputs.restore == 'true'
         uses: actions/deploy-pages@v4
         with:
-          artifact_name: prior-pages
+          artifact_name: prior-pages-${{ github.run_attempt }}
       - if: failure() && steps.restore.outcome == 'success'
         run: bash scripts/pages.sh restored
