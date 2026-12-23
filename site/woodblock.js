@@ -181,7 +181,9 @@ function buildMenu(state) {
     }
     links.push(saved)
   }
-  links.push(anchor(state.direct,'Open directly ↗'))
+  const direct = new URL(state.direct)
+  if (state.publicQuery) direct.search = state.publicQuery
+  links.push(anchor(direct,'Open directly ↗'))
   list.replaceChildren(...links)
 }
 function header(state) {
@@ -232,15 +234,46 @@ function header(state) {
   }
   document.title = [section?.name,tool.name,'WoodBlock'].filter(Boolean).join(' · ')
 }
+// Only this tool and section can opt into these explicitly public fields.
+const publicSchemas = new Map([
+  ['harbormaster-forecast/home', {view:['harbor','marine','flood','storm'], time:'time'}]
+])
+async function connectPublicView(state) {
+  if (!state.schema || !state.frame || state.connecting) return
+  state.connecting = true
+  const kit = await import('/design-system/kit/state/v1.js').catch(() => null)
+  if (!kit || active !== state || !state.frame || state.href !== location.href) return
+  const codec = kit.publicState(state.schema)
+  const url = query => linkTo(state.tool,state.path) + (query ? '?' + query : '')
+  function reflect(query) {
+    state.publicQuery = query
+    state.href = location.href
+    buildMenu(state)
+  }
+  const query = codec.decode(state.raw) ? state.raw : ''
+  if (location.href !== url(query)) history.replaceState(null,'',url(query))
+  reflect(query)
+  state.channel = kit.shellState({
+    tool:state.tool.id, path:state.path, frame:state.frame, codec, initial:query,
+    commit(next, mode) {
+      if (active !== state || state.href !== location.href) return false
+      try { history[mode + 'State'](null,'',url(next)) }
+      catch { return false }
+      reflect(next)
+    }
+  })
+}
 function ready(state) {
   if (active !== state || !state.frame) return
   clearTimeout(state.timer)
   state.progress?.remove()
   state.ready = true
+  if (state.readyPath === state.path) connectPublicView(state)
 }
 function fail(state) {
   if (active !== state) return
   clearTimeout(state.timer)
+  state.channel?.close()
   state.frame = null
   const notice = document.createElement('div')
   notice.className = 'embed-fallback'
@@ -283,7 +316,8 @@ function load(state) {
 }
 const validPath = path => typeof path === 'string' && path.length <= 160 && /^[a-z0-9-]+(?:\/[a-z0-9-]+){0,2}$/i.test(path)
 function resolveRoute() {
-  const [id,...parts] = location.hash.slice(2).split('/')
+  const [route,...query] = location.hash.slice(2).split('?')
+  const [id,...parts] = route.split('/')
   const tool = tools.find(t => t.id === id)
   if (!tool || !location.hash.startsWith('#/')) return null
   const path = parts.join('/') || 'home'
@@ -291,7 +325,9 @@ function resolveRoute() {
   if (!validPath(path) || (!section && (tool.sections.length || parts.length))) return null
   const direct = new URL(section?.entry || './',tool.root)
   direct.hash = parts.slice(1).join('/') || (section && (section.entry ?? './') === './' ? section.id : '')
-  return {tool,section,path,direct}
+  const schema = section && publicSchemas.get(tool.id + '/' + path)
+  if (query.length && !schema) return null
+  return {tool,section,path,direct,schema,raw:query.join('?'),href:location.href}
 }
 function showRoute() {
   const next = resolveRoute()
@@ -303,6 +339,7 @@ function showRoute() {
   menu.querySelector('.direct-link')?.remove()
   if (last) {
     document.body.classList.remove('embedded','long')
+    last.channel?.close()
     clearTimeout(last.timer)
   }
   main.dataset.template = next ? pageTemplate(next.section) : "home"
@@ -369,6 +406,7 @@ window.addEventListener('message', e => {
   if (!s?.frame || e.source !== s.frame.contentWindow || e.origin !== s.tool.root.origin ||
       m?.version !== 1 || m.tool !== s.tool.id) return
   if (m.type === 'tool.ready' && !s.ready && validPath(m.path)) {
+    s.readyPath = m.path
     ready(s)
     if (s.openSaved) { s.openSaved = false; navigate(s,'saved') }
     return
@@ -382,7 +420,10 @@ window.addEventListener('message', e => {
   }
   if (m.type !== 'tool.location' || !validPath(m.path)) return
   if (m.mode === 'ack') {
-    if (Number.isSafeInteger(m.request) && s.request === m.request) clearTimeout(s.timer)
+    if (Number.isSafeInteger(m.request) && s.request === m.request) {
+      clearTimeout(s.timer)
+      if (m.path === s.path) connectPublicView(s)
+    }
     return
   }
   if (!['push','replace'].includes(m.mode) || !s.tool.sections.some(t => t.id === m.path.split('/')[0])) return
@@ -391,6 +432,7 @@ window.addEventListener('message', e => {
   if (m.mode === 'replace') {
     if (s.path.split('/')[0] !== m.path.split('/')[0]) return
     history.replaceState(null,'',url)
+    if (s.schema || publicSchemas.has(s.tool.id + '/' + m.path)) return showRoute()
     s.path = m.path
     s.direct = resolveRoute().direct
     buildMenu(s)

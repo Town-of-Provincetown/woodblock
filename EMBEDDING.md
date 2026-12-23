@@ -57,3 +57,20 @@ An embedded tool should load the Design System settings and shared CSS and use t
 3. Add its shell entry to tools.json and run node scripts/tools.cjs. Release this step last. Until the tool is live, WoodBlock would show its loading error.
 
 With WoodBlock, Design System and Tools served at their live paths on one port, node scripts/tools-test.cjs checks the starter, Harbormaster Forecast and Bigboard at three widths.
+
+## Public views, optional and disabled by default
+
+[Design System #5](https://github.com/Town-of-Provincetown/design-system/pull/5) defines the public-state-v1 capability. WoodBlock loads its module only for a matching tool and section in the local publicSchemas registry. Register a section after verifying its standalone decoder and embedded child with the published kit. Neither a remote manifest nor an iframe can register a codec.
+
+[Tools #48](https://github.com/Town-of-Provincetown/tools/issues/48) uses the Forecast home section and two optional public fields. Stations opens on the live map at `#/harbormaster-forecast/stations`. Simulation and station routes never accept public state.
+
+| Field | Allowed values | Meaning |
+| --- | --- | --- |
+| view | harbor, marine, flood, storm | Preset selected by the user. Tools defines its extent, layers and models. |
+| time | now or an ISO UTC second | Follow the current time or reopen a fixed instant. Tools reports missing guidance. |
+
+A public link can use `#/harbormaster-forecast?time=now&view=harbor`. Copy the browser address to share it. Open directly uses the same validated query on the standalone tool. The embedded frame receives the view only through the kit after section navigation. A user selection pushes history, adjustments replace it, and restoring history changes neither. Unknown or repeated fields revert to the plain section when validated. Without the kit, v1 navigation and the plain direct link remain available.
+
+Use Forecast’s standalone Share view action for custom cameras, layers, opacity and model settings. WoodBlock shares only the preset and time. Keep private reports, device coordinates, local labels, credentials and preferences out of URLs. Never send the full local storage record. Tools owns local persistence and handles saving and deleting named views.
+
+Run node scripts/public-state.cjs with the loopback TEST_ORIGIN above and the Design System #5 checkout mounted at /design-system/. The test supplies a synthetic Forecast peer through browser interception and exercises the deployed schema. Recheck the actual Tools #48 page, mobile and desktop, including direct opening and old clients, before adding a production entry.
