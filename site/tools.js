@@ -18,13 +18,31 @@ const integrations = [
     "sections": [
       {
         "id": "home",
-        "name": "Storm Map",
+        "name": "Live Map",
         "template": "workspace"
       },
       {
         "id": "data",
         "name": "Forecast Data",
-        "entry": "./models.html"
+        "entry": "./models.html",
+        "keywords": [
+          "NOAA",
+          "water level",
+          "gauge",
+          "pier"
+        ]
+      },
+      {
+        "id": "simulation",
+        "name": "Simulation",
+        "entry": "./",
+        "template": "workspace",
+        "keywords": [
+          "simulator",
+          "storm",
+          "surge",
+          "tide"
+        ]
       }
     ]
   },

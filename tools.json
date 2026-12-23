@@ -2,13 +2,14 @@
   {"id": "bigboard", "name": "Bigboard", "task": "Track releases", "logo": "prints/bigboard.svg", "url": "https://town-of-provincetown.github.io/tools/bigboard/",
     "shell": {"root": "/tools/bigboard/", "mount": "/tools/", "sections": []}},
   {
-    "id": "harbormaster-forecast", "name": "Harbormaster Forecast", "short": "Forecast", "task": "Explore wind and tides", "logo": "prints/forecast.svg", "url": "https://town-of-provincetown.github.io/tools/harbormaster-forecast/",
+    "id": "harbormaster-forecast", "name": "Harbormaster Forecast", "short": "Forecast", "task": "Explore live map forecasts", "logo": "prints/forecast.svg", "url": "https://town-of-provincetown.github.io/tools/harbormaster-forecast/",
     "shell": {
       "root": "/tools/harbormaster-forecast/",
       "mount": "/tools/",
       "sections": [
-        {"id": "home", "name": "Storm Map", "template": "workspace"},
-        {"id": "data", "name": "Forecast Data", "entry": "./models.html"}
+        {"id": "home", "name": "Live Map", "template": "workspace"},
+        {"id": "data", "name": "Forecast Data", "entry": "./models.html", "keywords": ["NOAA", "water level", "gauge", "pier"]},
+        {"id": "simulation", "name": "Simulation", "entry": "./", "template": "workspace", "keywords": ["simulator", "storm", "surge", "tide"]}
       ]
     }
   },

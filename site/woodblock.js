@@ -290,7 +290,7 @@ function resolveRoute() {
   const section = tool.sections.find(s => s.id === (parts[0] || 'home'))
   if (!validPath(path) || (!section && (tool.sections.length || parts.length))) return null
   const direct = new URL(section?.entry || './',tool.root)
-  direct.hash = parts.slice(1).join('/') || (section?.entry === './' ? section.id : '')
+  direct.hash = parts.slice(1).join('/') || (section && (section.entry ?? './') === './' ? section.id : '')
   return {tool,section,path,direct}
 }
 function showRoute() {
