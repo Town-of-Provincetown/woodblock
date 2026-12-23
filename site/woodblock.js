@@ -234,9 +234,10 @@ function header(state) {
   }
   document.title = [section?.name,tool.name,'WoodBlock'].filter(Boolean).join(' · ')
 }
-// A trusted local entry is required per tool and section. Keep this empty
-// until both the published kit and the receiving tool support public links.
-const publicSchemas = new Map()
+// Only this tool and section can opt into these explicitly public fields.
+const publicSchemas = new Map([
+  ['harbormaster-forecast/home', {view:['harbor','marine','flood','storm'], time:'time'}]
+])
 async function connectPublicView(state) {
   if (!state.schema || !state.frame || state.connecting) return
   state.connecting = true

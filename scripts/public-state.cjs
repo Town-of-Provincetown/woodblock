@@ -23,12 +23,6 @@ window.client = childState({tool:'harbormaster-forecast',path:'home',
     const errors = []
     page.on('pageerror', e => errors.push(e.message))
     await page.route('https://**', r=>r.abort())
-    await page.route('**/woodblock/woodblock.js*', async r=>{
-      const response = await r.fetch()
-      const body = (await response.text()).replace('const publicSchemas = new Map()',
-        'const publicSchemas = new Map([["harbormaster-forecast/home",' + JSON.stringify(schema) + ']])')
-      await r.fulfill({response, body})
-    })
     await page.route(root+'woodblock.json', async r=>{
       await new Promise(done=>setTimeout(done,150))
       await r.fulfill({json:{id:'harbormaster-forecast',version:1,name:'Forecast',entry:'./',

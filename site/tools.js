@@ -33,6 +33,21 @@ const integrations = [
         ]
       },
       {
+        "id": "stations",
+        "name": "Stations",
+        "entry": "./",
+        "template": "workspace",
+        "keywords": [
+          "observations",
+          "water levels",
+          "NOAA",
+          "tide",
+          "USGS",
+          "KPVC",
+          "PVHM3"
+        ]
+      },
+      {
         "id": "simulation",
         "name": "Simulation",
         "entry": "./",
