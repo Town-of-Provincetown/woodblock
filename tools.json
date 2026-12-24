@@ -28,14 +28,12 @@
       "saved": true,
       "sections": [
         {"id": "home", "name": "Home"},
-        {"id": "kit", "name": "Tool Kit", "entry": "./kit/"},
+        {"id": "kit", "name": "Tool Kit", "entry": "./kit/", "template": "workspace"},
         {"id": "templates", "name": "Templates", "entry": "./templates/", "template": "workspace"},
         {"id": "motion", "name": "Color and Motion"},
         {"id": "directions", "name": "Directions"},
         {"id": "studies", "name": "App Studies"},
-        {"id": "mix", "name": "Mix & Match", "template": "workspace"},
-        {"id": "explorer", "name": "Explorer", "entry": "./explorer/", "template": "workspace"},
-        {"id": "review", "name": "Review App Screens", "entry": "./review/", "template": "workspace"}
+        {"id": "mix", "name": "Mix & Match", "template": "workspace"}
       ]
     }
   },
