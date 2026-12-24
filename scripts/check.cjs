@@ -31,3 +31,17 @@ assert(!/contentDocument|contentWindow\.document/.test(read('woodblock.js')))
 assert(!fs.existsSync('site/workshop') && !fs.existsSync('site/water-level'))
 assert(urls.includes('https://pierkeeper.com/provincetown-ma'))
 assert(urls.includes('https://town-of-provincetown.github.io/tools/water-level/'))
+
+// The Design System owns Home layout, tool cards and current page titles.
+// Reject local copies even when they happen to match today's shared styles.
+assert.match(home, /<main data-template="home".*data-slot="home"/)
+assert.match(home, /<section class="wb-tool-grid" data-slot="tools"/)
+for (const page of [home,about]) {
+  assert.match(page, /<link rel="stylesheet" href="\/design-system\/shared\.css">/)
+  assert.match(page, /class="wb-page-title" id="page"/)
+}
+const owned = /\.(?:squares?|wb-tool-grid|wb-page-title)\b|#(?:projects|page)\b|\[data-(?:family\b|slot\s*=\s*["']?(?:home|tools)\b|template\s*=\s*["']?home\b)/
+for (const file of fs.readdirSync('site',{recursive:true}).filter(name=>name.endsWith('.css'))) {
+  const css = read(file).replace(/\/\*[\s\S]*?\*\//g,'')
+  assert.doesNotMatch(css,owned,file + ' overrides the shared home or directory. Update the Design System instead.')
+}

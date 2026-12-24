@@ -1,4 +1,3 @@
-@import url("/design-system/tokens.css");
 @font-face{font-family:Inter;src:url(inter.woff2);font-weight:100 900;font-display:swap}
 body{--ink:#14181f;--muted:#5b6472;--line:#dfe4ec;--blue:#1d3fb8;--tint:#eef2fc;--red:var(--blue);background:white;font:14px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.008em}
 .project{display:grid;grid-template-columns:198px minmax(0,1fr);gap:44px;align-items:start}
@@ -84,18 +83,8 @@ header .bar{gap:50px;min-height:56px}
 @container (width < 190px){#search kbd{display:none}#query{padding-right:5px}}
 @container (width < 112px){#search svg{display:none}#query{padding-left:7px}}
 @media(max-width:600px){#query{font-size:16px}#query::placeholder{font-size:13px}}
-@media(min-width:951px){
- .squares .square{aspect-ratio:auto;min-height:clamp(150px,12vw,200px)}
-}
 .mission h1{font:700 clamp(40px,4vw,54px)/1.04 var(--wb-font,Inter,sans-serif);letter-spacing:-.055em}
 .mission p{font-size:16px;line-height:1.6;margin-top:16px;color:#414b59}
-.squares{display:grid;align-self:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;scroll-margin-top:100px}
-.square{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1;padding:9%;border:1px solid var(--line);border-radius:8px}
-.square img{width:55%;margin:-1% 0 0 -5%}
-.square h2{font-size:15px;line-height:1.2;letter-spacing:-.02em}
-.square p{font-size:12px;margin-top:4px;line-height:1.3;color:var(--muted)}
-.square span{position:absolute;top:6%;right:9%;font-size:16px;color:var(--muted)}
-.square:hover,.square:focus-visible{background:#f6f9ff;border-color:#99aee0}
 .why h2{font-size:24px;letter-spacing:-.03em;margin-bottom:14px}
 .why>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;align-items:start}
 .why img{display:block;width:100%;height:auto}
@@ -110,7 +99,6 @@ header .bar{gap:50px;min-height:56px}
 time,footer{color:var(--muted);font-size:12px}
 footer.wrap{flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0 24px}
 @media(max-width:1030px){.brand{font-size:38px}.project{grid-template-columns:160px 1fr;gap:24px}}
-@media(max-width:950px){.square{padding:14px;aspect-ratio:auto;min-height:145px}.square img{width:76px;margin:0}}
 @media(max-width:840px){
  .project{display:block}.project aside{position:static;display:flex;flex-wrap:wrap;border:0;margin-bottom:16px}
  .project aside strong{display:none}.project aside a{background:var(--tint);border:none;border-radius:4px}
@@ -118,13 +106,11 @@ footer.wrap{flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0 24px}
 }
 @media(max-width:560px){
  .brand{font-size:min(36px,10vw)}.mission h1{font-size:36px}.mission p{font-size:14px}
- .squares{grid-template-columns:1fr 1fr}.square{padding:10px}.square h2{font-size:14px}
  .project summary{grid-template-columns:1fr auto}.project summary span{grid-row:2}.project summary:after{grid-column:2;grid-row:1/3}
 }
 
 .location{display:flex;align-items:center;gap:.38em;font-size:32px;white-space:nowrap;min-width:0}
 .slash{color:var(--muted);font-weight:300}
-#page{font-weight:550;letter-spacing:-.035em;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1030px){.location{font-size:26px}}
 @media(max-width:840px){
  .brand{font-size:clamp(20px,6vw,32px)}
@@ -305,43 +291,6 @@ header .brand.compact{
   .embedded header{display:none}
   .embedded main iframe{height:95vh}
 }
-
-/* Preserve each tool's own mark. Use the shared study for its surrounding
-   color and the feedback when a person chooses a tile or switches tools. */
-[data-family=water] {
-  --family:var(--ppc-water-action); --core:var(--ppc-water-core);
-  --light:var(--ppc-water-light);
-}
-[data-family=land] {
-  --family:var(--ppc-land-action); --core:var(--ppc-land-core);
-  --light:var(--ppc-land-light);
-}
-[data-family=services] {
-  --family:var(--ppc-services-action); --core:var(--ppc-services-core);
-  --light:var(--ppc-services-light);
-}
-[data-family=all] {
-  --family:var(--ppc-water-action); --core:var(--ppc-water-core);
-  --light:var(--ppc-services-core);
-}
-.square[data-family] {
-  background:linear-gradient(145deg,color-mix(in srgb,var(--light) 13%,white),white 75%);
-  border-color:color-mix(in srgb,var(--core) 22%,white);
-  overflow:hidden;
-}
-.square[data-family] :is(h2,span) {color:var(--family)}
-.square[data-family] span {font-family:system-ui,sans-serif}
-.square[data-family]:is(:hover,:focus-visible),#tools a[data-family]:is(:hover,:focus-visible),
-#results a[data-family]:is(:hover,[aria-selected=true]) {
-  background-color:color-mix(in srgb,var(--light) 16%,white);
-  background-image:none;border-color:var(--family);color:var(--family);
-}
-@media(prefers-reduced-motion:no-preference){
-  .square[data-family=water]:is(:hover,:focus-visible) img {
-    animation:wb-fade var(--ppc-water-duration) var(--ppc-ease);
-  }
-}
-@keyframes wb-fade {from{opacity:.35}}
 
 .history-link{font-size:14px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 #activity a.change:is(:hover,:focus-visible) strong{text-decoration:underline}

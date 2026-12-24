@@ -10,17 +10,6 @@ body > main[data-template] {
   padding:var(--page-y) var(--page-x);background:white;
 }
 body > footer.wrap {width:auto;margin:0 var(--page-x)}
-[data-template=home] [data-slot=home] {
-  display:grid;grid-template-columns:var(--wb-split,46%) minmax(0,1fr);
-  gap:var(--page-gap) 6%;margin:0;grid-template-rows:auto auto 1fr;
-}
-@media(min-width:951px){
-  [data-template=home] [data-slot=tools]{grid-area:1/2/4/3;grid-auto-rows:1fr}
-}
-@media(max-width:950px){
-  [data-template=home] [data-slot=home]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:min(24px,var(--page-gap))}
-  [data-template=home] [data-slot=why]{order:1}
-}
 [data-template=content] .project {margin:0}
 [data-template=content] [data-slot=prose] p {max-width:var(--wb-measure,82ch)}
 body > main[data-template=full] {padding:0}
