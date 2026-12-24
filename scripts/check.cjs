@@ -26,6 +26,7 @@ for (const page of [home,about]) {
 require('node:child_process').execFileSync(process.execPath, ['--check','site/templates.js'])
 require('node:child_process').execFileSync(process.execPath, ['--check', 'site/woodblock.js'])
 require('node:child_process').execFileSync(process.execPath, ['--check', 'site/registry.js'])
+require('node:child_process').execFileSync(process.execPath, ['--check', 'site/home-cache.js'])
 assert(!/contentDocument|contentWindow\.document/.test(read('woodblock.js')))
 assert(!fs.existsSync('site/workshop') && !fs.existsSync('site/water-level'))
 assert(urls.includes('https://pierkeeper.com/provincetown-ma'))

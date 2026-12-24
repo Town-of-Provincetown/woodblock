@@ -22,6 +22,16 @@ Both paths use the current origin. The same build runs on loopback. To use a dif
 
 Canonical URLs use /woodblock/#/design-system, /woodblock/#/design-system/motion and /woodblock/#/design-system/explorer/reader. Old Design System query links are normalized with replaceState. The shell owns history. It replaces the frame element on document changes, and reuses it for section changes. A tool can apply a local selection immediately with replaceState, then report one user action. The shell changes its fragment once. On Back or Forward it sends the requested route to the existing document or loads a fresh frame at that route.
 
+## Home page preloading
+
+After the shell loads, `site/home-cache.js` starts two idle workers that warm the public Home URLs from the registry. It checks for updates every five minutes while the page is open. Browsers can pause timers in sleeping tabs. The next visibility, page restore or online event catches up on overdue work. A refresh never navigates the active tool. A new version takes effect on the next document load.
+
+Embedded tools use the same stage-aware URL as the active iframe. A temporary hidden frame loads the public entry with scripts, forms and popups disabled. This warms the browser’s subframe HTTP cache without starting the application. The browser may load static dependencies and log blocked script messages during this step. The shell removes the frame after loading or after ten seconds. On refresh, a cached document gets a conditional reload. Tools must serve static public HTML at the registered root and vary responses appropriately. Normal same-origin frame requests can include cookies. Local mount overrides are skipped.
+
+Standalone links use low-priority requests without credentials or referrers. Keep public entry URLs free of query parameters and fragments. Host cache rules, redirects and cross-site cache partitioning determine whether a later navigation reuses the response. The shell keeps no application-managed copies, fetches no user routes and does not poll tool data APIs. A service worker scoped to /woodblock/ cannot handle navigations to sibling tool directories.
+
+Run `CHROMIUM_EXECUTABLE=/usr/bin/chromium node scripts/home-cache-test.cjs` to test both types of destination against local HTTP servers with an accelerated browser clock. Leave the browser cache enabled when measuring repeat navigation.
+
 ## Messages
 
 Every message has version 1, tool equal to the registered ID and type as below. Use the exact origin for postMessage. Check origin, source window, version, tool and payload before acting. Paths are slash-separated alphanumeric or hyphen segments, at most three segments and 160 characters. A request is a shell-issued integer.
@@ -57,6 +67,14 @@ An embedded tool should load the Design System settings and shared CSS and use t
 3. Add its shell entry to tools.json and run node scripts/tools.cjs. Release this step last. Until the tool is live, WoodBlock would show its loading error.
 
 With WoodBlock, Design System and Tools served at their live paths on one port, node scripts/tools-test.cjs checks the starter, Harbormaster Forecast and Bigboard at three widths.
+
+## Lex
+
+Use `#/lex` for Home and `#/lex/catalog` for the Library, with `/review` and `/lab` for the other public sections. The unlisted `/structure` route preserves staff bookmarks. Static Pages displays a staff sign-in notice. A same-origin hosted installation can load the private editor after Lex authorizes the session. The shell does not handle credentials. Run `node scripts/structure-test.cjs` to check public denials. Set LEX_STAFF_TEST_STATE only for a disposable authenticated test account on an isolated hosted server. The Lex Pages root renders Home before the reader loads in a Woodblock frame. Standalone requests forward the query and fragment to Lex.html. Woodblock waits one second before showing its Lex loading notice. The static reader owns its search, editorial state and detailed routes. Use Copy citation for a specific provision.
+
+From Lex’s prototype directory, run `python src/build.py --pages-dir /path/to/empty/site`. Serve the resulting directory under /lex/, this site's files under /woodblock/ and Design System under /design-system/ on the same loopback origin. Run `TEST_ORIGIN=http://127.0.0.1:8474 CHROMIUM_EXECUTABLE=/usr/bin/chromium node scripts/lex-test.cjs` and `node scripts/lex-startup.cjs` with the same environment. For development or staging previews, mount the matching Lex artifact under /lex/development/ or /lex/staging/ as well.
+
+Under Town standard 7ef85bd both projects use Direct Alpha. Verify the Lex production PR and Pages publication first, including the manifest, kit handshake and standalone citations. Only then release the WoodBlock production PR. Lex Lean remains independent.
 
 ## Public views, optional and disabled by default
 

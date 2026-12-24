@@ -80,7 +80,7 @@ const ds = home + '#/design-system'
  for(const prefix of ['development/','staging/','']){
    await p.goto(home+prefix+'#/design-system/explorer/reader')
    await f.getByRole('heading',{name:'Lex reader',exact:true}).waitFor()
-   assert.equal(await p.locator('iframe').getAttribute('src'),origin+'/design-system/'+prefix+'explorer/?embed=woodblock&layout=v1#reader')
+   assert.equal(await p.locator('main iframe').getAttribute('src'),origin+'/design-system/'+prefix+'explorer/?embed=woodblock&layout=v1#reader')
  }
  assert.equal(errors.length,0)
  console.log('Navigation passed')
