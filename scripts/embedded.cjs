@@ -22,7 +22,20 @@ const ds = home + '#/design-system'
    await p.click('#sections summary')
    await p.locator('#sections a').filter({hasText:new RegExp('^'+name+'$')}).click()
  }
+ const checkNoUnderline = async locator => {
+   assert(await locator.evaluateAll(els=>els.length > 0 && els.every(el=>
+     getComputedStyle(el,'::after').backgroundImage === 'none')))
+ }
  await p.goto(home)
+ // A longer updates column must not stretch the tool cards.
+ const cardHeights = () => p.locator('.square').evaluateAll(cards=>cards.map(c=>c.offsetHeight))
+ const heights = await cardHeights()
+ const extraUpdates = await p.addStyleTag({content:'#activity { padding-bottom: 600px }'})
+ assert.deepEqual(await cardHeights(),heights)
+ await extraUpdates.evaluate(style=>style.remove())
+ await checkNoUnderline(p.locator('.square'))
+ await p.hover('.square[href*="design-system"]')
+ await checkNoUnderline(p.locator('.square:hover'))
  assert.equal(await p.locator('.square').count(),9)
  assert.equal(await p.locator('.square[href*="water-level"]').getAttribute('href'),'https://town-of-provincetown.github.io/tools/water-level/')
  const initial = await p.evaluate(()=>history.length)
@@ -31,6 +44,7 @@ const ds = home + '#/design-system'
  await p.click('.square[href*="design-system"]')
  await f.locator('.workshop-home').waitFor()
  await wait('Home')
+ await checkNoUnderline(p.locator('#page'))
  assert.equal(await p.locator('main').getAttribute('data-template'),'tool-home')
  assert.equal(await p.locator('main').evaluate(el=>getComputedStyle(el).padding),padding)
  assert.equal(await f.locator('body').evaluate(el=>getComputedStyle(el).padding),'0px')
