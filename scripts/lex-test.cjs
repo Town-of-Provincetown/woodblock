@@ -61,6 +61,36 @@ const origin = process.env.TEST_ORIGIN || 'http://127.0.0.1:8474'
       }
       await f.locator('.review-source a[href^="#code/"]').click()
       await f.locator('#block-4-10-3.focused').waitFor()
+      await f.locator('#block-4-10-3.reading').waitFor()
+      await p.context().grantPermissions(['clipboard-read','clipboard-write'])
+      // Let the shell finish its view transition before clicking. Retrying
+      // a covered sticky button can auto-scroll to a different citation.
+      await p.waitForFunction(()=>document.elementFromPoint(innerWidth/2,innerHeight/2)?.matches('main iframe'))
+      await f.locator('#copy').click()
+      await f.getByText('Citation copied',{exact:true}).waitFor()
+      assert.match(await p.evaluate(()=>navigator.clipboard.readText()),/§ 4-10-3 .*#code\/2026-11-09\/p\/4-10-3$/)
+      if(width===1280){
+        await p.setViewportSize({width:390,height:840})
+        await f.locator('.drawer').waitFor()
+        await p.waitForTimeout(300)
+        assert.equal(await f.locator('#law .reading').getAttribute('id'),'block-4-10-3')
+        await p.setViewportSize({width,height:840})
+        await f.locator('#incoming').waitFor()
+      }else{
+        await f.locator('.drawer').click()
+        await f.locator('.tree.shown').waitFor()
+        await p.keyboard.press('Escape')
+        await f.locator('.drawer[aria-expanded=false]:focus').waitFor()
+        await f.locator('.refbutton').click()
+        await f.locator('#incoming .paneltabs').getByText('History',{exact:true}).click()
+        await f.locator('#incoming[data-tab=History]').waitFor()
+        await f.locator('.refclose').click()
+        await f.locator('.drawer').click()
+      }
+      await f.locator('.sectionlinks a[href$="/4-10-2"]').click()
+      await f.locator('#block-4-10-2.reading').waitFor()
+      assert.equal(await f.locator('.sectionlinks [aria-current=location]').count(),1)
+      assert(await f.locator('.crumbs').evaluate(el=>el.scrollWidth<=el.clientWidth))
       await p.waitForURL('**/#/lex')
       await f.locator('#find input').fill('parking')
       await f.locator('.hit').first().waitFor()
