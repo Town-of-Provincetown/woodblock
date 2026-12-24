@@ -291,18 +291,23 @@ function navigate(state,path) {
     version:1, tool:state.tool.id, type:'tool.navigate', path, request:state.request
   },state.tool.root.origin)
 }
+function embeddedURL(address) {
+  const url = new URL(address)
+  url.searchParams.set('embed','woodblock')
+  url.searchParams.set('layout','v1')
+  return url
+}
+
 function load(state) {
   const frame = document.createElement('iframe')
   state.frame = frame
   frame.title = state.tool.name + (state.section ? ' / ' + state.section.name : '')
-  const src = new URL(state.direct)
+  const src = embeddedURL(state.direct)
   const progress = document.createElement('p')
   progress.className = 'embed-progress'
   progress.setAttribute('role','status')
   progress.append('Loading ' + state.tool.name + '… ',anchor(state.direct,'Open directly ↗'))
   state.progress = progress
-  src.searchParams.set('embed','woodblock')
-  src.searchParams.set('layout','v1')
   frame.src = src
   frame.onerror = () => fail(state)
   frame.onload = () => {

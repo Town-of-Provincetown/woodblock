@@ -14,7 +14,7 @@ function integrate(config) {
   // Tools that share a repository keep the stage first: /tools/staging/name/.
   const base = config.mount && mount === config.root ? config.mount : mount
   const root = new URL(base + (stage ? stage + '/' : '') + mount.slice(base.length), location.origin)
-  return {...config, destination:config.root, root, manifest: new URL('woodblock.json',root)}
+  return {...config, destination:config.root, customMount:mount !== config.root, root, manifest: new URL('woodblock.json',root)}
 }
 
 async function enrich(tool) {
