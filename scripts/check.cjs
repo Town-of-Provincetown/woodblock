@@ -38,9 +38,13 @@ assert.match(home, /<main data-template="home".*data-slot="home"/)
 assert.match(home, /<section class="wb-tool-grid" data-slot="tools"/)
 for (const page of [home,about]) {
   assert.match(page, /<link rel="stylesheet" href="\/design-system\/shared\.css">/)
+  assert.match(page, /class="menu wb-popover"/)
+  assert.match(page, /id="results" class="wb-popover"/)
+  assert.match(page, /<kbd class="wb-key"/)
   assert.match(page, /class="wb-page-title" id="page"/)
 }
-const owned = /\.(?:squares?|wb-tool-grid|wb-page-title)\b|#(?:projects|page)\b|\[data-(?:family\b|slot\s*=\s*["']?(?:home|tools)\b|template\s*=\s*["']?home\b)/
+assert.match(read('woodblock.js'), /list.className = 'menu wb-popover'/)
+const owned = /\.(?:squares?|wb-popover|wb-key|wb-tool-grid|wb-page-title)\b|#(?:projects|page)\b|\[data-(?:family\b|slot\s*=\s*["']?(?:home|tools)\b|template\s*=\s*["']?home\b)/
 for (const file of fs.readdirSync('site',{recursive:true}).filter(name=>name.endsWith('.css'))) {
   const css = read(file).replace(/\/\*[\s\S]*?\*\//g,'')
   assert.doesNotMatch(css,owned,file + ' overrides the shared home or directory. Update the Design System instead.')
