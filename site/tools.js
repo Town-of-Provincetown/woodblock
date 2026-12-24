@@ -48,6 +48,19 @@ const integrations = [
         ]
       },
       {
+        "id": "history",
+        "name": "History",
+        "entry": "./",
+        "template": "workspace",
+        "keywords": [
+          "playback",
+          "historical",
+          "issued",
+          "observations",
+          "archive"
+        ]
+      },
+      {
         "id": "simulation",
         "name": "Simulation",
         "entry": "./",
