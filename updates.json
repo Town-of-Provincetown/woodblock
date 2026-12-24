@@ -1,0 +1,21 @@
+[
+  {"date":"2026-12-21","tool":"design-system","note":"Explore colors, motion, and app designs directly in WoodBlock."},
+  {"date":"2026-12-22","tool":"harbormaster-forecast","note":"Open Harbormaster Forecast without leaving WoodBlock."},
+  {"date":"2026-12-22","tool":"woodblock","note":"Read why the Town builds its own tools below the directory on phones."},
+  {"date":"2026-12-22","tool":"bigboard","note":"Follow Town software releases in Bigboard inside WoodBlock."},
+  {"date":"2026-12-23","tool":"harbormaster-forecast","note":"Find Live Map and Simulation directly in WoodBlock search."},
+  {"date":"2026-12-23","tool":"woodblock","note":"Use the browser’s Back and Forward buttons to revisit supported public views."},
+  {"date":"2026-12-24","tool":"harbormaster-forecast","note":"Search for History to replay past forecasts and compare station observations."},
+  {"date":"2026-12-24","tool":"woodblock","note":"Look for WB to switch tools from a compact menu."},
+  {"date":"2026-12-24","tool":"data-catalog","note":"Browse public datasets inside WoodBlock."},
+  {"date":"2026-12-24","tool":"pierkeeper","note":"Find PierKeeper by its new logo on the homepage and in the tool menu."},
+  {"date":"2026-12-24","tool":"lex","note":"Open Lex inside WoodBlock to look up bylaws and regulations."},
+  {"date":"2026-12-24","tool":"design-system","note":"Explore shared design patterns in Templates and Tool Kit."},
+  {"date":"2026-12-24","tool":"data-catalog","note":"Browse public datasets inside WoodBlock, including agency forecast records back to December 14.","source":"data-catalog@ca30a5fd3bd551e9907505f3a502ed611b7ddf3b"},
+  {"date":"2026-12-24","tool":"lex","note":"Look up bylaws and regulations from the new Lex homepage inside WoodBlock.","source":"lex@75ff3395614a06a28ca7be6b91794063dd4a5e07"},
+  {"date":"2026-12-24","tool":"design-system","note":"See how WoodBlock apps fit together on the new Design System homepage.","source":"design-system@6e232842ff77cec91ea235b63adea3d2dabba723"},
+  {"date":"2026-12-24","tool":"woodblock","note":"Identify Water, Land and Services tools by their colors in tiles and menus."},
+  {"date":"2026-12-24","tool":"bigboard","note":"Track releases inside WoodBlock with smoother transitions when readings and filters change.","source":"tools@2af68996a8893b07233cca43109e7e215d12c411"},
+  {"date":"2026-12-24","tool":"harbormaster-forecast","note":"Open History to replay past forecasts. Readings and controls now transition more smoothly.","source":"tools@2af68996a8893b07233cca43109e7e215d12c411"},
+  {"date":"2026-12-24","tool":"woodblock","note":"See the latest change for each tool and browse earlier updates in one place."}
+]
