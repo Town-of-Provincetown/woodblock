@@ -70,6 +70,12 @@ const starter = {id:'starter', name:'Dock Requests', logo:'woodblock.svg', root:
       await settled(); await title('Live Map')
       assert.equal(await f.locator('h1').isVisible(), false)
       await f.locator('#app-root[data-mode=live]').waitFor()
+      const switcher = p.locator('#tools summary')
+      assert.equal(await switcher.getAttribute('aria-label'), 'WB – WoodBlock tools')
+      await switcher.press('Enter')
+      await p.locator('#tools[open]').waitFor()
+      await p.keyboard.press('Escape')
+      assert(await switcher.evaluate(el => !el.parentNode.open && document.activeElement === el))
       await fits('forecast'); if (shots) await p.waitForTimeout(2500)
       await shot('forecast')
       const simulation = async () => {
@@ -143,6 +149,7 @@ const starter = {id:'starter', name:'Dock Requests', logo:'woodblock.svg', root:
 
       // A single-page tool that keeps its own header outside WoodBlock.
       await p.goto(home)
+      assert.equal(await p.locator('#tools summary').getAttribute('aria-label'), 'WoodBlock tools')
       await p.click('.square[href*="bigboard"]')
       await f.locator('#pipelines .repo').first().waitFor({timeout:20000})
       await settled(); assert.equal((await p.innerText('#page')).trim(), 'Bigboard')
