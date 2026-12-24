@@ -20,5 +20,6 @@
   {"date":"2026-12-24","tool":"woodblock","note":"See the latest change for each tool and browse earlier updates in one place."},
   {"date":"2026-12-24","tool":"design-system","note":"Selected buttons now use a solid fill without a gradient underline.","source":"design-system@807b80e3acd3ad11584d4ef2d932f0a2f8b568c1"},
   {"date":"2026-12-24","tool":"woodblock","note":"Open All updates to see WoodBlock’s change history on GitHub."},
-  {"date":"2026-12-24","tool":"woodblock","note":"Tool cards stay compact as the updates list grows. The cards and header no longer have gradient underlines."}
+  {"date":"2026-12-24","tool":"woodblock","note":"Tool cards stay compact as the updates list grows. The cards and header no longer have gradient underlines."},
+  {"date":"2026-12-24","tool":"woodblock","note":"Try different column counts for the home page in Design System Templates."}
 ]

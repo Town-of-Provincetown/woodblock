@@ -53,3 +53,9 @@ WoodBlock PR. Include all affected tools in the same review, especially in
 the shared Tools repository. Do not skip ahead of an unverified change.
 The newest recorded source in each production history ends the next scan.
 A source PR cannot directly publish text or block a separate tool deployment.
+
+## Home design
+
+The [Design System](https://github.com/Town-of-Provincetown/design-system/tree/production) supplies the layout through `shared.css` and `templates/home.css`. Edit the tool grid and current page title in `kit/v1/directory.css` there. WoodBlock owns destinations, labels and family assignments in `tools.json`. Release new shared classes before adopting them here.
+
+The Pages test rejects local CSS for these components. Run `node scripts/embedded.cjs` with both sibling sites mounted to check draft settings, card height, page titles and navigation.

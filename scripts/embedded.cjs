@@ -24,9 +24,16 @@ const ds = home + '#/design-system'
  }
  const checkNoUnderline = async locator => {
    assert(await locator.evaluateAll(els=>els.length > 0 && els.every(el=>
-     getComputedStyle(el,'::after').backgroundImage === 'none')))
+     ['::before','::after'].every(part=>getComputedStyle(el,part).content === 'none'))))
  }
  await p.goto(home)
+ const grid = p.locator('[data-slot=tools]')
+ const columns = () => grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)
+ assert.equal(await columns(),3)
+ const draft = await p.addStyleTag({content:':root { --wb-columns: 2 !important; --wb-radius: 17px !important }'})
+ assert.equal(await columns(),2)
+ assert.equal(await p.locator('.square').first().evaluate(el=>getComputedStyle(el).borderRadius),'17px')
+ await draft.evaluate(style=>style.remove())
  // A longer updates column must not stretch the tool cards.
  const cardHeights = () => p.locator('.square').evaluateAll(cards=>cards.map(c=>c.offsetHeight))
  const heights = await cardHeights()
@@ -44,6 +51,7 @@ const ds = home + '#/design-system'
  await p.click('.square[href*="design-system"]')
  await f.locator('.workshop-home').waitFor()
  await wait('Home')
+ assert.equal(await p.locator('#page.wb-page-title').count(),1)
  await checkNoUnderline(p.locator('#page'))
  assert.equal(await p.locator('main').getAttribute('data-template'),'tool-home')
  assert.equal(await p.locator('main').evaluate(el=>getComputedStyle(el).padding),padding)

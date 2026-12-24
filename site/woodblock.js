@@ -218,13 +218,13 @@ function header(state) {
   }
   name.append(full)
   const current = document.createElement('div')
-  current.className = 'tool-name'
+  current.className = 'tool-name wb-page-title'
   current.id = 'page'
   current.setAttribute('aria-current','page')
   if (section) {
     state.picker = toolMenu(state)
     state.picker.firstChild.append(logo,name)
-    current.className = 'screen-name'
+    current.className = 'screen-name wb-page-title'
     current.textContent = section.name
     trail.replaceChildren(menu,slash(),state.picker,slash(),current)
     buildMenu(state)
