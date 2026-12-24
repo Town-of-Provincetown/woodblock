@@ -42,5 +42,6 @@ async function enrich(tool) {
     return {...s,entry}
   })
   if (sections.length && (sections[0].id !== 'home' || sections[0].entry !== './')) throw Error('Missing home')
-  tool.sections = sections
+  // An older manifest must not reintroduce staff links into public navigation.
+  tool.sections = sections.filter(s => !tool.unlisted?.some(hidden => hidden.id === s.id))
 }

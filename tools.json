@@ -15,9 +15,10 @@
   },
   {"id": "data-catalog", "name": "Data Catalog", "task": "Find public datasets", "logo": "prints/data-catalog.svg", "url": "https://town-of-provincetown.github.io/data-catalog/"},
   {"id": "lex", "name": "Lex", "task": "Look up a bylaw", "logo": "prints/lex.svg", "url": "https://town-of-provincetown.github.io/lex/",
-    "shell": {"root": "/lex/", "sections": [
+    "shell": {"root": "/lex/",
+      "unlisted": [{"id": "structure", "name": "Structure", "template": "workspace"}],
+      "sections": [
       {"id": "home", "name": "Library", "template": "workspace"},
-      {"id": "structure", "name": "Structure", "template": "workspace", "keywords": ["editor", "group provisions"]},
       {"id": "review", "name": "Review", "keywords": ["example amendment"]},
       {"id": "lab", "name": "Rule lab", "keywords": ["shellfish", "quahog"]}
     ]}},

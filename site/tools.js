@@ -51,20 +51,18 @@ const integrations = [
     "name": "Lex",
     "logo": "prints/lex.svg",
     "root": "/lex/",
+    "unlisted": [
+      {
+        "id": "structure",
+        "name": "Structure",
+        "template": "workspace"
+      }
+    ],
     "sections": [
       {
         "id": "home",
         "name": "Library",
         "template": "workspace"
-      },
-      {
-        "id": "structure",
-        "name": "Structure",
-        "template": "workspace",
-        "keywords": [
-          "editor",
-          "group provisions"
-        ]
       },
       {
         "id": "review",

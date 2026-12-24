@@ -282,12 +282,17 @@ function load(state) {
   main.replaceChildren(frame,progress)
 }
 const validPath = path => typeof path === 'string' && path.length <= 160 && /^[a-z0-9-]+(?:\/[a-z0-9-]+){0,2}$/i.test(path)
+// Preserve bookmarked staff routes without listing them. The tool server
+// authenticates the user and authorizes access independently.
+function findSection(tool,id) {
+  return tool.sections.find(s => s.id === id) || tool.unlisted?.find(s => s.id === id)
+}
 function resolveRoute() {
   const [id,...parts] = location.hash.slice(2).split('/')
   const tool = tools.find(t => t.id === id)
   if (!tool || !location.hash.startsWith('#/')) return null
   const path = parts.join('/') || 'home'
-  const section = tool.sections.find(s => s.id === (parts[0] || 'home'))
+  const section = findSection(tool,parts[0] || 'home')
   if (!validPath(path) || (!section && (tool.sections.length || parts.length))) return null
   const direct = new URL(section?.entry || './',tool.root)
   direct.hash = parts.slice(1).join('/') || (section && (section.entry ?? './') === './' ? section.id : '')
@@ -385,7 +390,7 @@ window.addEventListener('message', e => {
     if (Number.isSafeInteger(m.request) && s.request === m.request) clearTimeout(s.timer)
     return
   }
-  if (!['push','replace'].includes(m.mode) || !s.tool.sections.some(t => t.id === m.path.split('/')[0])) return
+  if (!['push','replace'].includes(m.mode) || !findSection(s.tool,m.path.split('/')[0])) return
   if (s.path === m.path) return
   const url = linkTo(s.tool,m.path)
   if (m.mode === 'replace') {

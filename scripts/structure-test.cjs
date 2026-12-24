@@ -6,11 +6,23 @@ const origin = process.env.TEST_ORIGIN || 'http://127.0.0.1:8474'
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE})
   try {
     for (const width of [1280,390,320]) {
-      const page = await browser.newPage({viewport:{width:1280,height:860}})
+      // Optional authenticated browser state must belong to a disposable staff test account.
+      const storageState = process.env.LEX_STAFF_TEST_STATE
+      const page = await browser.newPage({viewport:{width:1280,height:860},storageState})
       const errors = []
       page.on('pageerror', error => errors.push(error.message))
       await page.goto(origin + '/woodblock/#/lex/structure')
       const f = page.frameLocator('main iframe')
+      if (!storageState) {
+        await page.setViewportSize({width,height:840})
+        await f.locator('html[data-embed] #structure-access').waitFor()
+        assert.equal(await f.locator('.editwrap, #all').count(),0)
+        assert.equal(await page.locator('#sections a[href$="/structure"]').count(),0)
+        assert.deepEqual(errors,[])
+        await page.close()
+        console.log('Public Structure gate passed at',width)
+        continue
+      }
       await f.locator('html[data-embed] #all').waitFor()
       await page.locator('.embed-progress').waitFor({state:'detached'})
       await page.setViewportSize({width,height:840})
