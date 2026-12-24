@@ -9,6 +9,7 @@
       "sections": [
         {"id": "home", "name": "Live Map", "template": "workspace"},
         {"id": "data", "name": "Forecast Data", "entry": "./models.html", "keywords": ["NOAA", "water level", "gauge", "pier"]},
+        {"id": "stations", "name": "Stations", "entry": "./", "template": "workspace", "keywords": ["observations", "water levels", "NOAA", "tide", "USGS", "KPVC", "PVHM3"]},
         {"id": "simulation", "name": "Simulation", "entry": "./", "template": "workspace", "keywords": ["simulator", "storm", "surge", "tide"]}
       ]
     }
