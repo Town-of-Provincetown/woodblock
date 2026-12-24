@@ -4,6 +4,7 @@ const integrations = [
     "id": "bigboard",
     "name": "Bigboard",
     "logo": "prints/bigboard.svg",
+    "family": "services",
     "root": "/tools/bigboard/",
     "mount": "/tools/",
     "sections": []
@@ -13,6 +14,7 @@ const integrations = [
     "name": "Harbormaster Forecast",
     "short": "Forecast",
     "logo": "prints/forecast.svg",
+    "family": "water",
     "root": "/tools/harbormaster-forecast/",
     "mount": "/tools/",
     "sections": [
@@ -78,6 +80,7 @@ const integrations = [
     "id": "data-catalog",
     "name": "Data Catalog",
     "logo": "prints/data-catalog.svg",
+    "family": "land",
     "root": "/data-catalog/",
     "sections": []
   },
@@ -85,6 +88,7 @@ const integrations = [
     "id": "lex",
     "name": "Lex",
     "logo": "prints/lex.svg",
+    "family": "services",
     "root": "/lex/",
     "unlisted": [
       {
@@ -128,6 +132,7 @@ const integrations = [
     "id": "design-system",
     "name": "Design System",
     "logo": "prints/design-system.svg",
+    "family": "all",
     "root": "/design-system/",
     "saved": true,
     "sections": [

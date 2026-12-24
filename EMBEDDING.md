@@ -94,3 +94,7 @@ A public link can use `#/harbormaster-forecast?time=now&view=harbor`. Copy the b
 Use Forecast’s standalone Share view action for custom cameras, layers, opacity and model settings. WoodBlock shares only the preset and time. Keep private reports, device coordinates, local labels, credentials and preferences out of URLs. Never send the full local storage record. Tools owns local persistence and handles saving and deleting named views.
 
 Run node scripts/public-state.cjs with the loopback TEST_ORIGIN above and the Design System #5 checkout mounted at /design-system/. The test supplies a synthetic Forecast peer through browser interception and exercises the deployed schema. Recheck the actual Tools #48 page, mobile and desktop, including direct opening and old clients, before adding a production entry.
+
+## Directory color and motion
+
+Set `family` in tools.json to `water`, `land`, `services` or `all` for the Design System. This controls directory accents and selection feedback. The original logo and destination stay with the tool. Shared colors and timing come from /design-system/tokens.css. Embedded tools opt into their own control treatments using the Tool Kit.
