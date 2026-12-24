@@ -138,7 +138,8 @@ const integrations = [
       {
         "id": "kit",
         "name": "Tool Kit",
-        "entry": "./kit/"
+        "entry": "./kit/",
+        "template": "workspace"
       },
       {
         "id": "templates",
@@ -161,18 +162,6 @@ const integrations = [
       {
         "id": "mix",
         "name": "Mix & Match",
-        "template": "workspace"
-      },
-      {
-        "id": "explorer",
-        "name": "Explorer",
-        "entry": "./explorer/",
-        "template": "workspace"
-      },
-      {
-        "id": "review",
-        "name": "Review App Screens",
-        "entry": "./review/",
         "template": "workspace"
       }
     ]
