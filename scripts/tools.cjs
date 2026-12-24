@@ -51,25 +51,8 @@ function baseRows(ref) {
   return git('ls-tree', ref, '--', 'updates.json') ? JSON.parse(git('show', ref + ':updates.json')) : []
 }
 updates.validate(rows, base && baseRows(base))
-const {recent, history} = updates.render(rows, escape)
+const recent = updates.render(rows, escape)
 const home = between(between(read('index.html'), 'tool menu', menu), 'tool tiles', tiles)
 write('index.html', between(home, 'updates', recent))
-write('updates.html', `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="woodblock.svg">
-<link rel="stylesheet" href="styles.css">
-<title>All updates · WoodBlock</title>
-</head>
-<body>
-<main class="history">
-<a class="history-link" href="./">← WoodBlock home</a>
-<h1>All updates</h1>
-<div id="activity">${history}</div>
-</main>
-</body></html>
-`)
 write('about.html', between(read('about.html'), 'tool menu', menu))
 write('tools.js', script)

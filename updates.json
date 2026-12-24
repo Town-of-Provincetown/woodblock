@@ -18,5 +18,6 @@
   {"date":"2026-12-24","tool":"bigboard","note":"Track releases inside WoodBlock with smoother transitions when readings and filters change.","source":"tools@2af68996a8893b07233cca43109e7e215d12c411"},
   {"date":"2026-12-24","tool":"harbormaster-forecast","note":"Open History to replay past forecasts. Readings and controls now transition more smoothly.","source":"tools@2af68996a8893b07233cca43109e7e215d12c411"},
   {"date":"2026-12-24","tool":"woodblock","note":"See the latest change for each tool and browse earlier updates in one place."},
-  {"date":"2026-12-24","tool":"design-system","note":"Selected buttons now use a solid fill without a gradient underline.","source":"design-system@807b80e3acd3ad11584d4ef2d932f0a2f8b568c1"}
+  {"date":"2026-12-24","tool":"design-system","note":"Selected buttons now use a solid fill without a gradient underline.","source":"design-system@807b80e3acd3ad11584d4ef2d932f0a2f8b568c1"},
+  {"date":"2026-12-24","tool":"woodblock","note":"Open All updates to see WoodBlock’s change history on GitHub."}
 ]
