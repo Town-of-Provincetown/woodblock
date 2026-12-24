@@ -36,17 +36,17 @@ function validate(rows, base) {
 function render(rows, escape) {
   const published = rows.filter(r => r.note).reverse().sort((a,b) => b.date.localeCompare(a.date))
   const latest = new Set()
-  const recent = [], history = []
+  const recent = []
   for (const {date,tool,note} of published) {
+    if (latest.has(tool)) continue
     const {url,name} = directory.get(tool)
     const when = new Date(date).toLocaleDateString('en-US', {timeZone:'UTC',month:'short',day:'numeric',year:'numeric'})
     const link = '<a class="change" href="' + escape(url) + '"><strong>' + escape(name) +
       '</strong><span>' + escape(note) + '</span><time datetime="' + date + '">' + when + '</time></a>'
-    history.push(link)
-    if (!latest.has(tool)) recent.push(link)
+    recent.push(link)
     latest.add(tool)
   }
-  return {recent: recent.join('\n'), history: history.join('\n')}
+  return recent.join('\n')
 }
 
 module.exports = {validate, render}

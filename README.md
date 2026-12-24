@@ -26,10 +26,10 @@ the newest last for a given date. For internal work give a specific reason inste
 {"noImpact":"Only the deployment retry test changed."}
 ```
 
-Run `node scripts/tools.cjs` and commit both generated HTML files when changed.
+Run `node scripts/tools.cjs` and commit the generated files when changed.
 Run `UPDATE_BASE=origin/production bash scripts/pages.sh test` after fetching.
-The homepage shows the newest entry per tool. All updates shows every public
-note, newest first. Internal reasons stay in the public repository only.
+The homepage shows the newest entry per tool. All updates links to WoodBlock’s
+production commit history on GitHub. Internal reasons stay in the public repository only.
 Correct published notes with a follow-up entry.
 
 ### Independent releases

@@ -343,7 +343,5 @@ header .brand.compact{
 }
 @keyframes wb-fade {from{opacity:.35}}
 
-.history{max-width:44rem;margin:2rem auto;padding:0 1rem}
-.history h1{margin:1.5rem 0 1rem}
 .history-link{font-size:14px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 #activity a.change:is(:hover,:focus-visible) strong{text-decoration:underline}
