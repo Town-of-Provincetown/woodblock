@@ -82,6 +82,49 @@ const integrations = [
     "sections": []
   },
   {
+    "id": "lex",
+    "name": "Lex",
+    "logo": "prints/lex.svg",
+    "root": "/lex/",
+    "unlisted": [
+      {
+        "id": "structure",
+        "name": "Structure",
+        "template": "workspace"
+      }
+    ],
+    "sections": [
+      {
+        "id": "home",
+        "name": "Home",
+        "keywords": [
+          "computational law",
+          "Lean 4"
+        ]
+      },
+      {
+        "id": "catalog",
+        "name": "Library",
+        "template": "workspace"
+      },
+      {
+        "id": "review",
+        "name": "Review",
+        "keywords": [
+          "example amendment"
+        ]
+      },
+      {
+        "id": "lab",
+        "name": "Rule Lab",
+        "keywords": [
+          "shellfish",
+          "quahog"
+        ]
+      }
+    ]
+  },
+  {
     "id": "design-system",
     "name": "Design System",
     "logo": "prints/design-system.svg",

@@ -76,7 +76,7 @@ const ds = home + '#/design-system'
  for(const prefix of ['development/','staging/','']){
    await p.goto(home+prefix+'#/design-system/kit')
    await f.locator('#choices').waitFor()
-   assert.equal(await p.locator('iframe').getAttribute('src'),origin+'/design-system/'+prefix+'kit/?embed=woodblock&layout=v1')
+   assert.equal(await p.locator('main iframe').getAttribute('src'),origin+'/design-system/'+prefix+'kit/?embed=woodblock&layout=v1')
  }
  assert.equal(errors.length,0)
  console.log('Navigation passed')

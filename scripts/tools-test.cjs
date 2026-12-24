@@ -54,7 +54,7 @@ const starter = {id:'starter', name:'Dock Requests', logo:'woodblock.svg', root:
       await p.locator('#sections a').filter({hasText:/^About$/}).click()
       await title('About')
       await f.getByRole('heading', {name:'About Dock Requests'}).waitFor()
-      assert.equal(await p.locator('iframe').count(), 1)
+      assert.equal(await p.locator('main iframe').count(), 1)
       await p.goBack(); await title('Requests')
       assert.equal(await f.locator('#rows tr').count(), 5, 'switching sections keeps the tool running')
 
@@ -143,9 +143,9 @@ const starter = {id:'starter', name:'Dock Requests', logo:'woodblock.svg', root:
       await p.goto(direct)
       await p.locator('#app-root[data-mode=simulation] h1').waitFor()
       await p.goto(home + '#/harbormaster-forecast/unknown')
-      assert.equal(await p.locator('iframe').count(), 0)
+      assert.equal(await p.locator('main iframe').count(), 0)
       await p.goto(home + 'staging/#/harbormaster-forecast')
-      assert.equal(await p.locator('iframe').getAttribute('src'), origin + '/tools/staging/harbormaster-forecast/?embed=woodblock&layout=v1#home')
+      assert.equal(await p.locator('main iframe').getAttribute('src'), origin + '/tools/staging/harbormaster-forecast/?embed=woodblock&layout=v1#home')
 
       // A single-page tool that keeps its own header outside WoodBlock.
       await p.goto(home)

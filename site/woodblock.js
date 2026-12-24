@@ -269,6 +269,7 @@ async function connectPublicView(state) {
 function ready(state) {
   if (active !== state || !state.frame) return
   clearTimeout(state.timer)
+  clearTimeout(state.progressTimer)
   state.progress?.remove()
   state.ready = true
   if (state.readyPath === state.path) connectPublicView(state)
@@ -276,6 +277,7 @@ function ready(state) {
 function fail(state) {
   if (active !== state) return
   clearTimeout(state.timer)
+  clearTimeout(state.progressTimer)
   state.channel?.close()
   state.frame = null
   const notice = document.createElement('div')
@@ -292,18 +294,23 @@ function navigate(state,path) {
     version:1, tool:state.tool.id, type:'tool.navigate', path, request:state.request
   },state.tool.root.origin)
 }
+function embeddedURL(address) {
+  const url = new URL(address)
+  url.searchParams.set('embed','woodblock')
+  url.searchParams.set('layout','v1')
+  return url
+}
+
 function load(state) {
   const frame = document.createElement('iframe')
   state.frame = frame
   frame.title = state.tool.name + (state.section ? ' / ' + state.section.name : '')
-  const src = new URL(state.direct)
+  const src = embeddedURL(state.direct)
   const progress = document.createElement('p')
   progress.className = 'embed-progress'
   progress.setAttribute('role','status')
   progress.append('Loading ' + state.tool.name + '… ',anchor(state.direct,'Open directly ↗'))
   state.progress = progress
-  src.searchParams.set('embed','woodblock')
-  src.searchParams.set('layout','v1')
   frame.src = src
   frame.onerror = () => fail(state)
   frame.onload = () => {
@@ -315,16 +322,26 @@ function load(state) {
       .catch(() => fail(state))
   }
   state.timer = setTimeout(() => fail(state), 9000)
-  main.replaceChildren(frame,progress)
+  if (state.tool.id === 'lex') {
+    main.replaceChildren(frame)
+    state.progressTimer = setTimeout(() => {
+      if (active === state && !state.ready && state.frame === frame) main.append(progress)
+    },1000)
+  } else main.replaceChildren(frame,progress)
 }
 const validPath = path => typeof path === 'string' && path.length <= 160 && /^[a-z0-9-]+(?:\/[a-z0-9-]+){0,2}$/i.test(path)
+// Preserve bookmarked staff routes without listing them. The tool server
+// authenticates the user and authorizes access independently.
+function findSection(tool,id) {
+  return tool.sections.find(s => s.id === id) || tool.unlisted?.find(s => s.id === id)
+}
 function resolveRoute() {
   const [route,...query] = location.hash.slice(2).split('?')
   const [id,...parts] = route.split('/')
   const tool = tools.find(t => t.id === id)
   if (!tool || !location.hash.startsWith('#/')) return null
   const path = parts.join('/') || 'home'
-  const section = tool.sections.find(s => s.id === (parts[0] || 'home'))
+  const section = findSection(tool,parts[0] || 'home')
   if (!validPath(path) || (!section && (tool.sections.length || parts.length))) return null
   const direct = new URL(section?.entry || './',tool.root)
   direct.hash = parts.slice(1).join('/') || (section && (section.entry ?? './') === './' ? section.id : '')
@@ -344,6 +361,7 @@ function showRoute() {
     document.body.classList.remove('embedded','long')
     last.channel?.close()
     clearTimeout(last.timer)
+    clearTimeout(last.progressTimer)
   }
   main.dataset.template = next ? pageTemplate(next.section) : "home"
   active = next
@@ -430,7 +448,7 @@ window.addEventListener('message', e => {
     }
     return
   }
-  if (!['push','replace'].includes(m.mode) || !s.tool.sections.some(t => t.id === m.path.split('/')[0])) return
+  if (!['push','replace'].includes(m.mode) || !findSection(s.tool,m.path.split('/')[0])) return
   if (s.path === m.path) return
   const url = linkTo(s.tool,m.path)
   if (m.mode === 'replace') {
