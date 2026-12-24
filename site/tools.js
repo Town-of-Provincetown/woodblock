@@ -75,6 +75,13 @@ const integrations = [
     ]
   },
   {
+    "id": "data-catalog",
+    "name": "Data Catalog",
+    "logo": "prints/data-catalog.svg",
+    "root": "/data-catalog/",
+    "sections": []
+  },
+  {
     "id": "lex",
     "name": "Lex",
     "logo": "prints/lex.svg",
