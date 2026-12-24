@@ -1,8 +1,8 @@
 [
-  {"id": "bigboard", "name": "Bigboard", "task": "Track releases", "logo": "prints/bigboard.svg", "url": "https://town-of-provincetown.github.io/tools/bigboard/",
+  {"id": "bigboard", "family": "services", "name": "Bigboard", "task": "Track releases", "logo": "prints/bigboard.svg", "url": "https://town-of-provincetown.github.io/tools/bigboard/",
     "shell": {"root": "/tools/bigboard/", "mount": "/tools/", "sections": []}},
   {
-    "id": "harbormaster-forecast", "name": "Harbormaster Forecast", "short": "Forecast", "task": "Explore live map forecasts", "logo": "prints/forecast.svg", "url": "https://town-of-provincetown.github.io/tools/harbormaster-forecast/",
+    "id": "harbormaster-forecast", "family": "water", "name": "Harbormaster Forecast", "short": "Forecast", "task": "Explore live map forecasts", "logo": "prints/forecast.svg", "url": "https://town-of-provincetown.github.io/tools/harbormaster-forecast/",
     "shell": {
       "root": "/tools/harbormaster-forecast/",
       "mount": "/tools/",
@@ -15,9 +15,9 @@
       ]
     }
   },
-  {"id": "data-catalog", "name": "Data Catalog", "task": "Find public datasets", "logo": "prints/data-catalog.svg", "url": "https://town-of-provincetown.github.io/data-catalog/",
+  {"id": "data-catalog", "family": "land", "name": "Data Catalog", "task": "Find public datasets", "logo": "prints/data-catalog.svg", "url": "https://town-of-provincetown.github.io/data-catalog/",
     "shell": {"root": "/data-catalog/", "sections": []}},
-  {"id": "lex", "name": "Lex", "task": "Look up a bylaw", "logo": "prints/lex.svg", "url": "https://town-of-provincetown.github.io/lex/",
+  {"id": "lex", "family": "services", "name": "Lex", "task": "Look up a bylaw", "logo": "prints/lex.svg", "url": "https://town-of-provincetown.github.io/lex/",
     "shell": {"root": "/lex/",
       "unlisted": [{"id": "structure", "name": "Structure", "template": "workspace"}],
       "sections": [
@@ -26,11 +26,11 @@
       {"id": "review", "name": "Review", "keywords": ["example amendment"]},
       {"id": "lab", "name": "Rule Lab", "keywords": ["shellfish", "quahog"]}
     ]}},
-  {"id": "bid-manager", "name": "Bid Manager", "task": "Follow Town bids", "logo": "prints/bid-manager.svg", "url": "https://town-of-provincetown.github.io/tools/bid-manager/"},
-  {"id": "water-level", "name": "Water Level", "task": "Check tides and surge", "logo": "prints/water-level.svg", "url": "https://town-of-provincetown.github.io/tools/water-level/"},
-  {"id": "macmillan", "name": "MacMillan Pier", "task": "Explore the pier in 3D", "logo": "prints/macmillan.svg", "url": "https://town-of-provincetown.github.io/macmillan/"},
+  {"id": "bid-manager", "family": "services", "name": "Bid Manager", "task": "Follow Town bids", "logo": "prints/bid-manager.svg", "url": "https://town-of-provincetown.github.io/tools/bid-manager/"},
+  {"id": "water-level", "family": "water", "name": "Water Level", "task": "Check tides and surge", "logo": "prints/water-level.svg", "url": "https://town-of-provincetown.github.io/tools/water-level/"},
+  {"id": "macmillan", "family": "land", "name": "MacMillan Pier", "task": "Explore the pier in 3D", "logo": "prints/macmillan.svg", "url": "https://town-of-provincetown.github.io/macmillan/"},
   {
-    "id": "design-system", "name": "Design System", "task": "Try design patterns", "logo": "prints/design-system.svg", "url": "https://town-of-provincetown.github.io/design-system/",
+    "id": "design-system", "family": "all", "name": "Design System", "task": "Try design patterns", "logo": "prints/design-system.svg", "url": "https://town-of-provincetown.github.io/design-system/",
     "shell": {
       "root": "/design-system/",
       "saved": true,
@@ -45,5 +45,5 @@
       ]
     }
   },
-  {"id": "pierkeeper", "name": "PierKeeper", "task": "Manage moorings", "logo": "prints/pierkeeper.svg", "url": "https://pierkeeper.com/provincetown-ma"}
+  {"id": "pierkeeper", "family": "water", "name": "PierKeeper", "task": "Manage moorings", "logo": "prints/pierkeeper.svg", "url": "https://pierkeeper.com/provincetown-ma"}
 ]

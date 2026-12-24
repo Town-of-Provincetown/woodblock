@@ -365,6 +365,8 @@ function showRoute() {
   }
   main.dataset.template = next ? pageTemplate(next.section) : "home"
   active = next
+  if (next?.tool.family) trail.dataset.family = next.tool.family
+  else delete trail.dataset.family
   footer.hidden = !!next
   if (!next) {
     document.title = homeTitle
