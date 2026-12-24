@@ -89,6 +89,14 @@ const integrations = [
     "sections": [
       {
         "id": "home",
+        "name": "Home",
+        "keywords": [
+          "computational law",
+          "Lean 4"
+        ]
+      },
+      {
+        "id": "catalog",
         "name": "Library",
         "template": "workspace"
       },
