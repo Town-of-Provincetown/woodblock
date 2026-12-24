@@ -14,6 +14,7 @@ verify() {
   if [[ -f "$dir/home-cache.js" ]]; then files+=(home-cache.js); fi
   if [[ -f "$dir/registry.js" ]]; then files+=(registry.js); fi
   if [[ -f "$dir/tools.js" ]]; then files+=(tools.js); fi
+  if [[ -f "$dir/updates.html" ]]; then files+=(updates.html); fi
   for f in "${files[@]}"; do
     read_live "$prefix$f" | cmp - "$dir/$f" || return 1
   done
@@ -84,6 +85,7 @@ case "$1" in
   wait-artifacts) wait_artifacts ;;
   test)
     node scripts/check.cjs
+    node scripts/updates.test.cjs
     test -s index.html || test -s site/index.html
     dir=$(mktemp -d)
     extract "$(git rev-parse HEAD)" "$dir"

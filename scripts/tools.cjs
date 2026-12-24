@@ -42,6 +42,34 @@ function write(name, text) {
   assert.equal(fs.existsSync(file) && fs.readFileSync(file, 'utf8'), text, `Run node scripts/tools.cjs to update ${name}`)
 }
 const read = name => fs.readFileSync(path.join(site, name), 'utf8')
-write('index.html', between(between(read('index.html'), 'tool menu', menu), 'tool tiles', tiles))
+const updates = require('./updates.cjs')
+const rows = require('../updates.json')
+const base = process.env.UPDATE_BASE
+function baseRows(ref) {
+  const git = (...args) => require('node:child_process').execFileSync('git', args, {encoding:'utf8'})
+  // The first proposal introduces the ledger.
+  return git('ls-tree', ref, '--', 'updates.json') ? JSON.parse(git('show', ref + ':updates.json')) : []
+}
+updates.validate(rows, base && baseRows(base))
+const {recent, history} = updates.render(rows, escape)
+const home = between(between(read('index.html'), 'tool menu', menu), 'tool tiles', tiles)
+write('index.html', between(home, 'updates', recent))
+write('updates.html', `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="woodblock.svg">
+<link rel="stylesheet" href="styles.css">
+<title>All updates · WoodBlock</title>
+</head>
+<body>
+<main class="history">
+<a class="history-link" href="./">← WoodBlock home</a>
+<h1>All updates</h1>
+<div id="activity">${history}</div>
+</main>
+</body></html>
+`)
 write('about.html', between(read('about.html'), 'tool menu', menu))
 write('tools.js', script)

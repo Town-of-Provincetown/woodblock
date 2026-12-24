@@ -15,7 +15,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 2
           persist-credentials: false
+      - name: Check release notes against production
+        run: node scripts/tools.cjs --check
+        env:
+          UPDATE_BASE: ${{ github.event.pull_request.base.sha }}
       - run: |
           node --check site/woodblock.js
           bash scripts/pages.sh test

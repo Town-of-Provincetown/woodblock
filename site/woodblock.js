@@ -116,7 +116,7 @@ function updateSearch() {
   if (!results.hidden) filter()
 }
 for (const tool of tools) {
-  for (const a of document.querySelectorAll('a[data-task],a.square')) {
+  for (const a of document.querySelectorAll('a[data-task],a.square,a.change')) {
     if (a.pathname === tool.destination) a.href = linkTo(tool)
   }
   enrich(tool).then(() => {

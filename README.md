@@ -11,3 +11,45 @@ The publisher archives the prior verified site before upload and checks the new 
 ## Integrated tools
 
 [Embedding v1](EMBEDDING.md) documents the manifest, routes, message exchange, local testing and release order. Keep tool implementations in their own repositories.
+
+## Recent updates
+
+Each production PR must append to `updates.json`. Keep previous decisions intact.
+Write one plain-language sentence per affected tool using its ID in `tools.json`
+or `woodblock` for the directory. Use UTC dates. Append in release order, with
+the newest last for a given date. For internal work give a specific reason instead.
+
+```json
+{"date":"2026-12-24","tool":"lex","note":"Find bylaws and regulations on the Lex homepage."}
+```
+```json
+{"noImpact":"Only the deployment retry test changed."}
+```
+
+Run `node scripts/tools.cjs` and commit both generated HTML files when changed.
+Run `UPDATE_BASE=origin/production bash scripts/pages.sh test` after fetching.
+The homepage shows the newest entry per tool. All updates shows every public
+note, newest first. Internal reasons stay in the public repository only.
+Correct published notes with a follow-up entry.
+
+### Independent releases
+
+Every six hours **Review tool releases** scans the production history of the six
+linked public repositories, starting at the December 24 rollout snapshots.
+It follows first parents so a promotion counts once. It also runs manually with
+`node scripts/collect.cjs` using an authenticated GitHub CLI. A nonzero exit
+signals a collection error or outstanding decisions. Inspect the run log and
+the **release-candidates** artifact. The scan has read access only.
+
+Tool maintainers can include one line per tool in the production PR body,
+such as `Release note (bigboard): Follow releases from the new dashboard.`
+or `No public impact: Only test coverage changed.` The collector proposes
+these lines and lists merges without notes for manual review.
+
+The WoodBlock maintainer should verify the deployment and review each change
+oldest first per repository. Append the approved notes or reason with the
+report's exact `source` field (repository@commit) to the ledger in a checked
+WoodBlock PR. Include all affected tools in the same review, especially in
+the shared Tools repository. Do not skip ahead of an unverified change.
+The newest recorded source in each production history ends the next scan.
+A source PR cannot directly publish text or block a separate tool deployment.
