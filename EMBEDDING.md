@@ -70,7 +70,9 @@ Under Town standard 7ef85bd both projects use Direct Alpha. Verify the Lex produ
 
 [Design System #5](https://github.com/Town-of-Provincetown/design-system/pull/5) defines the public-state-v1 capability. WoodBlock loads its module only for a matching tool and section in the local publicSchemas registry. Register a section after verifying its standalone decoder and embedded child with the published kit. Neither a remote manifest nor an iframe can register a codec.
 
-[Tools #48](https://github.com/Town-of-Provincetown/tools/issues/48) uses the Forecast home section and two optional public fields. Stations opens on the live map at `#/harbormaster-forecast/stations`. Simulation and station routes never accept public state.
+[Tools #48](https://github.com/Town-of-Provincetown/tools/issues/48) uses the Forecast home section and two optional public fields. Stations opens on the live map at `#/harbormaster-forecast/stations`. Simulation, Stations and History do not accept the live map’s public state.
+
+[Tools #49](https://github.com/Town-of-Provincetown/tools/issues/49) opens History at `#/harbormaster-forecast/history`. Search for “playback” or choose History in the Forecast menu. Open directly launches standalone History at `/tools/harbormaster-forecast/#history`. To share a specific historical frame, use Forecast’s Pinned link. Choose Live Map to resume current readings.
 
 | Field | Allowed values | Meaning |
 | --- | --- | --- |
