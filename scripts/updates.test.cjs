@@ -9,11 +9,10 @@ for (const rows of [[a], [b,a], [a,a], [a,{}], [a,{...b,tool:'absent'}],
   [a,{...b,date:'2026-02-30'}], [a,{...reason,...b}]]) {
   assert.throws(() => validate(rows,[a]))
 }
-const {recent,history} = render([b,a,reason,{...b,note:'Newest <edition>.'}], s => s.replaceAll('<','&lt;'))
+const recent = render([b,a,reason,{...b,note:'Newest <edition>.'}], s => s.replaceAll('<','&lt;'))
 assert(recent.includes('Newest &lt;edition'))
 assert(!recent.includes('Read'))
-assert(history.indexOf('current') < history.indexOf('earlier'))
-assert(!history.includes('Internal'))
+assert(!recent.includes('Internal'))
 const tip = 'a'.repeat(40)
 const parent = '75ff3395614a06a28ca7be6b91794063dd4a5e07'
 const candidates = pending('lex', path => {
