@@ -153,7 +153,7 @@ function toolMenu(state) {
   const summary = document.createElement('summary')
   summary.title = 'Switch ' + state.tool.name + ' section'
   const list = document.createElement('div')
-  list.className = 'menu'
+  list.className = 'menu wb-popover'
   details.append(summary,list)
   details.addEventListener('keydown', e => {
     if (e.key === 'Escape') { details.open = false; summary.focus() }

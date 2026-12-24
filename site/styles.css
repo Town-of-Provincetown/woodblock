@@ -36,7 +36,7 @@ h1,h2,h3{line-height:1.24;letter-spacing:-.028em;font-weight:660}
 h1{font-size:30px}h2{font-size:21px}h3{font-size:16px}
 a,button,summary{cursor:pointer;color:inherit;text-decoration:none}
 a:hover,button:hover,summary:hover{color:var(--blue)}
-button,input,kbd{font:inherit;background:white;border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+button,input{font:inherit;background:white;border:1px solid var(--line);border-radius:6px;padding:5px 9px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .skip{position:absolute;left:10px;top:-100px;background:white;padding:10px;z-index:5}
 .skip:focus{top:8px}
@@ -58,7 +58,7 @@ header details summary{
 header details:is([open],:hover) summary{background:#f6f9ff;border-color:#aebed8;color:var(--blue)}
 header details[open] summary{background:var(--tint)}
 @media(prefers-reduced-motion:no-preference){
- header details summary{transition:background-color 150ms,border-color 150ms,color 150ms}
+ header details summary{transition:background-color var(--wb-interaction,150ms),border-color var(--wb-interaction,150ms),color var(--wb-interaction,150ms)}
 }
 @media(min-width:841px){header details .menu{top:calc(100% + 6px);left:0}}
 :is(#tools,#sections)[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
@@ -67,17 +67,14 @@ header details[open] summary{background:var(--tint)}
 :is(#tools,#sections) summary{list-style:none}
 :is(#tools,#sections) summary::-webkit-details-marker{display:none}
 :is(#tools,#sections) summary:after{content:'';display:inline-block;flex:none;width:.32em;height:.32em;margin:0 3px .12em .32em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-.menu,#results{border-radius:10px;padding:6px;background:white;border:1px solid var(--line);box-shadow:0 12px 32px #10394420}
 .menu{position:absolute;top:100%;left:-20px;width:255px;max-height:70vh;overflow:auto}
-.menu a,#results a{display:block;padding:11px;border-radius:6px;font-size:14px}
-.menu a:hover,#results a:hover,#results [aria-selected=true]{background:var(--tint)}
 header .bar{gap:50px;min-height:56px}
 #search{position:relative;font-size:13px;color:#435a5e;flex:1 0 82px;container-type:inline-size}
 #query{width:100%;min-width:0;height:var(--control-height);border-radius:8px;padding:5px 58px 5px 35px;color:var(--ink)}
 #query::placeholder{color:#435a5e}
 #search svg,#search kbd{position:absolute;pointer-events:none}
 #search svg{left:10px}
-#search kbd{right:9px;padding:1px 4px;font-size:11px}
+#search kbd{right:9px;font-size:11px}
 #results{position:absolute;top:calc(100% + 6px);right:0;width:100%;min-width:min(260px,92vw);max-height:60dvh;overflow:auto;color:var(--ink)}
 #results p{padding:11px}
 @container (width < 190px){#search kbd{display:none}#query{padding-right:5px}}
@@ -225,13 +222,12 @@ header .brand.compact{
   .section-change::view-transition-new(brand),.section-change::view-transition-new(tool){animation:none}
   ::view-transition-group(shortcut){z-index:2}
   header summary:after{transition:transform 200ms ease,margin-bottom 200ms ease}
-  .menu a,.menu button,#results a,#query{transition:background-color 130ms,color 130ms,border-color 130ms}
-  .menu,#results{animation:fade-in 150ms ease-out}
+  #query{transition:background-color var(--wb-interaction,150ms),color var(--wb-interaction,150ms),border-color var(--wb-interaction,150ms)}
   @supports selector(details::details-content) and (transition-behavior:allow-discrete){
     @media(min-width:841px){header details::details-content{transition:content-visibility 105ms allow-discrete}}
     header details .menu,#results{
       animation:none;
-      transition:opacity 150ms ease-out,display 105ms allow-discrete;
+      transition:opacity var(--wb-interaction,150ms) ease-out,display 105ms allow-discrete;
     }
     header details:not([open]) .menu,#results[hidden]{
       opacity:0;pointer-events:none;transition-duration:105ms;
