@@ -266,6 +266,7 @@ async function connectPublicView(state) {
 function ready(state) {
   if (active !== state || !state.frame) return
   clearTimeout(state.timer)
+  clearTimeout(state.progressTimer)
   state.progress?.remove()
   state.ready = true
   if (state.readyPath === state.path) connectPublicView(state)
@@ -273,6 +274,7 @@ function ready(state) {
 function fail(state) {
   if (active !== state) return
   clearTimeout(state.timer)
+  clearTimeout(state.progressTimer)
   state.channel?.close()
   state.frame = null
   const notice = document.createElement('div')
@@ -312,7 +314,12 @@ function load(state) {
       .catch(() => fail(state))
   }
   state.timer = setTimeout(() => fail(state), 9000)
-  main.replaceChildren(frame,progress)
+  if (state.tool.id === 'lex') {
+    main.replaceChildren(frame)
+    state.progressTimer = setTimeout(() => {
+      if (active === state && !state.ready && state.frame === frame) main.append(progress)
+    },1000)
+  } else main.replaceChildren(frame,progress)
 }
 const validPath = path => typeof path === 'string' && path.length <= 160 && /^[a-z0-9-]+(?:\/[a-z0-9-]+){0,2}$/i.test(path)
 // Preserve bookmarked staff routes without listing them. The tool server
@@ -346,6 +353,7 @@ function showRoute() {
     document.body.classList.remove('embedded','long')
     last.channel?.close()
     clearTimeout(last.timer)
+    clearTimeout(last.progressTimer)
   }
   main.dataset.template = next ? pageTemplate(next.section) : "home"
   active = next
