@@ -41,6 +41,12 @@ const origin = process.env.TEST_ORIGIN || 'http://127.0.0.1:8474'
       await f.getByText('Quahog size test').click()
       await p.waitForURL('**/#/lex/lab')
       await f.getByText('Quahog size limits',{exact:true}).waitFor()
+      assert.deepEqual(await f.locator('#result .tag').allTextContents(),['Fail','Pass'])
+      await f.getByRole('button',{name:'Split 10 + 10'}).click()
+      assert.deepEqual(await f.locator('#result .tag').allTextContents(),['Fail','Fail'])
+      assert.equal(await f.locator('.lab-container').count(),2)
+      assert(await f.locator('.rule-lab, .lab-grid .panel').evaluateAll(nodes =>
+        nodes.every(el => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().right <= innerWidth)))
       await p.goBack()
       await f.locator('.catalog').waitFor()
       await select('Review')

@@ -88,7 +88,7 @@ const integrations = [
       },
       {
         "id": "lab",
-        "name": "Rule lab",
+        "name": "Rule Lab",
         "keywords": [
           "shellfish",
           "quahog"

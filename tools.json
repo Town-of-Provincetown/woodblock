@@ -21,7 +21,7 @@
       "sections": [
       {"id": "home", "name": "Library", "template": "workspace"},
       {"id": "review", "name": "Review", "keywords": ["example amendment"]},
-      {"id": "lab", "name": "Rule lab", "keywords": ["shellfish", "quahog"]}
+      {"id": "lab", "name": "Rule Lab", "keywords": ["shellfish", "quahog"]}
     ]}},
   {"id": "bid-manager", "name": "Bid Manager", "task": "Follow Town bids", "logo": "prints/bid-manager.svg", "url": "https://town-of-provincetown.github.io/tools/bid-manager/"},
   {"id": "water-level", "name": "Water Level", "task": "Check tides and surge", "logo": "prints/water-level.svg", "url": "https://town-of-provincetown.github.io/tools/water-level/"},
