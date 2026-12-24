@@ -27,6 +27,12 @@ const ds = home + '#/design-system'
      getComputedStyle(el,'::after').backgroundImage === 'none')))
  }
  await p.goto(home)
+ // A longer updates column must not stretch the tool cards.
+ const cardHeights = () => p.locator('.square').evaluateAll(cards=>cards.map(c=>c.offsetHeight))
+ const heights = await cardHeights()
+ const extraUpdates = await p.addStyleTag({content:'#activity { padding-bottom: 600px }'})
+ assert.deepEqual(await cardHeights(),heights)
+ await extraUpdates.evaluate(style=>style.remove())
  await checkNoUnderline(p.locator('.square'))
  await p.hover('.square[href*="design-system"]')
  await checkNoUnderline(p.locator('.square:hover'))

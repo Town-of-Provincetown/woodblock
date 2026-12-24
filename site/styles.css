@@ -89,7 +89,7 @@ header .bar{gap:50px;min-height:56px}
 }
 .mission h1{font:700 clamp(40px,4vw,54px)/1.04 var(--wb-font,Inter,sans-serif);letter-spacing:-.055em}
 .mission p{font-size:16px;line-height:1.6;margin-top:16px;color:#414b59}
-.squares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;scroll-margin-top:100px}
+.squares{display:grid;align-self:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;scroll-margin-top:100px}
 .square{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1;padding:9%;border:1px solid var(--line);border-radius:8px}
 .square img{width:55%;margin:-1% 0 0 -5%}
 .square h2{font-size:15px;line-height:1.2;letter-spacing:-.02em}
