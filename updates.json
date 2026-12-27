@@ -52,5 +52,18 @@
   {"noImpact":"Adds the Agents tile. The Tools release carries the public note for Agents."},
   {"date":"2026-12-27","tool":"woodblock","note":"The WoodBlock logo and name now stay the same in the header on Home and inside every tool."},
   {"date":"2026-12-27","tool":"woodblock","note":"Harbormaster Forecast is retired. Use Weather Station and Water Level instead."},
-  {"date":"2026-12-27","tool":"weather-station","note":"Bookmark or share the Weather Station Timeline, Wind calendar or History, each with its own address."}
+  {"date":"2026-12-27","tool":"weather-station","note":"Bookmark or share the Weather Station Timeline, Wind calendar or History, each with its own address."},
+  {"noImpact":"Only the release tooling changed.","source":"tools@a9b439c7ad55631e111120c233a30d2a90bd2750"},
+  {"date":"2026-12-27","tool":"agents","note":"Connect Claude, ChatGPT and other AI assistants to the Town Data Catalog.","source":"tools@dbdb62e56cf566fa8b2601054e8e0d090b10102e"},
+  {"date":"2026-12-27","tool":"water-level","note":"See every forecast run on the main chart, how far off each one was, and a Provincetown-tuned forecast (beta).","source":"tools@b8c34af2b7978d725f461e960f1e8a0c096e3385"},
+  {"date":"2026-12-27","tool":"weather-station","note":"See measured and forecast wind, water level, temperature and rain on one timeline, and a 30-day wind calendar.","source":"tools@ec9ac0772223b90a6f4451852fb166cd54f592cb"},
+  {"date":"2026-12-27","tool":"water-level","note":"The Provincetown-tuned forecast (beta) line is thinner, so it no longer crowds the National Weather Service forecast.","source":"tools@4951b2c84dd0992396bf4d9bf73f41010ebd8128"},
+  {"noImpact":"Answers and tools stay the same. The server only handles heavy use better.","source":"data-catalog@c0644140a064254f65bb2dfc9e4300937182d657"},
+  {"date":"2026-12-27","tool":"bigboard","note":"See the verified release status of every Town tool, including Weather Station and Agents.","source":"tools@8e6a3a769e403e29c4dc564ceb70444bb0cd859b"},
+  {"noImpact":"Only release checks and instructions changed.","source":"tools@7eb2e30e2458e63599154e2d4142227fd3c7c75c"},
+  {"noImpact":"WoodBlock already announced that Harbormaster Forecast is retired.","source":"tools@c28f6cd405c4e954b8abc5735c5cd8a613d2e7cd"},
+  {"noImpact":"Only test coverage changed.","source":"design-system@c3555bf57feaf0d9e65ef86f663d2117d9c7cde5"},
+  {"date":"2026-12-27","tool":"weather-station","note":"Open the Timeline, Wind calendar or History directly with its own link.","source":"tools@00f7d8849f8402368841158685c93152cb5bfb14"},
+  {"noImpact":"Bigboard reads each Tools release sooner.","source":"tools@7a0c00004ebde36cf72b3046b699036df8504a27"},
+  {"date":"2026-12-27","tool":"bigboard","note":"See a verified status for PierKeeper after a change to its documentation.","source":"tools@15a7df45fa7505afdf6caae7e30dcc34ee359f52"}
 ]
