@@ -42,5 +42,6 @@
   {"noImpact":"Prepares the Tools publisher for the Weather Station.","source":"tools@a061b72045b520cc2a7a9a789477d423232b3244"},
   {"noImpact":"The Weather Station note was recorded with its WoodBlock tile.","source":"tools@335aca8a964b820a40b1bfc4e564c10b70b13d4a"},
   {"date":"2026-12-27","tool":"woodblock","note":"New tool releases now add their own notes to Recent updates."},
-  {"date":"2026-12-27","tool":"data-catalog","note":"Bookmark or share a link to any subject, data type or provider in the Data Catalog."}
+  {"date":"2026-12-27","tool":"data-catalog","note":"Bookmark or share a link to any subject, data type or provider in the Data Catalog."},
+  {"noImpact":"Temporary status check only."}
 ]
