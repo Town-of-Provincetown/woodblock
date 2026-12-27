@@ -1,16 +1,16 @@
-// Synthetic Forecast peer, confined to the browser. Serve the proposed kit
-// under /design-system/ alongside /woodblock/ on TEST_ORIGIN.
+// No current tool shares a public view. Register a synthetic tool and its schema
+// in the browser only. Serve the kit under /design-system/ alongside /woodblock/ on TEST_ORIGIN.
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
 const origin = process.env.TEST_ORIGIN || 'http://127.0.0.1:8474'
 const home = origin + '/woodblock/'
-const route = home + '#/harbormaster-forecast'
-const root = origin + '/tools/harbormaster-forecast/'
+const route = home + '#/public-view'
+const root = origin + '/tools/public-view/'
 const schema = {view:['harbor','marine','flood','storm'],time:'time'}
-const fixture = `<body><script src="/design-system/kit/v1/tool.js" data-tool="harbormaster-forecast"></script>
+const fixture = `<body><script src="/design-system/kit/v1/tool.js" data-tool="public-view"></script>
 <script type="module">
 import {publicState,childState} from '/design-system/kit/state/v1.js'
-window.client = childState({tool:'harbormaster-forecast',path:'home',
+window.client = childState({tool:'public-view',path:'home',
   codec:publicState(${JSON.stringify(schema)}),
   render(view) { document.body.textContent = (view.view || 'default') + ' ' + (view.time || 'now') }
 })
@@ -23,9 +23,21 @@ window.client = childState({tool:'harbormaster-forecast',path:'home',
     const errors = []
     page.on('pageerror', e => errors.push(e.message))
     await page.route('https://**', r=>r.abort())
+    const tool = {id:'public-view', name:'Forecast', logo:'woodblock.svg', root:'/tools/public-view/', mount:'/tools/',
+      sections:[{id:'home',name:'Live Map'},{id:'data',name:'Data',entry:'./models.html'}]}
+    const patch = (file, change) => page.route('**/woodblock/' + file, async r => {
+      const response = await r.fetch()
+      await r.fulfill({response, body:change(await response.text())})
+    })
+    await patch('tools.js', s => s + '\nintegrations.push(' + JSON.stringify(tool) + ')')
+    await patch('woodblock.js', s => {
+      const empty = 'const publicSchemas = new Map()'
+      assert(s.includes(empty))
+      return s.replace(empty, 'const publicSchemas = new Map(' + JSON.stringify([['public-view/home', schema]]) + ')')
+    })
     await page.route(root+'woodblock.json', async r=>{
       await new Promise(done=>setTimeout(done,150))
-      await r.fulfill({json:{id:'harbormaster-forecast',version:1,name:'Forecast',entry:'./',
+      await r.fulfill({json:{id:'public-view',version:1,name:'Forecast',entry:'./',
         sections:[{id:'home',name:'Live Map'},{id:'data',name:'Data',entry:'./models.html'}]}})
     })
     await page.route(root+'?embed=*', r=>r.fulfill({contentType:'text/html',body:fixture}))
