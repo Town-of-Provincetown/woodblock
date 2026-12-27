@@ -22,5 +22,22 @@
   {"date":"2026-12-24","tool":"woodblock","note":"Open All updates to see WoodBlock’s change history on GitHub."},
   {"date":"2026-12-24","tool":"woodblock","note":"Tool cards stay compact as the updates list grows. The cards and header no longer have gradient underlines."},
   {"date":"2026-12-24","tool":"woodblock","note":"Try different column counts for the home page in Design System Templates."},
-  {"date":"2026-12-24","tool":"woodblock","note":"The tool menu and search results now follow the shared Design System settings."}
+  {"date":"2026-12-24","tool":"woodblock","note":"The tool menu and search results now follow the shared Design System settings."},
+  {"date":"2026-12-24","tool":"design-system","note":"Preview the new Browse page in Templates.","source":"design-system@3da2649b217c2ff1893fae8b7ff75005b3b2b137"},
+  {"date":"2026-12-24","tool":"harbormaster-forecast","note":"Weather now appears even when map downloads are slow or fail.","source":"tools@61df8385ff463584247827ea649fc8a201777810"},
+  {"date":"2026-12-24","tool":"data-catalog","note":"Find agency forecast and observation records back to December 7.","source":"data-catalog@42e1e7fdfcbd7fb6e0850dfb1f88d9ff7086333c"},
+  {"date":"2026-12-24","tool":"data-catalog","note":"Explore datasets by type, subject and provider.","source":"data-catalog@682fa85b86138676b27e5108d94e84f81f4840e2"},
+  {"noImpact":"Adds a map layer list for other Town apps to read.","source":"data-catalog@d5dfcf0366864f564bd5ff937bfa629c87f8d65e"},
+  {"date":"2026-12-24","tool":"data-catalog","note":"Find agency records back to March 2025.","source":"data-catalog@fa5ae4e3529b6f25ce967db523847578210922f5"},
+  {"date":"2026-12-24","tool":"harbormaster-forecast","note":"Open History to browse past station observations by month, back to March 2025.","source":"tools@c63e3907d22c25c0c617785567b39aca497f72ba"},
+  {"noImpact":"Limits which websites can load the map files.","source":"data-catalog@c013f39275ae13a8e49d2c82971c044e1a4cf22d"},
+  {"date":"2026-12-24","tool":"design-system","note":"Preview the Home page layout and tool cards in Templates and Tool Kit.","source":"design-system@001c98bb85d3240360123a45d99bdaed439d9eb2"},
+  {"noImpact":"Shares existing controls between Templates and Tool Kit.","source":"design-system@bb1ad6e7e2d246e3b45508f07fce8d0d29736769"},
+  {"noImpact":"Replaces local control styles with the shared Town styles.","source":"lex@71ccd0a9a5c9a8c5a2393c935fd6d8065b2d0f58"},
+  {"noImpact":"Replaces local viewer styles with the shared Town styles.","source":"macmillan@3a2c529b539885af78068ed502957d18289c4b58"},
+  {"noImpact":"Replaces local control styles with the shared Town styles in four tools.","source":"tools@28760d26f4e648faa09855c424c9c1810765d8f2"},
+  {"noImpact":"Replaces local control styles with the shared Town styles.","source":"data-catalog@5f439909d07d4860c730fc2e991465feac433959"},
+  {"date":"2026-12-27","tool":"water-level","note":"Compare observed water levels with the forecast made a day earlier.","source":"tools@104730e3b224314d1042daf1a2e3e5feef920471"},
+  {"noImpact":"Prepares the Tools publisher for the Weather Station.","source":"tools@a061b72045b520cc2a7a9a789477d423232b3244"},
+  {"date":"2026-12-27","tool":"woodblock","note":"New tool releases now add their own notes to Recent updates."}
 ]
