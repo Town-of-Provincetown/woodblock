@@ -117,6 +117,16 @@ const integrations = [
     "family": "water",
     "root": "/tools/weather-station/",
     "mount": "/tools/",
+    "unlisted": [
+      {
+        "id": "calendar",
+        "name": "Timeline"
+      },
+      {
+        "id": "history",
+        "name": "Timeline"
+      }
+    ],
     "sections": [
       {
         "id": "home",
@@ -127,24 +137,9 @@ const integrations = [
           "storm",
           "tide",
           "rain",
-          "barometer"
-        ]
-      },
-      {
-        "id": "calendar",
-        "name": "Wind calendar",
-        "keywords": [
-          "gusts",
-          "storms"
-        ]
-      },
-      {
-        "id": "history",
-        "name": "History",
-        "keywords": [
+          "barometer",
           "weather history",
           "csv",
-          "daily",
           "temperature"
         ]
       }

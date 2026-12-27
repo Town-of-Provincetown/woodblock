@@ -66,5 +66,6 @@
   {"date":"2026-12-27","tool":"weather-station","note":"Open the Timeline, Wind calendar or History directly with its own link.","source":"tools@00f7d8849f8402368841158685c93152cb5bfb14"},
   {"noImpact":"Bigboard reads each Tools release sooner.","source":"tools@7a0c00004ebde36cf72b3046b699036df8504a27"},
   {"date":"2026-12-27","tool":"bigboard","note":"See a verified status for PierKeeper after a change to its documentation.","source":"tools@15a7df45fa7505afdf6caae7e30dcc34ee359f52"},
-  {"date":"2026-12-27","tool":"woodblock","note":"See when each tool was last updated on its tile. Tiles stay in the same order."}
+  {"date":"2026-12-27","tool":"woodblock","note":"See when each tool was last updated on its tile. Tiles stay in the same order."},
+  {"noImpact":"Takes two old Weather Station tabs out of the menu. The Tools release carries the public note."}
 ]
