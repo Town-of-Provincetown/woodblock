@@ -13,6 +13,10 @@ const recent = render([b,a,reason,{...b,note:'Newest <edition>.'}], s => s.repla
 assert(recent.includes('Newest &lt;edition'))
 assert(!recent.includes('Read'))
 assert(!recent.includes('Internal'))
+// A retired tool keeps its history but leaves the homepage.
+const old = {...a,tool:'harbormaster-forecast',note:'Replay past forecasts.'}
+validate([old,a], [old])
+assert(!render([old,a], s => s).includes('Replay'))
 
 // Three releases, newest first. The middle one is already recorded.
 const [tip, middle, first] = ['a','b','c'].map(x => x.repeat(40))
