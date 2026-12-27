@@ -82,7 +82,46 @@ const integrations = [
     "logo": "prints/data-catalog.svg",
     "family": "land",
     "root": "/data-catalog/",
-    "sections": []
+    "sections": [
+      {
+        "id": "home",
+        "name": "Explore",
+        "template": "content"
+      },
+      {
+        "id": "datasets",
+        "name": "Datasets",
+        "keywords": [
+          "map layers",
+          "tables",
+          "documents",
+          "observations",
+          "forecasts"
+        ]
+      },
+      {
+        "id": "stations",
+        "name": "Stations",
+        "keywords": [
+          "NOAA",
+          "USGS",
+          "KPVC",
+          "PVHM3"
+        ]
+      },
+      {
+        "id": "tools",
+        "name": "Tools"
+      },
+      {
+        "id": "providers",
+        "name": "Providers",
+        "keywords": [
+          "agencies",
+          "sources"
+        ]
+      }
+    ]
   },
   {
     "id": "lex",

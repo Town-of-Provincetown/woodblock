@@ -68,6 +68,12 @@ An embedded tool should load the Design System settings and shared CSS and use t
 
 With WoodBlock, Design System and Tools served at their live paths on one port, node scripts/tools-test.cjs checks the starter, Harbormaster Forecast and Bigboard at three widths.
 
+## Data Catalog
+
+Use `#/data-catalog` for Explore, then `/datasets`, `/stations`, `/tools` and `/providers`. A second segment names a subject, data type or provider, such as `#/data-catalog/datasets/weather`. A third names the list or subject selected within a provider. The catalog builds these addresses in its own [routes.js](https://github.com/Town-of-Provincetown/data-catalog/blob/production/browser/explore/routes.js). Publish the catalog release that answers these sections before listing them in tools.json. An earlier catalog never reports ready, so WoodBlock would show its loading error.
+
+Serve this site, the Design System and the catalog's browser folder at their live paths on one port. Then run `node scripts/data-catalog.cjs`.
+
 ## Lex
 
 Use `#/lex` for Home and `#/lex/catalog` for the Library, with `/review` and `/lab` for the other public sections. The unlisted `/structure` route preserves staff bookmarks. Static Pages displays a staff sign-in notice. A same-origin hosted installation can load the private editor after Lex authorizes the session. The shell does not handle credentials. Run `node scripts/structure-test.cjs` to check public denials. Set LEX_STAFF_TEST_STATE only for a disposable authenticated test account on an isolated hosted server. The Lex Pages root renders Home before the reader loads in a Woodblock frame. Standalone requests forward the query and fragment to Lex.html. Woodblock waits one second before showing its Lex loading notice. The static reader owns its search, editorial state and detailed routes. Use Copy citation for a specific provision.

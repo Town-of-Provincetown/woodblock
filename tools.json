@@ -16,7 +16,13 @@
     }
   },
   {"id": "data-catalog", "family": "land", "name": "Data Catalog", "task": "Find public datasets", "logo": "prints/data-catalog.svg", "url": "https://town-of-provincetown.github.io/data-catalog/",
-    "shell": {"root": "/data-catalog/", "sections": []}},
+    "shell": {"root": "/data-catalog/", "sections": [
+      {"id": "home", "name": "Explore", "template": "content"},
+      {"id": "datasets", "name": "Datasets", "keywords": ["map layers", "tables", "documents", "observations", "forecasts"]},
+      {"id": "stations", "name": "Stations", "keywords": ["NOAA", "USGS", "KPVC", "PVHM3"]},
+      {"id": "tools", "name": "Tools"},
+      {"id": "providers", "name": "Providers", "keywords": ["agencies", "sources"]}
+    ]}},
   {"id": "lex", "family": "services", "name": "Lex", "task": "Look up a bylaw", "logo": "prints/lex.svg", "url": "https://town-of-provincetown.github.io/lex/",
     "shell": {"root": "/lex/",
       "unlisted": [{"id": "structure", "name": "Structure", "template": "workspace"}],
