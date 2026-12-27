@@ -124,6 +124,15 @@ const integrations = [
     ]
   },
   {
+    "id": "agents",
+    "name": "Agents",
+    "logo": "prints/agents.svg",
+    "family": "land",
+    "root": "/tools/agents/",
+    "mount": "/tools/",
+    "sections": []
+  },
+  {
     "id": "lex",
     "name": "Lex",
     "logo": "prints/lex.svg",
