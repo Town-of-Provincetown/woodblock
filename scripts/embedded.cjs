@@ -43,7 +43,7 @@ const ds = home + '#/design-system'
  await checkNoUnderline(p.locator('.square'))
  await p.hover('.square[href*="design-system"]')
  await checkNoUnderline(p.locator('.square:hover'))
- assert.equal(await p.locator('.square').count(),9)
+ assert.equal(await p.locator('.square').count(),10)
  assert.equal(await p.locator('.square[href*="water-level"]').getAttribute('href'),'https://town-of-provincetown.github.io/tools/water-level/')
  const initial = await p.evaluate(()=>history.length)
  assert.equal(await p.locator('main').getAttribute('data-template'),'home')
