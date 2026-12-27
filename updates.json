@@ -50,5 +50,6 @@
   {"noImpact":"Water Level production releases now require a release note.","source":"tools@9746cfa90a882747591bad268c56ed72c3b0adcb"},
   {"noImpact":"Prepares catalog links that start with the next WoodBlock release.","source":"data-catalog@7a00be81bded4a6e3907ef60bd06a2e6dd9a4c49"},
   {"noImpact":"Adds the Agents tile. The Tools release carries the public note for Agents."},
-  {"date":"2026-12-27","tool":"woodblock","note":"The WoodBlock logo and name now stay the same in the header on Home and inside every tool."}
+  {"date":"2026-12-27","tool":"woodblock","note":"The WoodBlock logo and name now stay the same in the header on Home and inside every tool."},
+  {"date":"2026-12-27","tool":"weather-station","note":"Bookmark or share the Weather Station Timeline, Wind calendar or History, each with its own address."}
 ]
