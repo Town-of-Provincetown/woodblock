@@ -8,9 +8,13 @@ verify() {
   local dir=$1 prefix=$2 f
   local files=(index.html revision.txt)
   if [[ -f "$dir/woodblock.svg" ]]; then
-    files+=(about.html styles.css woodblock.svg woodblock.js inter.woff2)
+    files+=(about.html woodblock.svg woodblock.js)
   fi
-  if [[ -f "$dir/templates.js" ]]; then files+=(templates.js templates.css); fi
+  if [[ -f "$dir/templates.js" ]]; then files+=(templates.js); fi
+  # A prior release can hold its own styles. The Design System owns them now.
+  for f in styles.css templates.css inter.woff2; do
+    if [[ -f "$dir/$f" ]]; then files+=("$f"); fi
+  done
   if [[ -f "$dir/home-cache.js" ]]; then files+=(home-cache.js); fi
   if [[ -f "$dir/registry.js" ]]; then files+=(registry.js); fi
   if [[ -f "$dir/tools.js" ]]; then files+=(tools.js); fi

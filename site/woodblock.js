@@ -51,7 +51,7 @@ field.onkeydown = e => {
   if (e.key === 'Escape' && !results.hidden) {
     e.preventDefault()
     closeResults()
-    if (document.body.matches(".embedded") && matchMedia("(max-width:565px)").matches) field.blur()
+    if (document.body.matches(".wb-embedded") && matchMedia("(max-width:565px)").matches) field.blur()
     return
   }
   if (e.key === 'Enter' && !results.hidden) {
@@ -134,10 +134,10 @@ let active
 let sequence = 0
 const main = document.querySelector('main')
 const homeNodes = [...main.childNodes]
-const trail = document.querySelector('.location')
-const homeLabel = document.querySelector('.tool-name')
+const trail = document.querySelector('.wb-trail')
+const homeLabel = document.querySelector('.wb-tool-name')
 const homeTitle = document.title
-const menuHomeLabel = menu.querySelector('.menu a span')
+const menuHomeLabel = menu.querySelector('.wb-menu a span')
 const footer = document.querySelector('footer')
 function dismiss() {
   for (const el of trail.querySelectorAll('details')) el.open = false
@@ -149,7 +149,7 @@ function toolMenu(state) {
   const summary = document.createElement('summary')
   summary.title = 'Switch ' + state.tool.name + ' section'
   const list = document.createElement('div')
-  list.className = 'menu wb-popover'
+  list.className = 'wb-menu wb-popover'
   details.append(summary,list)
   details.addEventListener('keydown', e => {
     if (e.key === 'Escape') { details.open = false; summary.focus() }
@@ -160,7 +160,7 @@ function toolMenu(state) {
   return details
 }
 function buildMenu(state) {
-  const list = state.picker?.querySelector('.menu')
+  const list = state.picker?.querySelector('.wb-menu')
   if (!list) return
   const links = state.tool.sections.map(s => {
     const a = anchor(linkTo(state.tool,s.id),s.name)
@@ -177,35 +177,36 @@ function header(state) {
   menuHomeLabel.textContent = 'WoodBlock Home'
   const slash = () => {
     const s = document.createElement('span')
-    s.className = 'slash'
+    s.className = 'wb-slash'
     s.setAttribute('aria-hidden','true')
     s.textContent = '/'
     return s
   }
   const logo = new Image()
   logo.src = tool.logo
-  logo.className = 'tool-logo'
+  logo.className = 'wb-logo'
+  if (tool.id === 'design-system') logo.dataset.trim = ''
   logo.alt = ''
   const name = document.createElement('span')
   const full = document.createElement('span')
-  full.className = 'full-name'
+  full.className = 'wb-full-name'
   full.textContent = tool.name
   if (tool.short) {
     const short = document.createElement('span')
-    short.className = 'short-name'
+    short.className = 'wb-short-name'
     short.setAttribute('aria-hidden','true')
     short.textContent = tool.short
     name.append(short)
   }
   name.append(full)
   const current = document.createElement('div')
-  current.className = 'tool-name wb-page-title'
+  current.className = 'wb-tool-name wb-page-title'
   current.id = 'page'
   current.setAttribute('aria-current','page')
   if (section) {
     state.picker = toolMenu(state)
     state.picker.firstChild.append(logo,name)
-    current.className = 'screen-name wb-page-title'
+    current.className = 'wb-screen-name wb-page-title'
     current.textContent = section.name
     trail.replaceChildren(menu,slash(),state.picker,slash(),current)
     buildMenu(state)
@@ -213,8 +214,8 @@ function header(state) {
     current.append(logo,name)
     trail.replaceChildren(menu,slash(),current)
     const direct = anchor(state.direct,'Open ' + tool.name + ' directly ↗')
-    direct.className = 'direct-link'
-    menu.querySelector('.menu').append(direct)
+    direct.className = 'wb-direct'
+    menu.querySelector('.wb-menu').append(direct)
   }
   document.title = [section?.name,tool.name,'WoodBlock'].filter(Boolean).join(' · ')
 }
@@ -260,7 +261,7 @@ function fail(state) {
   state.channel?.close()
   state.frame = null
   const notice = document.createElement('div')
-  notice.className = 'embed-fallback'
+  notice.className = 'wb-fallback'
   notice.setAttribute('role','alert')
   notice.append('This tool did not finish loading in WoodBlock.',
     anchor(state.direct,'Open ' + state.tool.name + ' directly ↗'))
@@ -286,7 +287,7 @@ function load(state) {
   frame.title = state.tool.name + (state.section ? ' / ' + state.section.name : '')
   const src = embeddedURL(state.direct)
   const progress = document.createElement('p')
-  progress.className = 'embed-progress'
+  progress.className = 'wb-progress'
   progress.setAttribute('role','status')
   progress.append('Loading ' + state.tool.name + '… ',anchor(state.direct,'Open directly ↗'))
   state.progress = progress
@@ -335,9 +336,9 @@ function showRoute() {
   dismiss()
   field.blur()
   field.value = ''
-  menu.querySelector('.direct-link')?.remove()
+  menu.querySelector('.wb-direct')?.remove()
   if (last) {
-    document.body.classList.remove('embedded','long')
+    document.body.classList.remove('wb-embedded','wb-long')
     last.channel?.close()
     clearTimeout(last.timer)
     clearTimeout(last.progressTimer)
@@ -350,12 +351,12 @@ function showRoute() {
   if (!next) {
     document.title = homeTitle
     menuHomeLabel.textContent = 'Home'
-    trail.replaceChildren(menu,trail.querySelector('.slash'),homeLabel)
+    trail.replaceChildren(menu,trail.querySelector('.wb-slash'),homeLabel)
     main.replaceChildren(...homeNodes)
     if (last) menu.querySelector('summary').focus({preventScroll:true})
   } else {
-    document.body.classList.add('embedded')
-    document.body.classList.toggle('long',next.section?.name.length > 16)
+    document.body.classList.add('wb-embedded')
+    document.body.classList.toggle('wb-long',next.section?.name.length > 16)
     header(next)
     if (last?.frame && last.ready && last.direct.pathname === next.direct.pathname && last.tool === next.tool) {
       next.frame = last.frame
@@ -392,10 +393,10 @@ function changeRoute() {
   field.blur()
   if (!document.documentElement.hasAttribute("data-still") && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const root = document.documentElement
-    root.classList.toggle('section-change',!!active && active.tool === resolveRoute()?.tool)
+    root.classList.toggle('wb-section-change',!!active && active.tool === resolveRoute()?.tool)
     const transition = document.startViewTransition(showRoute)
     transition.ready.catch(() => {})
-    const done = () => root.classList.remove('section-change')
+    const done = () => root.classList.remove('wb-section-change')
     transition.finished.then(done, done)
   } else showRoute()
 }

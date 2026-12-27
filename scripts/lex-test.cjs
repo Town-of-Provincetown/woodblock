@@ -31,7 +31,7 @@ const origin = process.env.TEST_ORIGIN || 'http://127.0.0.1:8474'
       await f.locator('.lex-home').waitFor()
       await select('Library')
       await f.locator('.catalog').waitFor()
-      await p.locator('.embed-progress').waitFor({state:'detached'})
+      await p.locator('.wb-progress').waitFor({state:'detached'})
       assert.equal(await f.locator('header nav').isVisible(),false)
       assert.equal(await f.locator('body').evaluate(b => b.scrollWidth <= innerWidth),true)
       await f.locator('.library-heading').waitFor()

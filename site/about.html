@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="woodblock.svg">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="templates.css">
-<link rel="stylesheet" href="/design-system/shared.css">
+<link rel="stylesheet" href="/design-system/kit/v1/shell.css">
 <script src="/design-system/system.js"></script>
 <script defer src="templates.js"></script>
 <script defer src="tools.js"></script>
@@ -15,10 +13,10 @@
 <title>Provincetown Public Code · About WoodBlock</title>
 <meta name="description" content="Explore open-source tools from the Town of Provincetown and learn how the Public Code pilot works.">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap bar">
-<div class="location"><details id="tools"><summary aria-label="WoodBlock tools" title="Switch tools"><span class="brand"><img src="woodblock.svg" alt=""><span class="word">WoodBlock</span></span></summary><div class="menu wb-popover"><a href="./"><img src="woodblock.svg" alt=""><span>Home</span></a>
+<body class="wb">
+<a class="wb-skip" href="#main">Skip to content</a>
+<header><div class="wb-bar">
+<div class="wb-trail"><details id="tools"><summary aria-label="WoodBlock tools" title="Switch tools"><span class="wb-brand"><img src="woodblock.svg" alt=""><span class="wb-word">WoodBlock</span></span></summary><div class="wb-menu wb-popover"><a href="./"><img src="woodblock.svg" alt=""><span>Home</span></a>
 <!-- tool menu --><a href="https://town-of-provincetown.github.io/tools/bigboard/" data-task="Track releases" data-family="services"><img src="prints/bigboard.svg" alt="">Bigboard</a>
 <a href="https://town-of-provincetown.github.io/data-catalog/" data-task="Find public datasets" data-family="land"><img src="prints/data-catalog.svg" alt="">Data Catalog</a>
 <a href="https://town-of-provincetown.github.io/tools/agents/" data-task="Connect your AI" data-family="land"><img src="prints/agents.svg" alt="">Agents</a>
@@ -28,33 +26,33 @@
 <a href="https://town-of-provincetown.github.io/tools/water-level/" data-task="Check tides and surge" data-family="water"><img src="prints/water-level.svg" alt="">Water Level</a>
 <a href="https://town-of-provincetown.github.io/macmillan/" data-task="Explore the pier in 3D" data-family="land"><img src="prints/macmillan.svg" alt="">MacMillan Pier</a>
 <a href="https://town-of-provincetown.github.io/design-system/" data-task="Try design patterns" data-family="all"><img src="prints/design-system.svg" alt="">Design System</a>
-<a href="https://pierkeeper.com/provincetown-ma" data-task="Manage moorings" data-family="water"><img src="prints/pierkeeper.svg" alt="">PierKeeper</a><!-- /tool menu --></div></details><span class="slash" aria-hidden="true">/</span><div class="tool-name"><span class="wb-page-title" id="page" aria-current="page">About</span></div></div>
-<div id="search" role="search" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="query" type="search" placeholder="Search" aria-label="Search tools" autocomplete="off" aria-controls="results" aria-expanded="false" role="combobox" aria-haspopup="listbox" aria-autocomplete="list">
+<a href="https://pierkeeper.com/provincetown-ma" data-task="Manage moorings" data-family="water"><img src="prints/pierkeeper.svg" alt="">PierKeeper</a><!-- /tool menu --></div></details><span class="wb-slash" aria-hidden="true">/</span><div class="wb-tool-name"><span class="wb-page-title" id="page" aria-current="page">About</span></div></div>
+<div id="search" class="wb-search" role="search" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="query" type="search" placeholder="Search" aria-label="Search tools" autocomplete="off" aria-controls="results" aria-expanded="false" role="combobox" aria-haspopup="listbox" aria-autocomplete="list">
 <kbd class="wb-key" aria-hidden="true">⌘ K</kbd>
 <div id="results" class="wb-popover" role="listbox" aria-label="Matching tools" hidden></div></div>
 </div></header>
-<main data-template="content" id="main"><div class="project">
- <aside aria-label="On this page"><strong>On this page</strong>
+<main data-template="content" id="main"><div class="wb-article">
+ <aside class="wb-contents" aria-label="On this page"><strong>On this page</strong>
  <a href="#overview">About the project</a>
  <a href="#principles">Pilot principles</a>
  <a href="#example">A permit example</a>
  <a href="#development">How we build</a>
  <a href="#stewardship">Maintenance &amp; reuse</a>
  </aside>
- <article data-slot="prose"><section id="overview"><h1>Provincetown Public Code</h1>
+ <article class="wb-prose" data-slot="prose"><section id="overview"><h1>Provincetown Public Code</h1>
  <p>The Town of Provincetown builds open-source software so staff and residents can work with public data and other towns can adapt the tools.</p>
  <p>WoodBlock is a platform where the public and Town staff can find and use Provincetown’s public data. Its tools let you look up a bylaw, check harbor conditions or follow a Town bid.</p></section>
  <section id="principles">
-        <small>How we build · For residents, staff and Town IT</small>
+        <small class="wb-eyebrow">How we build · For residents, staff and Town IT</small>
         <h2>Public Code Pilot Principles</h2>
         <p>
           Keep public information and the rules for using it in shared Town collections. Build small
           tools that draw from those collections. When a better tool comes along, we can switch
           without losing the work behind it.
         </p>
-        <div class="steps">
-          <div>
-            <small>01 / Data Catalog</small>
+        <div class="wb-steps">
+          <div data-family="land">
+            <small class="wb-eyebrow">01 / Data Catalog</small>
             <h3>One home for public data</h3>
             <p>
               Bring every public dataset the Town holds into one structured collection. Give
@@ -62,8 +60,8 @@
               connections. Publish the source, date and history of each version.
             </p>
           </div>
-          <div>
-            <small>02 / Lex</small>
+          <div data-family="services">
+            <small class="wb-eyebrow">02 / Lex</small>
             <h3>Make the law drive the process</h3>
             <p>
               Collect the laws, bylaws and regulations that authorize Town action. Link each
@@ -71,8 +69,8 @@
               interpretation. When the text changes, show which forms and steps need review.
             </p>
           </div>
-          <div>
-            <small>03 / Independent tools</small>
+          <div data-family="water">
+            <small class="wb-eyebrow">03 / Independent tools</small>
             <h3>Separate components, unified structure</h3>
             <p>
               A map, a permit form and a notification service should all read the same parcel record
@@ -81,14 +79,14 @@
             </p>
           </div>
         </div>
-        <div class="case" id="example">
-          <small>Imagine a future Town service</small>
-          <h3>“We’d like to install a sign here. What comes next?”</h3>
+        <div class="wb-panel" id="example">
+          <small class="wb-eyebrow">Imagine a future Town service</small>
+          <h2>“We’d like to install a sign here. What comes next?”</h2>
           <p>
             Pick a location once. The same public information could answer three questions that now
             take several searches.
           </p>
-          <div class="steps">
+          <div class="wb-steps">
             <div>
               <b>Who needs to know?</b>
               <p>
@@ -112,7 +110,7 @@
             </div>
           </div>
         </div>
-        <h3 id="development">How do non-technical employees develop working software?</h3>
+        <h2 id="development">How do non-technical employees develop working software?</h2>
         <p>
           The same way many software teams do. They pair people who know the work and can describe
           the problem in plain language with people who can build a solution.
@@ -137,24 +135,24 @@
           In Tools, we keep three versions at separate web addresses so staff can try new ideas
           while everyone else keeps working.
         </p>
-        <div class="steps">
-          <div>
-            <small>01 / Development</small>
+        <div class="wb-steps">
+          <div data-family="water">
+            <small class="wb-eyebrow">01 / Development</small>
             <h3>Try the idea</h3>
             <p>
               Experiment with ways to show the original and corrected answers using sample forms.
             </p>
           </div>
-          <div>
-            <small>02 / Staging</small>
+          <div data-family="land">
+            <small class="wb-eyebrow">02 / Staging</small>
             <h3>Test the whole renewal</h3>
             <p>
               Try the change alongside the rest of the software. Check that staff can spot the
               correction and finish the renewal.
             </p>
           </div>
-          <div>
-            <small>03 / Production</small>
+          <div data-family="services">
+            <small class="wb-eyebrow">03 / Production</small>
             <h3>Put it to work</h3>
             <p>
               This is the live version residents and staff use. Once the change goes live, harbor
@@ -169,7 +167,7 @@
             Follow a change on Bigboard →
           </a>
         </p>
-        <details id="stewardship">
+        <details class="wb-disclosure" id="stewardship">
           <summary>
             <b>Maintenance</b>
             <span>Share the knowledge to run each tool</span>
@@ -182,7 +180,7 @@
             </p>
           </div>
         </details>
-        <details>
+        <details class="wb-disclosure">
           <summary>
             <b>Security &amp; compliance</b>
             <span>Publish public records and protect restricted information</span>
@@ -201,7 +199,7 @@
             </a>
           </div>
         </details>
-        <details>
+        <details class="wb-disclosure">
           <summary>
             <b>Ownership &amp; reuse</b>
             <span>What can another town copy?</span>
@@ -217,7 +215,7 @@
             <a href="https://www.apache.org/licenses/LICENSE-2.0">Read Apache 2.0 ↗</a>
           </div>
         </details>
-        <details>
+        <details class="wb-disclosure">
           <summary>
             <b>Foundation for Public Code</b>
             <span>How can towns work together?</span>
@@ -232,5 +230,5 @@
           </div>
         </details>
       </section></article></div></main>
-<footer class="wrap bar"><span>WoodBlock · Town of Provincetown</span><a href="https://town-of-provincetown.github.io/tools/harbor-tools.html">Harbor tools and saved views ↗</a><a href="https://github.com/Town-of-Provincetown/woodblock">Source on GitHub ↗</a></footer>
+<footer class="wb-footer"><span>WoodBlock · Town of Provincetown</span><a href="https://town-of-provincetown.github.io/tools/harbor-tools.html">Harbor tools and saved views ↗</a><a href="https://github.com/Town-of-Provincetown/woodblock">Source on GitHub ↗</a></footer>
 </body></html>
