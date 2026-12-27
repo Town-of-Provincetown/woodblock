@@ -39,7 +39,7 @@ Every message has version 1, tool equal to the registered ID and type as below. 
 | Direction | Type | Payload and effect |
 | --- | --- | --- |
 | Tool to shell | tool.ready | path after initial render. Required for a multi-section tool. |
-| Shell to tool | tool.navigate | path and request. Replace internal state and render. The Design System additionally supports saved as a dialog action. |
+| Shell to tool | tool.navigate | path and request. Replace internal state and render. |
 | Tool to shell | tool.location | path and mode push for a new user selection, replace for detail changes within the section, or ack with the matching request for a shell navigation. Never push an ack. |
 | Tool to shell | tool.shortcut | action search on Command K or Control K. Prevent browser default. |
 | Tool to shell | tool.interact | No payload. Sent on pointerdown or focusin to close shell menus and results. |
