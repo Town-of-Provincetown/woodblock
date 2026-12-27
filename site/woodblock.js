@@ -113,6 +113,9 @@ function updateSearch() {
     a.dataset.task = [s.description, ...(s.keywords || [])].join(' ')
     sectionResults.push(a)
   }
+  const status = anchor(linkTo(board), board.name)
+  status.dataset.task = 'status releases checks issues pull requests'
+  sectionResults.push(status)
   if (!results.hidden) filter()
 }
 for (const tool of tools) {
@@ -212,10 +215,14 @@ function header(state) {
   } else {
     current.append(logo,name)
     trail.replaceChildren(menu,slash(),current)
+    if (state.page) return title(state)
     const direct = anchor(state.direct,'Open ' + tool.name + ' directly ↗')
     direct.className = 'direct-link'
     menu.querySelector('.menu').append(direct)
   }
+  title(state)
+}
+function title({tool,section}) {
   document.title = [section?.name,tool.name,'WoodBlock'].filter(Boolean).join(' · ')
 }
 // Only this tool and section can opt into these explicitly public fields.
@@ -317,6 +324,7 @@ function findSection(tool,id) {
 function resolveRoute() {
   const [route,...query] = location.hash.slice(2).split('?')
   const [id,...parts] = route.split('/')
+  if (location.hash === '#/' + board.id) return {tool:board,page:board.page,path:'home',href:location.href}
   const tool = tools.find(t => t.id === id)
   if (!tool || !location.hash.startsWith('#/')) return null
   const path = parts.join('/') || 'home'
@@ -337,16 +345,17 @@ function showRoute() {
   field.value = ''
   menu.querySelector('.direct-link')?.remove()
   if (last) {
-    document.body.classList.remove('embedded','long')
+    document.body.classList.remove('embedded','long','native')
+    if (last.page) board.hide()
     last.channel?.close()
     clearTimeout(last.timer)
     clearTimeout(last.progressTimer)
   }
-  main.dataset.template = next ? pageTemplate(next.section) : "home"
+  main.dataset.template = next ? next.page ? 'content' : pageTemplate(next.section) : "home"
   active = next
   if (next?.tool.family) trail.dataset.family = next.tool.family
   else delete trail.dataset.family
-  footer.hidden = !!next
+  footer.hidden = !!next && !next.page
   if (!next) {
     document.title = homeTitle
     menuHomeLabel.textContent = 'Home'
@@ -356,8 +365,12 @@ function showRoute() {
   } else {
     document.body.classList.add('embedded')
     document.body.classList.toggle('long',next.section?.name.length > 16)
+    document.body.classList.toggle('native',!!next.page)
     header(next)
-    if (last?.frame && last.ready && last.direct.pathname === next.direct.pathname && last.tool === next.tool) {
+    if (next.page) {
+      main.replaceChildren(next.page)
+      board.show()
+    } else if (last?.frame && last.ready && last.direct.pathname === next.direct.pathname && last.tool === next.tool) {
       next.frame = last.frame
       next.ready = true
       next.frame.title = document.title

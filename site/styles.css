@@ -263,3 +263,23 @@ footer.wrap{flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0 24px}
 
 .history-link{font-size:14px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 #activity a.change:is(:hover,:focus-visible) strong{text-decoration:underline}
+/* Pages that belong to WoodBlock use the compact header and scroll normally. */
+.embedded.native{height:auto;min-height:100dvh}
+#status-line{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;border-top:1px solid var(--line);padding-top:var(--wb-gap,32px)}
+#status-line h2{font-size:18px}
+#status-line .wb-link{margin-left:auto}
+@media(max-width:950px){#status-line{order:2}}
+@media(max-width:600px){#status-line .wb-link{margin-left:0;width:100%}}
+#bigboard{padding:0}
+#bigboard td small{display:block;font-size:12px}
+#bigboard .detail td{padding-inline:12px}
+@media(max-width:600px){
+ #bigboard .unused{display:none}
+ #bigboard td small{display:inline;margin-left:6px}
+ #bigboard .detail td{display:block}
+}
+/* Temporary until the Design System release that owns these three parts. */
+.wb-named{display:inline-flex;align-items:center;gap:10px;vertical-align:middle}
+.wb-named img{flex:none;width:40px;height:24px;object-fit:contain}
+.wb-table tbody th{vertical-align:middle}
+.wb-empty{padding:36px 20px;text-align:center;color:var(--wb-muted);border:1px dashed var(--wb-edge);border-radius:var(--wb-round)}

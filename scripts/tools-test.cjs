@@ -1,4 +1,4 @@
-// Exercise the shared tool connection with Bigboard and with the Design System
+// Exercise the shared tool connection with Agents and with the Design System
 // starter, which is added to the shell only for this test.
 // Serve WoodBlock, Design System and Tools at their live paths first.
 const {chromium} = require('playwright')
@@ -73,16 +73,11 @@ const starter = {id:'starter', name:'Dock Requests', logo:'woodblock.svg', root:
       // A single-page tool that keeps its own header outside WoodBlock.
       await p.goto(home)
       assert.equal(await p.locator('#tools summary').getAttribute('aria-label'), 'WoodBlock tools')
-      await p.click('.square[href*="bigboard"]')
-      await f.locator('#pipelines .repo').first().waitFor({timeout:20000})
-      await settled(); assert.equal((await p.innerText('#page')).trim(), 'Bigboard')
+      await p.click('.square[href$="#/agents"]')
+      await f.locator('h1, h2').first().waitFor()
+      await settled(); assert.equal((await p.innerText('#page')).trim(), 'Agents')
       assert.equal(await p.locator('#sections').count(), 0)
-      assert.equal(await f.locator('h1').isVisible(), false)
-      await fits('bigboard'); await shot('bigboard')
-      await f.locator('.stamp [data-about]').click()
-      assert(await f.locator('#drawer').isVisible())
-      await f.locator('#close').click()
-      assert(p.url().endsWith('#/bigboard'))
+      await fits('agents'); await shot('agents')
       assert.deepEqual(errors, [])
       await context.close()
       console.log('Tools passed at', width)
