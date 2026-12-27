@@ -2,6 +2,8 @@ const assert = require('node:assert/strict')
 const tools = require('../tools.json')
 const directory = new Map(tools.map(t => [t.id, t]))
 directory.set('woodblock', {name: 'WoodBlock', url: './'})
+// The ledger keeps the notes of a retired tool. The homepage leaves them out.
+const retired = new Set(['harbormaster-forecast'])
 
 function validate(rows, base) {
   assert(Array.isArray(rows))
@@ -18,7 +20,7 @@ function validate(rows, base) {
     assert.equal(typeof text, 'string')
     assert(text.trim() === text && text.length >= 12 && text.length <= 200 && !/[\r\n]/.test(text), 'Write a short note or reason')
     if (!noImpact) {
-      assert(directory.has(tool), 'Unknown tool ' + tool)
+      assert(directory.has(tool) || retired.has(tool), 'Unknown tool ' + tool)
       assert.match(date, /^\d{4}-\d\d-\d\d$/)
       assert.equal(new Date(date).toISOString().slice(0,10), date)
       assert(date <= new Date().toISOString().slice(0,10), 'Future release date')
@@ -34,7 +36,7 @@ function validate(rows, base) {
 }
 
 function render(rows, escape) {
-  const published = rows.filter(r => r.note).reverse().sort((a,b) => b.date.localeCompare(a.date))
+  const published = rows.filter(r => r.note && !retired.has(r.tool)).reverse().sort((a,b) => b.date.localeCompare(a.date))
   const latest = new Set()
   const recent = []
   for (const {date,tool,note} of published) {

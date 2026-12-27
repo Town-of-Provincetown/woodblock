@@ -231,9 +231,7 @@ function header(state) {
   document.title = [section?.name,tool.name,'WoodBlock'].filter(Boolean).join(' · ')
 }
 // Only this tool and section can opt into these explicitly public fields.
-const publicSchemas = new Map([
-  ['harbormaster-forecast/home', {view:['harbor','marine','flood','storm'], time:'time'}]
-])
+const publicSchemas = new Map()
 async function connectPublicView(state) {
   if (!state.schema || !state.frame || state.connecting) return
   state.connecting = true
