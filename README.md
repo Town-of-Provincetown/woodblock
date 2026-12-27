@@ -32,27 +32,34 @@ The homepage shows the newest entry per tool. All updates links to WoodBlock’s
 production commit history on GitHub. Internal reasons stay in the public repository only.
 Correct published notes with a follow-up entry.
 
-### Independent releases
+### Tool releases
 
-Every six hours **Review tool releases** scans the production history of the six
-linked public repositories, starting at the December 24 rollout snapshots.
-It follows first parents so a promotion counts once. It also runs manually with
-`node scripts/collect.cjs` using an authenticated GitHub CLI. A nonzero exit
-signals a collection error or outstanding decisions. Inspect the run log and
-the **release-candidates** artifact. The scan has read access only.
+A tool release writes its own note. Include one line per affected tool in the
+body of the production PR, starting at the beginning of a line.
 
-Tool maintainers can include one line per tool in the production PR body,
-such as `Release note (bigboard): Follow releases from the new dashboard.`
-or `No public impact: Only test coverage changed.` The collector proposes
-these lines and lists merges without notes for manual review.
+```text
+Release note (water-level): Compare observed water levels with the forecast made a day earlier.
+No public impact: Only test coverage changed.
+```
 
-The WoodBlock maintainer should verify the deployment and review each change
-oldest first per repository. Append the approved notes or reason with the
-report's exact `source` field (repository@commit) to the ledger in a checked
-WoodBlock PR. Include all affected tools in the same review, especially in
-the shared Tools repository. Do not skip ahead of an unverified change.
-The newest recorded source in each production history ends the next scan.
-A source PR cannot directly publish text or block a separate tool deployment.
+**Publish tool release notes** runs every hour and on demand. It reads the
+production history of the six linked public repositories. It follows first
+parents so a promotion counts once. A note is ready 15 minutes after the merge
+when no production check of that release is running or failed.
+
+The workflow appends the ready notes to `updates.json` with the exact release in
+`source` (repository@commit). It opens a WoodBlock production PR, runs the
+required check, merges the PR and starts the deployment. A failed check closes
+the PR. The next run tries again. No one reviews the text before it is public,
+so review it in the source PR. Text from a fork PR is never used.
+
+One issue, **Releases that need a note for Recent updates**, lists releases with
+a missing or invalid note. Add the line to the merged PR's description and the
+next run publishes it. You can also append the decision to `updates.json` by hand.
+
+Run `node scripts/collect.cjs` with an authenticated GitHub CLI to see the report
+without changing anything. The repository must allow GitHub Actions to create
+pull requests (Settings, Actions, General, Workflow permissions).
 
 ## Home design
 

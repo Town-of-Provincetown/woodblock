@@ -4,12 +4,14 @@ on:
     branches: [production]
   push:
     branches: [production]
+  # publish-notes.sh starts this for its branch, then for production.
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   check:
     name: Alpha production checks
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/production')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -20,12 +22,12 @@ jobs:
       - name: Check release notes against production
         run: node scripts/tools.cjs --check
         env:
-          UPDATE_BASE: ${{ github.event.pull_request.base.sha }}
+          UPDATE_BASE: ${{ github.event.pull_request.base.sha || 'HEAD^1' }}
       - run: |
           node --check site/woodblock.js
           bash scripts/pages.sh test
   publish:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/production'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/production'
     runs-on: ubuntu-latest
     environment: github-pages
     timeout-minutes: 15

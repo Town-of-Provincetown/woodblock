@@ -1,25 +1,42 @@
-name: Review tool releases
+name: Publish tool release notes
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
-  contents: read
-  pull-requests: read
+  actions: write
+  contents: write
+  issues: write
+  pull-requests: write
+concurrency:
+  group: tool-release-notes
+  cancel-in-progress: false
 jobs:
-  collect:
+  publish:
+    if: github.ref == 'refs/heads/production'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Find unreviewed changes on production
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: node scripts/collect.cjs > candidates.json
+      - name: Collect the notes of verified releases
+        id: collect
+        continue-on-error: true
+        run: node scripts/collect.cjs --write > "$RUNNER_TEMP/candidates.json"
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: release-candidates
-          path: candidates.json
+          path: ${{ runner.temp }}/candidates.json
+      - name: Publish the notes
+        run: |
+          if git diff --quiet -- updates.json; then echo 'No new notes.'; exit 0; fi
+          node scripts/tools.cjs
+          bash scripts/publish-notes.sh
+      - name: List releases without a note
+        # A partial scan could close the issue too early.
+        if: always() && steps.collect.outcome == 'success'
+        run: bash scripts/report-missing.sh "$RUNNER_TEMP/candidates.json"
+      - name: Fail if a repository could not be read
+        if: steps.collect.outcome == 'failure'
+        run: exit 1
