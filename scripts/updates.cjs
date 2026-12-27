@@ -35,20 +35,36 @@ function validate(rows, base) {
   }
 }
 
-function render(rows, escape) {
+// The newest note for each tool, newest first.
+function latest(rows) {
   const published = rows.filter(r => r.note && !retired.has(r.tool)).reverse().sort((a,b) => b.date.localeCompare(a.date))
-  const latest = new Set()
+  const newest = new Map()
+  for (const row of published) if (!newest.has(row.tool)) newest.set(row.tool, row)
+  return newest
+}
+
+// The date line on each tile. A tool with no note has no line. The year
+// appears only when it differs from the year of the newest note.
+function dates(rows) {
+  const newest = latest(rows)
+  const year = [...newest.values()][0]?.date.slice(0,4)
+  return new Map([...newest].map(([tool, {date}]) => {
+    const when = new Date(date).toLocaleDateString('en-US', {timeZone:'UTC',month:'short',day:'numeric',
+      ...(date.startsWith(year) ? {} : {year:'numeric'})})
+    return [tool, '<p>Updated <time datetime="' + date + '">' + when + '</time></p>']
+  }))
+}
+
+function render(rows, escape) {
   const recent = []
-  for (const {date,tool,note} of published) {
-    if (latest.has(tool)) continue
+  for (const {date,tool,note} of latest(rows).values()) {
     const {url,name} = directory.get(tool)
     const when = new Date(date).toLocaleDateString('en-US', {timeZone:'UTC',month:'short',day:'numeric',year:'numeric'})
     const link = '<a class="change" href="' + escape(url) + '"><strong>' + escape(name) +
       '</strong><span>' + escape(note) + '</span><time datetime="' + date + '">' + when + '</time></a>'
     recent.push(link)
-    latest.add(tool)
   }
   return recent.join('\n')
 }
 
-module.exports = {validate, render}
+module.exports = {validate, render, dates}

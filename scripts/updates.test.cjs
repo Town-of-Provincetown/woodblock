@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict')
-const {validate, render} = require('./updates.cjs')
+const {validate, render, dates} = require('./updates.cjs')
 const {pending, accept, append, starts} = require('./collect.cjs')
 const a = {date:'2026-01-01',tool:'lex',note:'Read an earlier edition.'}
 const b = {...a,date:'2026-01-02',note:'Read the current edition.'}
@@ -17,6 +17,13 @@ assert(!recent.includes('Internal'))
 const old = {...a,tool:'harbormaster-forecast',note:'Replay past forecasts.'}
 validate([old,a], [old])
 assert(!render([old,a], s => s).includes('Replay'))
+
+// Tiles show the newest date for each tool, and the year only for an older year.
+const tiles = dates([b,a,{...a,tool:'bigboard',date:'2025-12-31'},old,reason])
+assert.equal(tiles.get('lex'), '<p>Updated <time datetime="2026-01-02">Jan 2</time></p>')
+assert.equal(tiles.get('bigboard'), '<p>Updated <time datetime="2025-12-31">Dec 31, 2025</time></p>')
+assert.deepEqual([...tiles.keys()].sort(), ['bigboard','lex'])
+assert.equal(dates([]).size, 0)
 
 // Three releases, newest first. The middle one is already recorded.
 const [tip, middle, first] = ['a','b','c'].map(x => x.repeat(40))

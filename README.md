@@ -28,8 +28,9 @@ the newest last for a given date. For internal work give a specific reason inste
 
 Run `node scripts/tools.cjs` and commit the generated files when changed.
 Run `UPDATE_BASE=origin/production bash scripts/pages.sh test` after fetching.
-The homepage shows the newest entry per tool. All updates links to WoodBlock’s
-production commit history on GitHub. Internal reasons stay in the public repository only.
+The homepage shows the newest entry per tool. Each tool’s tile shows that
+entry’s date and keeps its place in `tools.json`. A tool with no entry shows no
+date. All updates links to WoodBlock’s production commit history on GitHub. Internal reasons stay in the public repository only.
 Correct published notes with a follow-up entry.
 
 ### Tool releases
