@@ -22,5 +22,6 @@
   {"date":"2026-12-24","tool":"woodblock","note":"Open All updates to see WoodBlock’s change history on GitHub."},
   {"date":"2026-12-24","tool":"woodblock","note":"Tool cards stay compact as the updates list grows. The cards and header no longer have gradient underlines."},
   {"date":"2026-12-24","tool":"woodblock","note":"Try different column counts for the home page in Design System Templates."},
-  {"date":"2026-12-24","tool":"woodblock","note":"The tool menu and search results now follow the shared Design System settings."}
+  {"date":"2026-12-24","tool":"woodblock","note":"The tool menu and search results now follow the shared Design System settings."},
+  {"date":"2026-12-27","tool":"weather-station","note":"See live wind, weather and history from the harbor weather station."}
 ]

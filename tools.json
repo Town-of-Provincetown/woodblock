@@ -27,6 +27,8 @@
       {"id": "lab", "name": "Rule Lab", "keywords": ["shellfish", "quahog"]}
     ]}},
   {"id": "bid-manager", "family": "services", "name": "Bid Manager", "task": "Follow Town bids", "logo": "prints/bid-manager.svg", "url": "https://town-of-provincetown.github.io/tools/bid-manager/"},
+  {"id": "weather-station", "family": "water", "name": "Weather Station", "short": "Weather", "task": "Check live wind", "logo": "prints/weather-station.svg", "url": "https://town-of-provincetown.github.io/tools/weather-station/",
+    "shell": {"root": "/tools/weather-station/", "mount": "/tools/", "sections": []}},
   {"id": "water-level", "family": "water", "name": "Water Level", "task": "Check tides and surge", "logo": "prints/water-level.svg", "url": "https://town-of-provincetown.github.io/tools/water-level/"},
   {"id": "macmillan", "family": "land", "name": "MacMillan Pier", "task": "Explore the pier in 3D", "logo": "prints/macmillan.svg", "url": "https://town-of-provincetown.github.io/macmillan/"},
   {

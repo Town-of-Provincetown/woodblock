@@ -12,7 +12,7 @@ for (const page of [home,about]) {
 }
 require('node:child_process').execFileSync(process.execPath, ['scripts/tools.cjs','--check'])
 const urls = [...home.matchAll(/class="square" href="([^"]+)"/g)].map(m => m[1])
-assert.equal(new Set(urls).size, 9)
+assert.equal(new Set(urls).size, 10)
 for (const page of [home,about]) {
   const menu = [...page.matchAll(/href="([^"]+)" data-task=/g)].map(m => m[1])
   assert.deepEqual(urls, menu)

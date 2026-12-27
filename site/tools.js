@@ -129,6 +129,16 @@ const integrations = [
     ]
   },
   {
+    "id": "weather-station",
+    "name": "Weather Station",
+    "short": "Weather",
+    "logo": "prints/weather-station.svg",
+    "family": "water",
+    "root": "/tools/weather-station/",
+    "mount": "/tools/",
+    "sections": []
+  },
+  {
     "id": "design-system",
     "name": "Design System",
     "logo": "prints/design-system.svg",
