@@ -24,7 +24,7 @@ const route = home + '#/design-system'
       await p.click('#tools summary')
       await p.click('#tools a[href*="design-system"]')
       await p.waitForURL(route);await p.locator('main iframe').waitFor()
-      await p.frameLocator('main iframe').locator('.workshop-home').waitFor()
+      await p.frameLocator('main iframe').locator('#coverage').waitFor()
       await p.locator('.embed-progress').waitFor({state:'detached'})
       if (fault==='slow') await p.waitForTimeout(2600)
       assert.equal(await p.innerText('#page'),'Home')

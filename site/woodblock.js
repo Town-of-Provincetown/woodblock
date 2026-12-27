@@ -167,18 +167,6 @@ function buildMenu(state) {
     if (s.id === state.section.id) a.setAttribute('aria-current','page')
     return a
   })
-  if (state.tool.saved) {
-    const saved = document.createElement('button')
-    saved.type = 'button'
-    saved.textContent = 'Saved'
-    saved.onclick = () => {
-      if (state.section.entry !== './') {
-        state.openSaved = true
-        location.href = linkTo(state.tool)
-      } else navigate(state,'saved')
-    }
-    links.push(saved)
-  }
   const direct = new URL(state.direct)
   if (state.publicQuery) direct.search = state.publicQuery
   links.push(anchor(direct,'Open directly ↗'))
@@ -377,7 +365,6 @@ function showRoute() {
       // previous transition committed. Reassert the URL even on equal paths.
       if (next.section) navigate(next,next.path)
     } else {
-      next.openSaved = last?.openSaved
       load(next)
     }
   }
@@ -420,7 +407,6 @@ window.addEventListener('message', e => {
   if (m.type === 'tool.ready' && !s.ready && validPath(m.path)) {
     s.readyPath = m.path
     ready(s)
-    if (s.openSaved) { s.openSaved = false; navigate(s,'saved') }
     return
   }
   if (m.type === 'tool.interact') dismiss()

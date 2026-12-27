@@ -151,7 +151,20 @@ const integrations = [
     "logo": "prints/design-system.svg",
     "family": "all",
     "root": "/design-system/",
-    "saved": true,
+    "unlisted": [
+      {
+        "id": "directions",
+        "name": "Home"
+      },
+      {
+        "id": "studies",
+        "name": "Home"
+      },
+      {
+        "id": "mix",
+        "name": "Home"
+      }
+    ],
     "sections": [
       {
         "id": "home",
@@ -172,19 +185,6 @@ const integrations = [
       {
         "id": "motion",
         "name": "Color and Motion"
-      },
-      {
-        "id": "directions",
-        "name": "Directions"
-      },
-      {
-        "id": "studies",
-        "name": "App Studies"
-      },
-      {
-        "id": "mix",
-        "name": "Mix & Match",
-        "template": "workspace"
       }
     ]
   }

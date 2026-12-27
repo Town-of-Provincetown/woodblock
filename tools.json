@@ -33,15 +33,12 @@
     "id": "design-system", "family": "all", "name": "Design System", "task": "Try design patterns", "logo": "prints/design-system.svg", "url": "https://town-of-provincetown.github.io/design-system/",
     "shell": {
       "root": "/design-system/",
-      "saved": true,
+      "unlisted": [{"id": "directions", "name": "Home"}, {"id": "studies", "name": "Home"}, {"id": "mix", "name": "Home"}],
       "sections": [
         {"id": "home", "name": "Home"},
         {"id": "kit", "name": "Tool Kit", "entry": "./kit/", "template": "workspace"},
         {"id": "templates", "name": "Templates", "entry": "./templates/", "template": "workspace"},
-        {"id": "motion", "name": "Color and Motion"},
-        {"id": "directions", "name": "Directions"},
-        {"id": "studies", "name": "App Studies"},
-        {"id": "mix", "name": "Mix & Match", "template": "workspace"}
+        {"id": "motion", "name": "Color and Motion"}
       ]
     }
   },
