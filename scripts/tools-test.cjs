@@ -71,7 +71,7 @@ const starter = {id:'starter', name:'Dock Requests', logo:'woodblock.svg', root:
       assert.equal(await f.locator('h1').isVisible(), false)
       await f.locator('#app-root[data-mode=live]').waitFor()
       const switcher = p.locator('#tools summary')
-      assert.equal(await switcher.getAttribute('aria-label'), 'WB – WoodBlock tools')
+      assert.equal(await switcher.getAttribute('aria-label'), 'WoodBlock tools')
       await switcher.press('Enter')
       await p.locator('#tools[open]').waitFor()
       await p.keyboard.press('Escape')

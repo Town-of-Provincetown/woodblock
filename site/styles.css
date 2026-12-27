@@ -46,9 +46,10 @@ body{--gutter:16px}
 .bar,.brand,#search:not([hidden]){display:flex;align-items:center;gap:16px}
 .bar{justify-content:space-between}
 header{position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line);background:white}
-.brand{font-size:44px;font-weight:730;line-height:1;letter-spacing:-.045em;gap:.1875em}
+/* The WoodBlock logo and name look the same on Home and inside every tool. */
+.brand{font-size:20px;font-weight:730;line-height:1;letter-spacing:-.035em;gap:7px}
 .brand span{text-box:trim-both cap alphabetic}
-.brand img{width:.727em;height:.727em;width:1cap;height:1cap;transform:scale(1.25183)}
+.brand img{flex:none;width:28px;height:28px;transform:scale(1.2)}
 :is(#tools,#sections){position:relative;min-width:0}
 header{--control-height:46px}
 header details summary{
@@ -95,31 +96,28 @@ header .bar{gap:50px;min-height:56px}
 #activity span{grid-row:2;grid-column:1/-1}
 time,footer{color:var(--muted);font-size:12px}
 footer.wrap{flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0 24px}
-@media(max-width:1030px){.brand{font-size:38px}.project{grid-template-columns:160px 1fr;gap:24px}}
+@media(max-width:1030px){.project{grid-template-columns:160px 1fr;gap:24px}}
 @media(max-width:840px){
  .project{display:block}.project aside{position:static;display:flex;flex-wrap:wrap;border:0;margin-bottom:16px}
  .project aside strong{display:none}.project aside a{background:var(--tint);border:none;border-radius:4px}
  .project [id]{scroll-margin-top:110px}.project .steps{grid-template-columns:1fr}
 }
 @media(max-width:560px){
- .brand{font-size:min(36px,10vw)}.mission h1{font-size:36px}.mission p{font-size:14px}
+ .mission h1{font-size:36px}.mission p{font-size:14px}
  .project summary{grid-template-columns:1fr auto}.project summary span{grid-row:2}.project summary:after{grid-column:2;grid-row:1/3}
 }
 
-.location{display:flex;align-items:center;gap:.38em;font-size:32px;white-space:nowrap;min-width:0}
+.location{display:flex;align-items:center;gap:.38em;font-size:24px;white-space:nowrap;min-width:0}
 .slash{color:var(--muted);font-weight:300}
-@media(max-width:1030px){.location{font-size:26px}}
 @media(max-width:840px){
- .brand{font-size:clamp(20px,6vw,32px)}
- .location{font-size:clamp(16px,4.5vw,23px);gap:.32em}
+ .location{font-size:clamp(16px,4.5vw,20px);gap:.32em}
  header .bar{gap:clamp(10px,calc(10vw - 28px),50px);min-height:54px}
  header{--control-height:40px}
  header details summary{padding-inline:6px}
- header .brand.compact{min-height:0}
  :is(#tools,#sections){position:static}
  .menu{left:auto;right:4%;max-height:65dvh;max-width:92%}
 }
-@media(max-width:359px){header .bar{gap:5px}.brand{font-size:18px}.location{font-size:15px}}
+@media(max-width:359px){header .bar{gap:5px}.location{font-size:15px}}
 
 .embedded{display:flex;flex-direction:column;height:100dvh}
 .embedded main{flex:1;min-height:0;margin-block:0}
@@ -134,14 +132,15 @@ footer.wrap{flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0 24px}
 #sections .menu [aria-current]{color:var(--blue);font-weight:650}
 #sections button{display:block;width:100%;text-align:left;padding:11px;border:0;border-top:1px solid var(--line)}
 #sections button:hover{background:var(--tint)}
-.embedded .location{font-size:clamp(21px,2.4vw,30px)}
 @media(max-width:970px){
+ .embedded .location{font-size:20px}
  .embedded header .bar{gap:14px}
- .embedded .brand{font-size:30px}
 }
 @media(max-width:840px){
+ /* Small screens keep the logo and give the space to the tool name. */
+ .embedded .word{display:none}
+ .embedded .brand img{width:25px;height:25px}
  .embedded .location{font-size:17px}
- .embedded .brand{font-size:23px}
  .embedded #search{flex-basis:70px}
 }
 @media(max-width:565px){
@@ -173,29 +172,11 @@ footer.wrap{flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0 24px}
  .short-name{display:inline}
  .short-name+.full-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
-header .brand.compact{
-  font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;
-  font-weight:400;
-  font-size:clamp(25px,4vw,40px);
-  letter-spacing:-.015em;
-  line-height:1;
-  min-height:44px;
-}
-
-.word{display:flex;align-items:center}
-.word>*{font:inherit;letter-spacing:inherit;text-box:trim-both cap alphabetic}
-.brand.compact .word{ text-box:normal }
-.word b{display:flex;align-items:center;height:calc(var(--control-height) - 2px);text-box:normal}
 /* Keep the moving groups on a common horizontal axis. */
 .location>.slash,.tool-name,.screen-name{height:var(--control-height);display:flex;align-items:center}
 @media (prefers-reduced-motion:no-preference){
   header{view-transition-name:bar}
   #tools summary{view-transition-name:brand}
-  .word b:first-child{view-transition-name:initial-w}
-  .word b:last-of-type{view-transition-name:initial-b}
-  ::view-transition-group(initial-w),::view-transition-group(initial-b){z-index:3}
-  ::view-transition-old(initial-w),::view-transition-old(initial-b){animation:fade-out calc(var(--wb-speed,340ms) * 0.265) calc(var(--wb-speed,340ms) * 0.25) linear both}
-  ::view-transition-new(initial-w),::view-transition-new(initial-b){animation:fade-in calc(var(--wb-speed,340ms) * 0.265) calc(var(--wb-speed,340ms) * 0.25) linear both}
   .location>.slash:first-of-type{view-transition-name:divider}
   .tool-name,#sections summary{view-transition-name:tool}
   .location>.slash:nth-of-type(2){view-transition-name:subdivider}
@@ -205,8 +186,8 @@ header .brand.compact{
   ::view-transition-group(*){animation-duration:var(--wb-speed,340ms);animation-timing-function:cubic-bezier(.32,0,.18,1)}
   ::view-transition-old(root){animation:fade-out calc(var(--wb-speed,340ms) * 0.529) ease-out both}
   ::view-transition-new(root){animation:fade-in calc(var(--wb-speed,340ms) * 0.676) ease-out both}
-  ::view-transition-old(bar),::view-transition-old(search){display:none}
-  ::view-transition-new(bar),::view-transition-new(search){animation:none}
+  ::view-transition-old(bar),::view-transition-old(search),::view-transition-old(brand){display:none}
+  ::view-transition-new(bar),::view-transition-new(search),::view-transition-new(brand){animation:none}
   ::view-transition-group(brand),::view-transition-group(search){overflow:hidden;border-radius:var(--page-radius);background:white}
   ::view-transition-old(*),::view-transition-new(*){height:100%;object-fit:none;object-position:left center}
   ::view-transition-old(root),::view-transition-new(root){object-fit:fill}
@@ -214,12 +195,10 @@ header .brand.compact{
   ::view-transition-group(tool),::view-transition-group(section){overflow:clip}
   ::view-transition-group(brand){z-index:2}
   ::view-transition-group(brand),::view-transition-group(search){outline:1px solid var(--line);outline-offset:-1px}
-  ::view-transition-old(brand){animation:fade-out calc(var(--wb-speed,340ms) * 0.25) linear both}
-  ::view-transition-new(brand){animation:fade-in calc(var(--wb-speed,340ms) * 0.456) calc(var(--wb-speed,340ms) * 0.382) linear both}
   ::view-transition-old(tool),::view-transition-old(section),::view-transition-old(subdivider){animation:fade-out calc(var(--wb-speed,340ms) * 0.309) linear both}
   ::view-transition-new(tool),::view-transition-new(section),::view-transition-new(subdivider){animation:fade-in calc(var(--wb-speed,340ms) * 0.485) calc(var(--wb-speed,340ms) * 0.368) linear both}
-  .section-change::view-transition-old(brand),.section-change::view-transition-old(tool){display:none}
-  .section-change::view-transition-new(brand),.section-change::view-transition-new(tool){animation:none}
+  .section-change::view-transition-old(tool){display:none}
+  .section-change::view-transition-new(tool){animation:none}
   ::view-transition-group(shortcut){z-index:2}
   header summary:after{transition:transform 200ms ease,margin-bottom 200ms ease}
   #query{transition:background-color var(--wb-interaction,150ms),color var(--wb-interaction,150ms),border-color var(--wb-interaction,150ms)}
@@ -245,12 +224,10 @@ header .brand.compact{
 @media(max-width:365px){
  .embedded .location{gap:.14em;font-size:12px}
  header details summary{padding-inline:2px}
- .embedded .brand.compact{font-size:21px}
  .embedded header .bar{gap:4px}
 }
 @media(max-width:565px){
  .embedded.long .location{font-size:clamp(11px,3.3vw,17px);gap:.17em}
- .embedded.long .brand.compact{font-size:clamp(20px,5.8vw,25px)}
  .embedded.long header .bar{gap:4px}
 }
 
@@ -264,13 +241,9 @@ header .brand.compact{
  #tools .menu{left:var(--gutter)}
  #sections .menu{left:min(18vw,calc(100% - 255px - var(--gutter)));right:auto}
 }
-@media(max-width:840px){
- header #tools .brand.compact{min-height:0}
-}
 @media(max-width:430px){
  .embedded .location{font-size:3.3vw;gap:.17em}
  .embedded header .bar{gap:4px}
- .embedded .brand.compact{font-size:5.6vw}
  .embedded .location summary:after{margin-inline:3px 2px}
 }
 @media(max-width:350px){

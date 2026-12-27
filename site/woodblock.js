@@ -135,10 +135,6 @@ let sequence = 0
 const main = document.querySelector('main')
 const homeNodes = [...main.childNodes]
 const trail = document.querySelector('.location')
-const brand = menu.querySelector('.brand')
-const originalBrand = brand.innerHTML
-const toolSwitch = menu.querySelector('summary')
-const brandLabel = toolSwitch.getAttribute('aria-label')
 const homeLabel = document.querySelector('.tool-name')
 const homeTitle = document.title
 const menuHomeLabel = menu.querySelector('.menu a span')
@@ -190,9 +186,6 @@ function buildMenu(state) {
 }
 function header(state) {
   const {tool,section} = state
-  brand.classList.add('compact')
-  toolSwitch.setAttribute('aria-label', 'WB – ' + brandLabel)
-  brand.innerHTML = '<span class="word"><b><span>W</span></b><b><span>B</span></b></span>'
   menuHomeLabel.textContent = 'WoodBlock Home'
   const slash = () => {
     const s = document.createElement('span')
@@ -370,9 +363,6 @@ function showRoute() {
   footer.hidden = !!next
   if (!next) {
     document.title = homeTitle
-    brand.classList.remove('compact')
-    toolSwitch.setAttribute('aria-label', brandLabel)
-    brand.innerHTML = originalBrand
     menuHomeLabel.textContent = 'Home'
     trail.replaceChildren(menu,trail.querySelector('.slash'),homeLabel)
     main.replaceChildren(...homeNodes)
