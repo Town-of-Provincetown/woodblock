@@ -46,5 +46,7 @@
   {"noImpact":"Adds server code that lets AI agents read the catalog.","source":"data-catalog@f4c84b84600d5631d374cf8b05124eb18fc58355"},
   {"noImpact":"Approves a pier gauge conversion used to score forecasts.","source":"data-catalog@bc06063474cddbc64688d2572b8f350bee9a7a46"},
   {"noImpact":"Stores forecast runs and their scores for later use in Town tools.","source":"data-catalog@f3fa1d323ef1c65080ea0bab6f14c0adddc2ba81"},
-  {"noImpact":"Only the check for automatic release notes changed."}
+  {"noImpact":"Only the check for automatic release notes changed."},
+  {"noImpact":"Water Level production releases now require a release note.","source":"tools@9746cfa90a882747591bad268c56ed72c3b0adcb"},
+  {"noImpact":"Prepares catalog links that start with the next WoodBlock release.","source":"data-catalog@7a00be81bded4a6e3907ef60bd06a2e6dd9a4c49"}
 ]
