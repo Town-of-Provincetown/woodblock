@@ -1,0 +1,29 @@
+name: Release note probe
+on:
+  push:
+    branches: [alpha/notes-probe]
+permissions:
+  actions: write
+  contents: write
+  issues: write
+  pull-requests: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: node scripts/collect.cjs > candidates.json; cat candidates.json
+      - run: |
+          set -x
+          number=$(gh api repos/$GITHUB_REPOSITORY/pulls -f base=production -f head=alpha/notes-probe -f title='Temporary permission check' -f body='Closes by itself. Do not merge.' --jq .number)
+          trap 'gh api -X PATCH repos/$GITHUB_REPOSITORY/pulls/$number -f state=closed --silent' EXIT
+          gh api -X POST repos/$GITHUB_REPOSITORY/actions/workflows/alpha.yml/dispatches -f ref=alpha/notes-probe
+          for i in {1..30}; do
+            gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?check_name=Alpha%20production%20checks" --jq '.check_runs[]|[.status,.conclusion,.app.id]|@tsv' | tee out
+            grep -q completed out && break; sleep 8
+          done
+          gh api repos/$GITHUB_REPOSITORY/pulls/$number --jq '[.mergeable,.mergeable_state]'
