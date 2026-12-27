@@ -14,6 +14,9 @@ jobs:
     if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/production')
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    permissions:
+      contents: read
+      statuses: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,6 +29,17 @@ jobs:
       - run: |
           node --check site/woodblock.js
           bash scripts/pages.sh test
+      # GitHub does not count a dispatched run as a required check. Report the
+      # result of this job on the tested commit, as GitHub's documentation advises.
+      - name: Report the result for an automatic release note
+        if: always() && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ job.status == 'success' && 'success' || 'failure' }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state="$STATE" \
+            -f context='Alpha production checks' --silent \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/production'
     runs-on: ubuntu-latest
