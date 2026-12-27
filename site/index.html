@@ -9,6 +9,7 @@
 <script defer src="templates.js"></script>
 <script defer src="tools.js"></script>
 <script defer src="registry.js"></script>
+<script defer src="bigboard.js"></script>
 <script defer src="woodblock.js"></script>
 <script defer src="home-cache.js"></script>
 <title>WoodBlock · Provincetown Public Code</title>
@@ -18,8 +19,7 @@
 <a class="wb-skip" href="#main">Skip to content</a>
 <header><div class="wb-bar">
 <div class="wb-trail"><details id="tools"><summary aria-label="WoodBlock tools" title="Switch tools"><span class="wb-brand"><img src="woodblock.svg" alt=""><span class="wb-word">WoodBlock</span></span></summary><div class="wb-menu wb-popover"><a href="./"><img src="woodblock.svg" alt=""><span>Home</span></a>
-<!-- tool menu --><a href="https://town-of-provincetown.github.io/tools/bigboard/" data-task="Track releases" data-family="services"><img src="prints/bigboard.svg" alt="">Bigboard</a>
-<a href="https://town-of-provincetown.github.io/data-catalog/" data-task="Find public datasets" data-family="land"><img src="prints/data-catalog.svg" alt="">Data Catalog</a>
+<!-- tool menu --><a href="https://town-of-provincetown.github.io/data-catalog/" data-task="Find public datasets" data-family="land"><img src="prints/data-catalog.svg" alt="">Data Catalog</a>
 <a href="https://town-of-provincetown.github.io/tools/agents/" data-task="Connect your AI" data-family="land"><img src="prints/agents.svg" alt="">Agents</a>
 <a href="https://town-of-provincetown.github.io/lex/" data-task="Look up a bylaw" data-family="services"><img src="prints/lex.svg" alt="">Lex</a>
 <a href="https://town-of-provincetown.github.io/tools/bid-manager/" data-task="Follow Town bids" data-family="services"><img src="prints/bid-manager.svg" alt="">Bid Manager</a>
@@ -34,8 +34,7 @@
 </div></header>
 <main data-template="home" id="main"><div class="welcome" data-slot="home">
 <section class="wb-lead"><h1>Software for the People.</h1><p>WoodBlock is a collection of tools that enables people to access public data, view information, make decisions, and get work done. It is developed by the Town of Provincetown and released as open-source software as part of the Provincetown Public Code initiative.</p></section>
-<section class="wb-tool-grid" data-slot="tools" id="projects" aria-label="WoodBlock tools"><!-- tool tiles --><a class="square" href="https://town-of-provincetown.github.io/tools/bigboard/" data-family="services"><img src="prints/bigboard.svg" alt=""><div><h2>Bigboard</h2><p>Track releases</p><p>Updated <time datetime="2026-12-27">Dec 27</time></p></div><span aria-hidden="true">→</span></a>
-<a class="square" href="https://town-of-provincetown.github.io/data-catalog/" data-family="land"><img src="prints/data-catalog.svg" alt=""><div><h2>Data Catalog</h2><p>Find public datasets</p><p>Updated <time datetime="2026-12-27">Dec 27</time></p></div><span aria-hidden="true">→</span></a>
+<section class="wb-tool-grid" data-slot="tools" id="projects" aria-label="WoodBlock tools"><!-- tool tiles --><a class="square" href="https://town-of-provincetown.github.io/data-catalog/" data-family="land"><img src="prints/data-catalog.svg" alt=""><div><h2>Data Catalog</h2><p>Find public datasets</p><p>Updated <time datetime="2026-12-27">Dec 27</time></p></div><span aria-hidden="true">→</span></a>
 <a class="square" href="https://town-of-provincetown.github.io/tools/agents/" data-family="land"><img src="prints/agents.svg" alt=""><div><h2>Agents</h2><p>Connect your AI</p><p>Updated <time datetime="2026-12-27">Dec 27</time></p></div><span aria-hidden="true">→</span></a>
 <a class="square" href="https://town-of-provincetown.github.io/lex/" data-family="services"><img src="prints/lex.svg" alt=""><div><h2>Lex</h2><p>Look up a bylaw</p><p>Updated <time datetime="2026-12-24">Dec 24</time></p></div><span aria-hidden="true">→</span></a>
 <a class="square" href="https://town-of-provincetown.github.io/tools/bid-manager/" data-family="services"><img src="prints/bid-manager.svg" alt=""><div><h2>Bid Manager</h2><p>Follow Town bids</p></div><span aria-hidden="true">↗</span></a>
@@ -48,14 +47,16 @@
 <p>Around 1915, artists in Provincetown began making color prints in a new way. Instead of cutting a separate block for each color, they carved the whole picture into one and printed it by hand, leaving a white line between the colors. It became known as the Provincetown Print.</p>
 <p>WoodBlock works the same way. Each tool has its own shape and color, and all of them are cut into one shared block. It is made here, owned by the public, and open source, so anyone can print from it.</p></div></div></section>
 <section><div class="wb-heading"><h2>Recent updates</h2><a href="https://github.com/Town-of-Provincetown/woodblock/commits/production/">All updates on GitHub ↗</a></div>
-<div id="activity" class="wb-news"><!-- updates --><a class="change" href="./"><strong>WoodBlock</strong><span>See when each tool was last updated on its tile. Tiles stay in the same order.</span><time datetime="2026-12-27">Dec 27, 2026</time></a>
-<a class="change" href="https://town-of-provincetown.github.io/tools/bigboard/"><strong>Bigboard</strong><span>See a verified status for PierKeeper after a change to its documentation.</span><time datetime="2026-12-27">Dec 27, 2026</time></a>
+<div id="activity" class="wb-news"><!-- updates --><a class="change" href="./#/bigboard"><strong>BigBoard</strong><span>See the status of every tool on a new page inside WoodBlock. Home shows a summary at the bottom.</span><time datetime="2026-12-27">Dec 27, 2026</time></a>
+<a class="change" href="./"><strong>WoodBlock</strong><span>See when each tool was last updated on its tile. Tiles stay in the same order.</span><time datetime="2026-12-27">Dec 27, 2026</time></a>
 <a class="change" href="https://town-of-provincetown.github.io/tools/weather-station/"><strong>Weather Station</strong><span>Open the Timeline, Wind calendar or History directly with its own link.</span><time datetime="2026-12-27">Dec 27, 2026</time></a>
 <a class="change" href="https://town-of-provincetown.github.io/tools/water-level/"><strong>Water Level</strong><span>The Provincetown-tuned forecast (beta) line is thinner, so it no longer crowds the National Weather Service forecast.</span><time datetime="2026-12-27">Dec 27, 2026</time></a>
 <a class="change" href="https://town-of-provincetown.github.io/tools/agents/"><strong>Agents</strong><span>Connect Claude, ChatGPT and other AI assistants to the Town Data Catalog.</span><time datetime="2026-12-27">Dec 27, 2026</time></a>
 <a class="change" href="https://town-of-provincetown.github.io/data-catalog/"><strong>Data Catalog</strong><span>Bookmark or share a link to any subject, data type or provider in the Data Catalog.</span><time datetime="2026-12-27">Dec 27, 2026</time></a>
 <a class="change" href="https://town-of-provincetown.github.io/design-system/"><strong>Design System</strong><span>Preview the Home page layout and tool cards in Templates and Tool Kit.</span><time datetime="2026-12-24">Dec 24, 2026</time></a>
 <a class="change" href="https://town-of-provincetown.github.io/lex/"><strong>Lex</strong><span>Look up bylaws and regulations from the new Lex homepage inside WoodBlock.</span><time datetime="2026-12-24">Dec 24, 2026</time></a>
-<a class="change" href="https://pierkeeper.com/provincetown-ma"><strong>PierKeeper</strong><span>Find PierKeeper by its new logo on the homepage and in the tool menu.</span><time datetime="2026-12-24">Dec 24, 2026</time></a><!-- /updates --></div></section></div></main>
-<footer class="wb-footer"><span>WoodBlock · Town of Provincetown</span><a href="https://town-of-provincetown.github.io/tools/harbor-tools.html">Harbor tools and saved views ↗</a><a href="https://github.com/Town-of-Provincetown/woodblock">Source on GitHub ↗</a></footer>
+<a class="change" href="https://pierkeeper.com/provincetown-ma"><strong>PierKeeper</strong><span>Find PierKeeper by its new logo on the homepage and in the tool menu.</span><time datetime="2026-12-24">Dec 24, 2026</time></a><!-- /updates --></div></section>
+<section class="wb-strip" id="status-line" aria-labelledby="status-title"><h2 id="status-title">Status</h2><span class="wb-row" data-overall></span><span class="wb-muted wb-small" data-checked hidden></span>
+<a class="wb-link" href="./#/bigboard">See every tool's status on <span class="wb-named"><img src="prints/bigboard.svg" alt="">BigBoard</span></a></section></div></main>
+<footer class="wb-footer"><span>WoodBlock · Town of Provincetown</span><a href="./#/bigboard">BigBoard</a><a href="https://town-of-provincetown.github.io/tools/harbor-tools.html">Harbor tools and saved views ↗</a><a href="https://github.com/Town-of-Provincetown/woodblock">Source on GitHub ↗</a></footer>
 </body></html>

@@ -12,7 +12,7 @@ for (const page of [home,about]) {
 }
 require('node:child_process').execFileSync(process.execPath, ['scripts/tools.cjs','--check'])
 const urls = [...home.matchAll(/class="square" href="([^"]+)"/g)].map(m => m[1])
-assert.equal(new Set(urls).size, 10)
+assert.equal(new Set(urls).size, 9)
 for (const page of [home,about]) {
   const menu = [...page.matchAll(/href="([^"]+)" data-task=/g)].map(m => m[1])
   assert.deepEqual(urls, menu)
@@ -27,6 +27,9 @@ require('node:child_process').execFileSync(process.execPath, ['--check','site/te
 require('node:child_process').execFileSync(process.execPath, ['--check', 'site/woodblock.js'])
 require('node:child_process').execFileSync(process.execPath, ['--check', 'site/registry.js'])
 require('node:child_process').execFileSync(process.execPath, ['--check', 'site/home-cache.js'])
+require('node:child_process').execFileSync(process.execPath, ['--check', 'site/bigboard.js'])
+// The status page belongs to WoodBlock. It has no tile and no menu entry.
+assert(home.includes('id="status-line"') && !urls.some(url => url.includes('bigboard')))
 assert(!/contentDocument|contentWindow\.document/.test(read('woodblock.js')))
 assert(!fs.existsSync('site/workshop') && !fs.existsSync('site/water-level'))
 assert(urls.includes('https://pierkeeper.com/provincetown-ma'))

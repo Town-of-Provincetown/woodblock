@@ -20,7 +20,7 @@ const route = home + '#/design-system'
           sections:[{id:'home',name:'Redirect',entry:'https://example.org/'}]}})
       })
       await p.goto(home,{waitUntil:'domcontentloaded'})
-      assert.equal(await p.locator('.square').count(),10)
+      assert.equal(await p.locator('.square').count(),9)
       await p.click('#tools summary')
       await p.click('#tools a[href*="design-system"]')
       await p.waitForURL(route);await p.locator('main iframe').waitFor()

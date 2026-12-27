@@ -2,6 +2,8 @@ const assert = require('node:assert/strict')
 const tools = require('../tools.json')
 const directory = new Map(tools.map(t => [t.id, t]))
 directory.set('woodblock', {name: 'WoodBlock', url: './'})
+// The status page is part of WoodBlock. It has no tile.
+directory.set('bigboard', {name: 'BigBoard', url: './#/bigboard'})
 // The ledger keeps the notes of a retired tool. The homepage leaves them out.
 const retired = new Set(['harbormaster-forecast'])
 

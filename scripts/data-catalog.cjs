@@ -32,7 +32,7 @@ const direct = origin + '/data-catalog/'
       await tile.click()
       await at(''); await tab('Explore'); await settled()
       const over = await page.evaluate(() => {
-        const boxes = [...document.querySelectorAll('header .location, header #search')].map(e => e.getBoundingClientRect())
+        const boxes = [...document.querySelectorAll('header .wb-trail, header #search')].map(e => e.getBoundingClientRect())
         return {page:document.documentElement.scrollWidth - innerWidth, clash:boxes[0].right - boxes[1].left}
       })
       assert(over.page <= 0 && over.clash <= 0, 'header at ' + width + ' ' + JSON.stringify(over))
