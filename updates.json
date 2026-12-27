@@ -69,5 +69,6 @@
   {"date":"2026-12-27","tool":"woodblock","note":"See when each tool was last updated on its tile. Tiles stay in the same order."},
   {"noImpact":"Takes two old Weather Station tabs out of the menu. The Tools release carries the public note."},
   {"noImpact":"Takes three retired Design System pages out of the menu. The Design System release carries the public note."},
-  {"date":"2026-12-27","tool":"bigboard","note":"See the status of every tool on a new page inside WoodBlock. Home shows a summary at the bottom."}
+  {"date":"2026-12-27","tool":"bigboard","note":"See the status of every tool on a new page inside WoodBlock. Home shows a summary at the bottom."},
+  {"noImpact":"Moves the styles of the header, Home and About to the Design System."}
 ]

@@ -23,10 +23,10 @@ const starter = {id:'starter', name:'Dock Requests', logo:'woodblock.svg', root:
       })
       const f = p.frameLocator('main iframe')
       const title = text => p.waitForFunction(t => document.querySelector('#page')?.textContent === t, text)
-      const settled = () => p.locator('.embed-progress').waitFor({state:'detached'})
+      const settled = () => p.locator('.wb-progress').waitFor({state:'detached'})
       const fits = async name => {
         const over = await p.evaluate(() => {
-          const boxes = [...document.querySelectorAll('header .location, header #search')].map(e => e.getBoundingClientRect())
+          const boxes = [...document.querySelectorAll('header .wb-trail, header #search')].map(e => e.getBoundingClientRect())
           return {page:document.documentElement.scrollWidth - innerWidth, clash:boxes[0].right - boxes[1].left}
         })
         assert(over.page <= 0 && over.clash <= 0, `${name} header at ${width}: ${JSON.stringify(over)}`)

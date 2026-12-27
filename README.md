@@ -74,6 +74,6 @@ Run `node scripts/bigboard-test.cjs` to test it with fixed records at three widt
 
 ## Home design
 
-The [Design System](https://github.com/Town-of-Provincetown/design-system/tree/production) supplies the layout through `shared.css` and `templates/home.css`. Edit the tool grid and current page title in `kit/v1/directory.css` there. WoodBlock owns destinations, labels and family assignments in `tools.json`. Release new shared classes before adopting them here.
+The [Design System](https://github.com/Town-of-Provincetown/design-system/tree/production) supplies every style through `kit/v1/shell.css`. WoodBlock ships no stylesheet. Edit the header there, the page change motion in `kit/v1/page-change.css`, the tool grid in `kit/v1/directory.css` and the words, lists and steps in `kit/v1/content.css`. WoodBlock owns destinations, labels and family assignments in `tools.json`. Release new shared classes before adopting them here.
 
-The Pages test rejects local CSS for these components. Run `node scripts/embedded.cjs` with both sibling sites mounted to check draft settings, card height, page titles and navigation.
+The Pages test rejects a local stylesheet or an inline style. Run `node scripts/embedded.cjs` with both sibling sites mounted to check draft settings, card height, page titles and navigation.

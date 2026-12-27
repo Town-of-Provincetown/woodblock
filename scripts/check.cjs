@@ -20,7 +20,7 @@ for (const page of [home,about]) {
 assert(about.includes('Public Code Pilot Principles'))
 assert(home.includes('woodblock.svg'))
 for (const page of [home,about]) {
-  assert(page.includes('/design-system/system.js') && page.includes('/design-system/shared.css'))
+  assert(page.includes('/design-system/system.js') && page.includes('/design-system/kit/v1/shell.css'))
   assert(!/identity-preview|account\.js|previewAccount/.test(page))
 }
 require('node:child_process').execFileSync(process.execPath, ['--check','site/templates.js'])
@@ -35,20 +35,16 @@ assert(!fs.existsSync('site/workshop') && !fs.existsSync('site/water-level'))
 assert(urls.includes('https://pierkeeper.com/provincetown-ma'))
 assert(urls.includes('https://town-of-provincetown.github.io/tools/water-level/'))
 
-// The Design System owns Home layout, tool cards and current page titles.
-// Reject local copies even when they happen to match today's shared styles.
+// The Design System owns every style. WoodBlock ships none of its own.
+assert.deepEqual(fs.readdirSync('site',{recursive:true}).filter(name=>name.endsWith('.css')),[],'Move styles to the Design System')
+for (const page of [home,about]) assert.doesNotMatch(page,/<style|\sstyle=/)
 assert.match(home, /<main data-template="home".*data-slot="home"/)
 assert.match(home, /<section class="wb-tool-grid" data-slot="tools"/)
 for (const page of [home,about]) {
-  assert.match(page, /<link rel="stylesheet" href="\/design-system\/shared\.css">/)
-  assert.match(page, /class="menu wb-popover"/)
+  assert.match(page, /<link rel="stylesheet" href="\/design-system\/kit\/v1\/shell\.css">/)
+  assert.match(page, /class="wb-menu wb-popover"/)
   assert.match(page, /id="results" class="wb-popover"/)
   assert.match(page, /<kbd class="wb-key"/)
   assert.match(page, /class="wb-page-title" id="page"/)
 }
-assert.match(read('woodblock.js'), /list.className = 'menu wb-popover'/)
-const owned = /\.(?:squares?|wb-popover|wb-key|wb-tool-grid|wb-page-title)\b|#(?:projects|page)\b|\[data-(?:family\b|slot\s*=\s*["']?(?:home|tools)\b|template\s*=\s*["']?home\b)/
-for (const file of fs.readdirSync('site',{recursive:true}).filter(name=>name.endsWith('.css'))) {
-  const css = read(file).replace(/\/\*[\s\S]*?\*\//g,'')
-  assert.doesNotMatch(css,owned,file + ' overrides the shared home or directory. Update the Design System instead.')
-}
+assert.match(read('woodblock.js'), /list.className = 'wb-menu wb-popover'/)

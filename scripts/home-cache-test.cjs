@@ -75,7 +75,7 @@ const server = http.createServer((req,res) => {
     await p.locator('a.square[href$="#/lex"]').click()
     const frame=p.frameLocator('main iframe')
     await frame.getByText('lex 1').waitFor()
-    await p.locator('.embed-progress').waitFor({state:'detached'})
+    await p.locator('.wb-progress').waitFor({state:'detached'})
     assert.equal(count('lex'),1,'opening Lex should reuse the warmed response')
     revision=2
     await p.clock.fastForward(290000)

@@ -145,13 +145,13 @@ const board = (() => {
         const kind = kindOf(s.state)
         const td = cell(steps[i], ['stop','warn'].includes(kind) ? chip(kind, word(s.state)) : word(s.state),
           s.state !== 'na' && s.at ? el('small', {className:'wb-muted'}, day(s.at)) : null)
-        if (s.state === 'na') td.className = 'wb-muted unused'
+        if (s.state === 'na') { td.className = 'wb-muted'; td.dataset.unused = '' }
         return td
       }),
       cell('Open work', [issues && plural(issues, 'issue'), pulls && plural(pulls, 'pull request')].filter(Boolean).join(', ') || 'None'))
       if (!expanded) return [main]
       main.setAttribute('aria-selected', 'true')
-      return [main, el('tr', {className:'detail', ariaSelected:'true'}, el('td', {colSpan:7}, el('dl', {className:'wb-facts'},
+      return [main, el('tr', {className:'wb-detail', ariaSelected:'true'}, el('td', {colSpan:7}, el('dl', {className:'wb-facts'},
         ...row.steps.flatMap((s, i) => s.state === 'na' ? [] : [el('dt', {}, steps[i]),
           el('dd', {}, word(s.state) + '. ', outside(s.link, s.note || 'Open the record'),
             [s.sha && ' Change ' + s.sha.slice(0, 7) + '.', s.at && ' ' + day(s.at) + ' at ' + clock(s.at) + ' ET.'].filter(Boolean).join(''))]))))]

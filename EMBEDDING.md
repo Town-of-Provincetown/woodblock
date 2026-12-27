@@ -56,7 +56,7 @@ Release the Design System first and verify its standalone pages, manifest and em
 
 ## Shared page templates
 
-Design System supplies /design-system/system.js and /design-system/shared.css. Publish and verify the compatible Design System first. The shell provides the outer white page and responsive padding. The layout=v1 parameter tells enrolled documents to omit their legacy outer padding. Use the home template for the directory and content for About. Tool home is automatic for the home section. Any section may declare template as content, workspace, tool-home or full. Full removes the padding for a map or 3D view. The default is content.
+Design System supplies /design-system/system.js, /design-system/kit/v1/shell.css for WoodBlock itself and /design-system/shared.css for tools. Publish and verify the compatible Design System first. The shell provides the outer white page and responsive padding. The layout=v1 parameter tells enrolled documents to omit their legacy outer padding. Use the home template for the directory and content for About. Tool home is automatic for the home section. Any section may declare template as content, workspace, tool-home or full. Full removes the padding for a map or 3D view. The default is content.
 
 An embedded tool should load the Design System settings and shared CSS and use the appropriate data-slot attributes for headings, features, prose, or workspace and rail. Browser edits are scoped by environment. Shared defaults change through Design System source review. The homepage updates list is curated for major releases only.
 

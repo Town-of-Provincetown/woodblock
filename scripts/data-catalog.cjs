@@ -23,7 +23,7 @@ const direct = origin + '/data-catalog/'
         await title(name)
       }
       const open = name => frame.locator('nav[aria-label=Catalog]').getByText(name,{exact:true}).click()
-      const settled = () => page.locator('.embed-progress').waitFor({state:'detached'})
+      const settled = () => page.locator('.wb-progress').waitFor({state:'detached'})
       const provider = name => frame.locator('.hero h1').filter({hasText:name}).waitFor()
       const pressed = selector => frame.locator(selector + '[aria-pressed=true]').waitFor({state:'attached'})
 
@@ -32,7 +32,7 @@ const direct = origin + '/data-catalog/'
       await tile.click()
       await at(''); await tab('Explore'); await settled()
       const over = await page.evaluate(() => {
-        const boxes = [...document.querySelectorAll('header .location, header #search')].map(e => e.getBoundingClientRect())
+        const boxes = [...document.querySelectorAll('header .wb-trail, header #search')].map(e => e.getBoundingClientRect())
         return {page:document.documentElement.scrollWidth - innerWidth, clash:boxes[0].right - boxes[1].left}
       })
       assert(over.page <= 0 && over.clash <= 0, 'header at ' + width + ' ' + JSON.stringify(over))
@@ -49,7 +49,7 @@ const direct = origin + '/data-catalog/'
       // The page keeps lining up with the logo after the header is redrawn.
       if (width > 1200) {
         await page.waitForFunction(() => {
-          const logo = document.querySelector('.location .tool-logo').getBoundingClientRect()
+          const logo = document.querySelector('.wb-trail .wb-logo').getBoundingClientRect()
           const frame = document.querySelector('main iframe')
           const hero = frame.contentDocument.querySelector('.hero').getBoundingClientRect()
           return Math.abs(logo.left + logo.width * 66 / 360 - frame.getBoundingClientRect().left - hero.left) < 2
@@ -114,8 +114,8 @@ const direct = origin + '/data-catalog/'
       await tile.waitFor()
       await page.route('**/data-catalog/?embed=woodblock*', r => r.fulfill({status:503,body:'Unavailable'}))
       await tile.click()
-      await page.locator('.embed-fallback a').waitFor({timeout:12000})
-      assert.equal(await page.locator('.embed-fallback a').evaluate(a => a.href.split('#')[0]), direct)
+      await page.locator('.wb-fallback a').waitFor({timeout:12000})
+      assert.equal(await page.locator('.wb-fallback a').evaluate(a => a.href.split('#')[0]), direct)
       assert.deepEqual(errors, [])
       await page.close()
       console.log('Data Catalog passed at', width)

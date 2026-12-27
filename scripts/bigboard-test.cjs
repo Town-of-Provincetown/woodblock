@@ -72,7 +72,7 @@ function engine(state) {
     return p
   }
   const overflow = p => p.evaluate(() => document.documentElement.scrollWidth - innerWidth)
-  const headerFits = p => p.evaluate(() => document.querySelector('header .location').getBoundingClientRect().right <= document.querySelector('header #search').getBoundingClientRect().left)
+  const headerFits = p => p.evaluate(() => document.querySelector('header .wb-trail').getBoundingClientRect().right <= document.querySelector('header #search').getBoundingClientRect().left)
   const line = '#status-line [data-overall]'
   try {
     await Promise.all([1440, 390, 320].map(async width => {
@@ -101,13 +101,13 @@ function engine(state) {
       assert((await overflow(p)) <= 0 && await headerFits(p), 'page overflows at ' + width)
 
       await p.click('[data-row=lex]')
-      assert.match(await p.innerText('.detail'), /Production\s+Passed\. Deploy ↗ Change eeeeeee\. Dec 24 at 12:28 PM ET\./)
-      assert.deepEqual(await p.locator('.detail a').evaluateAll(a => a.map(x => x.href)), [run], 'only known addresses become links')
+      assert.match(await p.innerText('.wb-detail'), /Production\s+Passed\. Deploy ↗ Change eeeeeee\. Dec 24 at 12:28 PM ET\./)
+      assert.deepEqual(await p.locator('.wb-detail a').evaluateAll(a => a.map(x => x.href)), [run], 'only known addresses become links')
       assert.equal(await p.evaluate(() => document.activeElement.dataset.row), 'lex')
       assert((await overflow(p)) <= 0)
       if (shots) await p.screenshot({path:`${shots}/page-${width}.png`, fullPage:true})
       await p.click('[data-row=lex]')
-      assert.equal(await p.locator('.detail').count(), 0)
+      assert.equal(await p.locator('.wb-detail').count(), 0)
 
       await p.click('[data-view=bad]')
       await p.getByText('Nothing needs attention.').waitFor()
@@ -135,7 +135,7 @@ function engine(state) {
       // Search finds the page. Back returns Home with the line intact.
       await p.goBack()
       await p.locator('.welcome').waitFor()
-      assert.equal(await p.evaluate(() => document.body.className), '')
+      assert.equal(await p.evaluate(() => document.body.className), 'wb')
       await p.locator(line + ' [data-kind=ok]').waitFor()
       await p.fill('#query', 'status')
       await p.locator('#results a').filter({hasText:'BigBoard'}).click()

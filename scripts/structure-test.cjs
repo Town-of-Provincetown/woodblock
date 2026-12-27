@@ -24,7 +24,7 @@ const origin = process.env.TEST_ORIGIN || 'http://127.0.0.1:8474'
         continue
       }
       await f.locator('html[data-embed] #all').waitFor()
-      await page.locator('.embed-progress').waitFor({state:'detached'})
+      await page.locator('.wb-progress').waitFor({state:'detached'})
       await page.setViewportSize({width,height:840})
       const pane = f.locator('.sourceblocks')
       await pane.evaluate(el => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
