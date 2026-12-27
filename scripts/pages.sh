@@ -13,6 +13,7 @@ verify() {
   if [[ -f "$dir/templates.js" ]]; then files+=(templates.js templates.css); fi
   if [[ -f "$dir/home-cache.js" ]]; then files+=(home-cache.js); fi
   if [[ -f "$dir/registry.js" ]]; then files+=(registry.js); fi
+  if [[ -f "$dir/bigboard.js" ]]; then files+=(bigboard.js); fi
   if [[ -f "$dir/tools.js" ]]; then files+=(tools.js); fi
   if [[ -f "$dir/updates.html" ]]; then files+=(updates.html); fi
   for f in "${files[@]}"; do

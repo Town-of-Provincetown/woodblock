@@ -62,6 +62,16 @@ Run `node scripts/collect.cjs` with an authenticated GitHub CLI to see the repor
 without changing anything. The repository must allow GitHub Actions to create
 pull requests (Settings, Actions, General, Workflow permissions).
 
+## BigBoard
+
+BigBoard is WoodBlock's status page at `#/bigboard`. It has no tile. The last line of Home shows its result and links to it. `site/bigboard.js` draws both.
+
+The Tools repository collects the records. Its [Sync Bigboard](https://github.com/Town-of-Provincetown/tools/actions/workflows/bigboard-sync.yml) job writes `snapshot.json` to the `bigboard-cache` branch, and `bigboard/assets/github.js` decides what each record means. The page loads that file from `/tools/bigboard/assets/github.js`. Keep both at their addresses. To add or hide a tool, edit `projects` or `shown` in that file.
+
+Home reads the snapshot only when the line comes near the screen. An open BigBoard page checks GitHub every two minutes with the visitor's own public allowance. If GitHub does not answer, it shows the last successful check and says so.
+
+Run `node scripts/bigboard-test.cjs` to test it with fixed records at three widths.
+
 ## Home design
 
 The [Design System](https://github.com/Town-of-Provincetown/design-system/tree/production) supplies the layout through `shared.css` and `templates/home.css`. Edit the tool grid and current page title in `kit/v1/directory.css` there. WoodBlock owns destinations, labels and family assignments in `tools.json`. Release new shared classes before adopting them here.
