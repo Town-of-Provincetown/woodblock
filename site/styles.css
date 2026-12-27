@@ -278,8 +278,3 @@ footer.wrap{flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0 24px}
  #bigboard td small{display:inline;margin-left:6px}
  #bigboard .detail td{display:block}
 }
-/* Temporary until the Design System release that owns these three parts. */
-.wb-named{display:inline-flex;align-items:center;gap:10px;vertical-align:middle}
-.wb-named img{flex:none;width:40px;height:24px;object-fit:contain}
-.wb-table tbody th{vertical-align:middle}
-.wb-empty{padding:36px 20px;text-align:center;color:var(--wb-muted);border:1px dashed var(--wb-edge);border-radius:var(--wb-round)}
