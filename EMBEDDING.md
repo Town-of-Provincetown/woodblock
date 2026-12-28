@@ -82,6 +82,12 @@ Use `#/data-catalog` for Explore, then `/datasets`, `/stations`, `/tools` and `/
 
 Serve this site, the Design System and the catalog's browser folder at their live paths on one port. Then run `node scripts/data-catalog.cjs`.
 
+## Bid Manager
+
+Use `#/bid-manager` for the bids, then `/vendors` and `/users`. The unlisted `/bid` and `/team` sections open from inside the tool, such as `#/bid-manager/bid/bid-ptwn-2026-014/qa`. The tool builds these addresses in [links.ts](https://github.com/Town-of-Provincetown/tools/blob/production/bid-manager/src/utils/links.ts). Its own address forwards here.
+
+Serve this site, the Design System and the built tool at their live paths on one port. Then run `node scripts/bid-manager.cjs`.
+
 ## Lex
 
 Use `#/lex` for Home and `#/lex/catalog` for the Library, with `/review` and `/lab` for the other public sections. The unlisted `/structure` route preserves staff bookmarks. Static Pages displays a staff sign-in notice. A same-origin hosted installation can load the private editor after Lex authorizes the session. The shell does not handle credentials. Run `node scripts/structure-test.cjs` to check public denials. Set LEX_STAFF_TEST_STATE only for a disposable authenticated test account on an isolated hosted server. Lex renders Home before its reader loads. WoodBlock waits one second before showing its Lex loading notice.

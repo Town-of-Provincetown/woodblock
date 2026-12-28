@@ -18,7 +18,14 @@
       {"id": "review", "name": "Review", "keywords": ["example amendment"]},
       {"id": "lab", "name": "Rule Lab", "keywords": ["shellfish", "quahog"]}
     ]}},
-  {"id": "bid-manager", "family": "services", "name": "Bid Manager", "task": "Follow Town bids", "logo": "prints/bid-manager.svg", "url": "https://town-of-provincetown.github.io/tools/bid-manager/"},
+  {"id": "bid-manager", "family": "services", "name": "Bid Manager", "task": "Follow Town bids", "logo": "prints/bid-manager.svg", "url": "https://town-of-provincetown.github.io/tools/bid-manager/",
+    "shell": {"root": "/tools/bid-manager/", "mount": "/tools/", "direct": false,
+      "unlisted": [{"id": "bid", "name": "Bids"}, {"id": "team", "name": "My vendor team"}],
+      "sections": [
+        {"id": "home", "name": "Bids", "keywords": ["solicitation", "RFP", "procurement", "addendum"]},
+        {"id": "vendors", "name": "Vendors"},
+        {"id": "users", "name": "Users"}
+      ]}},
   {"id": "weather-station", "family": "water", "name": "Weather Station", "short": "Weather", "task": "Check live wind", "logo": "prints/weather-station.svg", "url": "https://town-of-provincetown.github.io/tools/weather-station/",
     "shell": {"root": "/tools/weather-station/", "mount": "/tools/",
       "unlisted": [{"id": "calendar", "name": "Timeline"}, {"id": "history", "name": "Timeline"}],

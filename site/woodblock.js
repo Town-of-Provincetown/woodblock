@@ -262,6 +262,13 @@ function ready(state) {
   state.progress?.remove()
   state.ready = true
   if (state.readyPath === state.path) connectPublicView(state)
+  else if (state.section) {
+    // One document can show several sections. Its address holds only the detail,
+    // so it can open on its home screen. Name the full path. A tool that does not
+    // know the path keeps the screen that it opened.
+    navigate(state,state.path)
+    clearTimeout(state.timer)
+  }
 }
 function fail(state) {
   if (active !== state) return
