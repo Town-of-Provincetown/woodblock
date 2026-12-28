@@ -72,5 +72,19 @@
   {"date":"2026-12-27","tool":"bigboard","note":"See the status of every tool on a new page inside WoodBlock. Home shows a summary at the bottom."},
   {"noImpact":"Moves the styles of the header, Home and About to the Design System."},
   {"date":"2026-12-27","tool":"pierkeeper","note":"Find PierKeeper by its refined logo on Home and in the tool menu."},
-  {"noImpact":"Shows Lex passages and searches in the address, and drops the link to its retired separate version. The Lex release carries the public note."}
+  {"noImpact":"Shows Lex passages and searches in the address, and drops the link to its retired separate version. The Lex release carries the public note."},
+  {"date":"2026-12-27","tool":"weather-station","note":"One timeline now covers 30 days back and 7 ahead, with a time slider, flood levels, unit switches and the tuned forecast.","source":"tools@3a6a8e9109b28e2dfe6bb7bf93ba3837647686b0"},
+  {"date":"2026-12-27","tool":"design-system","note":"See which tools use each shared part, and how much of each tool the Design System drives.","source":"design-system@8d20fec3bfe442ccf2c52cc8b74034a8c27b6224"},
+  {"date":"2026-12-27","tool":"bigboard","note":"See the verified release of Data Catalog and PierKeeper when a later run has nothing new to publish.","source":"tools@b65fff47320b19d98b2adc847c9d8afb8f0c9470"},
+  {"date":"2026-12-27","tool":"weather-station","note":"Forecast wind and gusts now read as a range across the Weather Service forecast and four weather models.","source":"tools@5a9f3e2ebc6ddc18983706ff3c7f7651c8821366"},
+  {"date":"2026-12-27","tool":"design-system","note":"See how the WoodBlock header moves between pages, and the shared styles for news, steps and questions.","source":"design-system@2a3168d22a0185094952b9aeda4e50220bce0ced"},
+  {"noImpact":"Only release checks and instructions changed.","source":"tools@73487c8a9171c8d8f4215f9be2a92cd65a793b23"},
+  {"noImpact":"BigBoard is already in WoodBlock, with its own update note. Its old address now shows a notice.","source":"tools@831b862530645ce08882c476f226baf345063526"},
+  {"noImpact":"Prepares embedded tool pages. No tool uses it yet.","source":"design-system@d881eafe3e5da771e32161775677514b2d28825f"},
+  {"noImpact":"Adds shared parts. The Agents page uses them in its own release.","source":"design-system@97888730f600727b96fad6026db8685704690a65"},
+  {"noImpact":"The Agents page looks and works almost the same.","source":"tools@5215f205e54fb9535303f060706f4308672a2e9d"},
+  {"noImpact":"adds shared parts that Lex starts to use in its own release.","source":"design-system@37dc2f3887f393ac12cb1ca80355839d7b5861b7"},
+  {"noImpact":"Only the checks after a release changed.","source":"data-catalog@a6de67408a7dd65dd3d6e559c4bd90c07b125824"},
+  {"date":"2026-12-28","tool":"lex","note":"Copy a link to any bylaw passage, topic or search and it opens inside WoodBlock. Old Lex links still work.","source":"lex@4bada8e39b5258f12a0ba8b7fcf0b7a3079f7e3a"},
+  {"date":"2026-12-28","tool":"weather-station","note":"Weather Station now always opens inside WoodBlock, and other sites can show it with an embed address.","source":"tools@171542b7543774a8a4a67c82ec1bd8a2206bc327"}
 ]
