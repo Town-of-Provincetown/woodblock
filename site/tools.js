@@ -149,6 +149,45 @@ const integrations = [
     ]
   },
   {
+    "id": "bid-manager",
+    "name": "Bid Manager",
+    "logo": "prints/bid-manager.svg",
+    "family": "services",
+    "root": "/tools/bid-manager/",
+    "mount": "/tools/",
+    "direct": false,
+    "unlisted": [
+      {
+        "id": "bid",
+        "name": "Bids"
+      },
+      {
+        "id": "team",
+        "name": "My vendor team"
+      }
+    ],
+    "sections": [
+      {
+        "id": "home",
+        "name": "Bids",
+        "keywords": [
+          "solicitation",
+          "RFP",
+          "procurement",
+          "addendum"
+        ]
+      },
+      {
+        "id": "vendors",
+        "name": "Vendors"
+      },
+      {
+        "id": "users",
+        "name": "Users"
+      }
+    ]
+  },
+  {
     "id": "weather-station",
     "name": "Weather Station",
     "short": "Weather",

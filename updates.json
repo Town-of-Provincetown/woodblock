@@ -72,5 +72,6 @@
   {"date":"2026-12-27","tool":"bigboard","note":"See the status of every tool on a new page inside WoodBlock. Home shows a summary at the bottom."},
   {"noImpact":"Moves the styles of the header, Home and About to the Design System."},
   {"date":"2026-12-27","tool":"pierkeeper","note":"Find PierKeeper by its refined logo on Home and in the tool menu."},
-  {"noImpact":"Shows Lex passages and searches in the address, and drops the link to its retired separate version. The Lex release carries the public note."}
+  {"noImpact":"Shows Lex passages and searches in the address, and drops the link to its retired separate version. The Lex release carries the public note."},
+  {"noImpact":"Opens Bid Manager inside WoodBlock with an address for each bid. The Bid Manager release carries the public note."}
 ]
