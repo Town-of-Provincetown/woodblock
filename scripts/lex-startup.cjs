@@ -30,7 +30,6 @@ const home=origin+'/woodblock/#/lex'
   await frame.locator('.lex-intro a').click()
   await page.waitForURL('**/#/lex/catalog',{waitUntil:'commit'})
   await frame.getByText(/Loading Lex/).waitFor()
-  assert.equal(await frame.getByText('Open directly ↗').getAttribute('href'),'Lex.html#catalog')
   release()
   await frame.locator('.catalog').waitFor()
   await frame.locator('#find input').fill('parking')
@@ -42,14 +41,15 @@ const home=origin+'/woodblock/#/lex'
   await page.route(reader,r=>r.abort())
   await page.reload({waitUntil:'domcontentloaded'})
   await frame.getByText(/reader could not load/).waitFor()
-  await frame.getByText('Open directly ↗').click()
-  await page.locator('.catalog').waitFor()
-  assert.equal(page.url(),origin+'/lex/Lex.html#catalog')
   await page.unroute(reader)
+  await frame.getByText('Try again').click()
+  // The address kept the search.
+  await frame.locator('.hit').first().waitFor()
 
   let resume
   const wait=new Promise(resolve=>{resume=resolve})
   await page.route('**/lex/?embed=*',async r=>{await wait;await r.continue()})
+  await page.goto('about:blank')
   await page.goto(home,{waitUntil:'domcontentloaded'})
   await page.locator('main iframe').waitFor({state:'attached'})
   await page.waitForTimeout(500)
@@ -58,10 +58,11 @@ const home=origin+'/woodblock/#/lex'
   resume()
   await frame.locator('.lex-home').waitFor()
   await page.locator('.wb-progress').waitFor({state:'detached'})
-  await page.goto(origin+'/lex/?example=1#code/2026-11-09/p/4-10-3')
+  // Only the published site forwards old links here. This copy opens beside them.
+  await page.goto(origin+'/lex/Lex.html?example=1#code/2026-11-09/p/4-10-3')
   await page.locator('#block-4-10-3.focused').waitFor()
-  assert.equal(page.url(),origin+'/lex/Lex.html?example=1#code/2026-11-09/p/4-10-3')
+  assert.equal(page.url(),origin+'/lex/?example=1#code/2026-11-09/p/4-10-3')
   assert.deepEqual(errors,[])
-  console.log('Delayed shell notice, standalone redirect and failure recovery passed')
+  console.log('Delayed shell notice, retired file and failure recovery passed')
  }finally{await browser.close()}
 })()

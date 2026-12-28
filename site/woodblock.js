@@ -170,9 +170,11 @@ function buildMenu(state) {
     if (s.id === state.section.id) a.setAttribute('aria-current','page')
     return a
   })
-  const direct = new URL(state.direct)
-  if (state.publicQuery) direct.search = state.publicQuery
-  links.push(anchor(direct,'Open directly ↗'))
+  if (state.tool.direct !== false) {
+    const direct = new URL(state.direct)
+    if (state.publicQuery) direct.search = state.publicQuery
+    links.push(anchor(direct,'Open directly ↗'))
+  }
   list.replaceChildren(...links)
 }
 function header(state) {
@@ -270,8 +272,13 @@ function fail(state) {
   const notice = document.createElement('div')
   notice.className = 'wb-fallback'
   notice.setAttribute('role','alert')
+  // A tool that only opens in WoodBlock has no other address to offer.
+  const again = document.createElement('button')
+  again.className = 'wb-link'
+  again.textContent = 'Try again'
+  again.onclick = showRoute
   notice.append('This tool did not finish loading in WoodBlock.',
-    anchor(state.direct,'Open ' + state.tool.name + ' directly ↗'))
+    state.tool.direct === false ? again : anchor(state.direct,'Open ' + state.tool.name + ' directly ↗'))
   main.replaceChildren(notice)
 }
 function navigate(state,path) {
@@ -296,7 +303,8 @@ function load(state) {
   const progress = document.createElement('p')
   progress.className = 'wb-progress'
   progress.setAttribute('role','status')
-  progress.append('Loading ' + state.tool.name + '… ',anchor(state.direct,'Open directly ↗'))
+  progress.append('Loading ' + state.tool.name + '… ')
+  if (state.tool.direct !== false) progress.append(anchor(state.direct,'Open directly ↗'))
   state.progress = progress
   frame.src = src
   frame.onerror = () => fail(state)
