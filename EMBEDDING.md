@@ -64,7 +64,7 @@ An embedded tool should load the Design System settings and shared CSS and use t
 
 1. Copy the [starter](https://github.com/Town-of-Provincetown/design-system/tree/production/kit/starter) or add the kit script to an existing page. The script handles every message in the table above.
 2. Publish the tool with its woodblock.json and verify it at its own address.
-3. Add its shell entry to tools.json and run node scripts/tools.cjs. Release this step last. Until the tool is live, WoodBlock would show its loading error.
+3. Add its shell entry to tools.json and run node scripts/tools.cjs. Set `"direct": false` in the entry when the tool only opens in WoodBlock, so WoodBlock never offers its own address. Release this step last. Until the tool is live, WoodBlock would show its loading error.
 
 With WoodBlock, Design System and Tools served at their live paths on one port, node scripts/tools-test.cjs checks the starter and Agents at three widths.
 
@@ -84,11 +84,13 @@ Serve this site, the Design System and the catalog's browser folder at their liv
 
 ## Lex
 
-Use `#/lex` for Home and `#/lex/catalog` for the Library, with `/review` and `/lab` for the other public sections. The unlisted `/structure` route preserves staff bookmarks. Static Pages displays a staff sign-in notice. A same-origin hosted installation can load the private editor after Lex authorizes the session. The shell does not handle credentials. Run `node scripts/structure-test.cjs` to check public denials. Set LEX_STAFF_TEST_STATE only for a disposable authenticated test account on an isolated hosted server. The Lex Pages root renders Home before the reader loads in a Woodblock frame. Standalone requests forward the query and fragment to Lex.html. Woodblock waits one second before showing its Lex loading notice. The static reader owns its search, editorial state and detailed routes. Use Copy citation for a specific provision.
+Use `#/lex` for Home and `#/lex/catalog` for the Library, with `/review` and `/lab` for the other public sections. The unlisted `/structure` route preserves staff bookmarks. Static Pages displays a staff sign-in notice. A same-origin hosted installation can load the private editor after Lex authorizes the session. The shell does not handle credentials. Run `node scripts/structure-test.cjs` to check public denials. Set LEX_STAFF_TEST_STATE only for a disposable authenticated test account on an isolated hosted server. Lex renders Home before its reader loads. WoodBlock waits one second before showing its Lex loading notice.
+
+A passage, a topic and a search each have an address here, such as `#/lex/catalog/p-2026-11-09/4-10-3`, `#/lex/catalog/z/zoning-map` and `#/lex/catalog/find/ryder-street`. Lex builds them in [links.js](https://github.com/Town-of-Provincetown/lex/blob/production/prototype/src/links.js). Copy citation gives the address of a passage. Lex has no public address of its own: `/lex/` and `/lex/Lex.html` forward old links to the same place in WoodBlock.
 
 From Lex’s prototype directory, run `python src/build.py --pages-dir /path/to/empty/site`. Serve the resulting directory under /lex/, this site's files under /woodblock/ and Design System under /design-system/ on the same loopback origin. Run `TEST_ORIGIN=http://127.0.0.1:8474 CHROMIUM_EXECUTABLE=/usr/bin/chromium node scripts/lex-test.cjs` and `node scripts/lex-startup.cjs` with the same environment. For development or staging previews, mount the matching Lex artifact under /lex/development/ or /lex/staging/ as well.
 
-Under Town standard 7ef85bd both projects use Direct Alpha. Verify the Lex production PR and Pages publication first, including the manifest, kit handshake and standalone citations. Only then release the WoodBlock production PR. Lex Lean remains independent.
+Under Town standard 7ef85bd both projects use Direct Alpha. Verify the Lex production PR and Pages publication first, including the manifest, kit handshake and forwarded links. Only then release the WoodBlock production PR. Lex Lean remains independent.
 
 ## Public views, optional and disabled by default
 

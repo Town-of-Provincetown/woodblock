@@ -109,6 +109,7 @@ const integrations = [
     "logo": "prints/lex.svg",
     "family": "services",
     "root": "/lex/",
+    "direct": false,
     "unlisted": [
       {
         "id": "structure",

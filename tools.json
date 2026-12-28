@@ -10,7 +10,7 @@
   {"id": "agents", "family": "land", "name": "Agents", "task": "Connect your AI", "logo": "prints/agents.svg", "url": "https://town-of-provincetown.github.io/tools/agents/",
     "shell": {"root": "/tools/agents/", "mount": "/tools/", "sections": []}},
   {"id": "lex", "family": "services", "name": "Lex", "task": "Look up a bylaw", "logo": "prints/lex.svg", "url": "https://town-of-provincetown.github.io/lex/",
-    "shell": {"root": "/lex/",
+    "shell": {"root": "/lex/", "direct": false,
       "unlisted": [{"id": "structure", "name": "Structure", "template": "workspace"}],
       "sections": [
       {"id": "home", "name": "Home", "keywords": ["computational law", "Lean 4"]},
