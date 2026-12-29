@@ -257,6 +257,19 @@ const integrations = [
           "floats",
           "utilities"
         ]
+      },
+      {
+        "id": "ferry-barge",
+        "name": "Ferry Barge",
+        "template": "full",
+        "keywords": [
+          "Steel Ferry Barge",
+          "close-up",
+          "containers",
+          "flooding",
+          "buoyancy",
+          "welders"
+        ]
       }
     ]
   },
