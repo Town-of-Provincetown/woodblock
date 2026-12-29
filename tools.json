@@ -33,7 +33,12 @@
         {"id": "home", "name": "Timeline", "keywords": ["forecast", "gusts", "storm", "tide", "rain", "barometer", "weather history", "csv", "temperature"]}
       ]}},
   {"id": "water-level", "family": "water", "name": "Water Level", "task": "Check tides and surge", "logo": "prints/water-level.svg", "url": "https://town-of-provincetown.github.io/tools/water-level/"},
-  {"id": "macmillan", "family": "land", "name": "MacMillan Pier", "task": "Explore the pier in 3D", "logo": "prints/macmillan.svg", "url": "https://town-of-provincetown.github.io/macmillan/"},
+  {"id": "digital-twin", "family": "land", "name": "Digital Twin", "task": "Explore the town in 3D", "logo": "prints/macmillan.svg", "url": "https://town-of-provincetown.github.io/macmillan/",
+    "shell": {"root": "/macmillan/", "direct": false,
+      "unlisted": [{"id": "asset", "name": "Asset", "template": "full"}, {"id": "focus", "name": "Close-up", "template": "full"}],
+      "sections": [
+        {"id": "home", "name": "3D view", "template": "full", "keywords": ["MacMillan Pier", "structures", "buildings", "flood", "storm surge", "piles", "floats", "utilities"]}
+      ]}},
   {
     "id": "design-system", "family": "all", "name": "Design System", "task": "Try design patterns", "logo": "prints/design-system.svg", "url": "https://town-of-provincetown.github.io/design-system/",
     "shell": {

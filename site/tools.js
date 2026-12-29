@@ -31,8 +31,8 @@ const directory = [
     "logo": "prints/water-level.svg"
   },
   {
-    "id": "macmillan",
-    "name": "MacMillan Pier",
+    "id": "digital-twin",
+    "name": "Digital Twin",
     "logo": "prints/macmillan.svg"
   },
   {
@@ -219,6 +219,43 @@ const integrations = [
           "weather history",
           "csv",
           "temperature"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "digital-twin",
+    "name": "Digital Twin",
+    "logo": "prints/macmillan.svg",
+    "family": "land",
+    "root": "/macmillan/",
+    "direct": false,
+    "unlisted": [
+      {
+        "id": "asset",
+        "name": "Asset",
+        "template": "full"
+      },
+      {
+        "id": "focus",
+        "name": "Close-up",
+        "template": "full"
+      }
+    ],
+    "sections": [
+      {
+        "id": "home",
+        "name": "3D view",
+        "template": "full",
+        "keywords": [
+          "MacMillan Pier",
+          "structures",
+          "buildings",
+          "flood",
+          "storm surge",
+          "piles",
+          "floats",
+          "utilities"
         ]
       }
     ]

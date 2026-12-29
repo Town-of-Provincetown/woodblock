@@ -52,12 +52,18 @@ const board = (() => {
       const repo = model.repos[id]
       if (!repo) continue
       const add = (row, results) => list.push({...row, steps:results.map(r => ({...r, state:r.state || 'unknown'}))})
-      if (repo.projects) for (const p of repo.projects) {
-        if (p.hidden || p.id === 'bigboard') continue
-        add({id:p.id, name:p.name, open:p.work.map(w => w.length)},
-          [{...p.check, note:'Shared checks'}, ...p.stages.map(s => ({state:s.state, sha:s.head, at:s.run?.at, link:s.run?.link,
-            note:p.direct ? 'Publish and check the page' : 'Release and check the page'}))])
-      } else add({id, name:directory.find(t => t.id === id)?.name || (id === 'woodblock' ? 'WoodBlock' : id), open:repo.open},
+      if (repo.projects) {
+        for (const p of repo.projects) {
+          if (p.hidden || p.id === 'bigboard') continue
+          add({id:p.id, name:p.name, open:p.work.map(w => w.length)},
+            [{...p.check, note:'Shared checks'}, ...p.stages.map(s => ({state:s.state, sha:s.head, at:s.run?.at, link:s.run?.link,
+              note:p.direct ? 'Publish and check the page' : 'Release and check the page'}))])
+        }
+        continue
+      }
+      // Digital Twin keeps the repository name from when it was MacMillan Pier.
+      const tool = id === 'macmillan' ? 'digital-twin' : id
+      add({id:tool, name:directory.find(t => t.id === tool)?.name || (id === 'woodblock' ? 'WoodBlock' : id), open:repo.open},
         [{...repo.ci, sha:null, note:repo.ci.label}, ...repo.gates.map(g => ({...g, sha:g.head, note:g.gate}))])
     }
     const place = id => directory.findIndex(t => t.id === id) + 1 || (id === 'woodblock' ? 99 : 98)
