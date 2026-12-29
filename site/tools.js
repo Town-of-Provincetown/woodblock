@@ -259,6 +259,22 @@ const integrations = [
         ]
       },
       {
+        "id": "scenarios",
+        "name": "Scenarios",
+        "template": "full",
+        "keywords": [
+          "storm surge",
+          "flood",
+          "tide",
+          "wind",
+          "waves",
+          "sea level rise",
+          "2030",
+          "2050",
+          "2070"
+        ]
+      },
+      {
         "id": "ferry-barge",
         "name": "Ferry Barge",
         "template": "full",
