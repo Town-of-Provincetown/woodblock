@@ -89,5 +89,6 @@
   {"date":"2026-12-28","tool":"weather-station","note":"Weather Station now always opens inside WoodBlock, and other sites can show it with an embed address.","source":"tools@171542b7543774a8a4a67c82ec1bd8a2206bc327"},
   {"noImpact":"Opens Bid Manager inside WoodBlock with an address for each bid. The Bid Manager release carries the public note."},
   {"noImpact":"Adds shared parts that no published page uses yet.","source":"design-system@8197ec9c689bc08d5b0ca6321775590cbb28995d"},
-  {"date":"2026-12-28","tool":"bid-manager","note":"Use Bid Manager inside WoodBlock. Share a link to any bid, and read every screen more easily on a phone.","source":"tools@a561433bb79efafbcc4a1c7e9709b9712f0b374b"}
+  {"date":"2026-12-28","tool":"bid-manager","note":"Use Bid Manager inside WoodBlock. Share a link to any bid, and read every screen more easily on a phone.","source":"tools@a561433bb79efafbcc4a1c7e9709b9712f0b374b"},
+  {"noImpact":"Opens MacMillan Pier inside WoodBlock with an address for each asset. The MacMillan release carries the public note."}
 ]

@@ -224,6 +224,42 @@ const integrations = [
     ]
   },
   {
+    "id": "macmillan",
+    "name": "MacMillan Pier",
+    "logo": "prints/macmillan.svg",
+    "family": "land",
+    "root": "/macmillan/",
+    "direct": false,
+    "unlisted": [
+      {
+        "id": "asset",
+        "name": "Asset",
+        "template": "full"
+      },
+      {
+        "id": "focus",
+        "name": "Close-up",
+        "template": "full"
+      }
+    ],
+    "sections": [
+      {
+        "id": "home",
+        "name": "Pier in 3D",
+        "template": "full",
+        "keywords": [
+          "digital twin",
+          "pier",
+          "flood",
+          "storm surge",
+          "piles",
+          "floats",
+          "utilities"
+        ]
+      }
+    ]
+  },
+  {
     "id": "design-system",
     "name": "Design System",
     "logo": "prints/design-system.svg",
