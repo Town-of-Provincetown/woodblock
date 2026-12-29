@@ -88,11 +88,11 @@ Use `#/bid-manager` for the bids, then `/vendors` and `/users`. The unlisted `/b
 
 Serve this site, the Design System and the built tool at their live paths on one port. Then run `node scripts/bid-manager.cjs`.
 
-## MacMillan Pier
+## Digital Twin
 
-Use `#/macmillan` for the 3D pier. The unlisted `/asset` and `/focus` sections open one asset or one close-up, such as `#/macmillan/asset/elec-panel-thead`. The tool turns these into its own `?asset=` and `?focus=` addresses in [index.html](https://github.com/Town-of-Provincetown/macmillan/blob/production/index.html). Its plain address, `?asset=` and `?focus=` forward here. Shared views, the board, the 2D map, marks after # and a saved offline copy keep the tool's own address, because an address here cannot carry them.
+Use `#/digital-twin` for the 3D town. It was named MacMillan Pier, so its repository and own address are still `macmillan`. The unlisted `/asset` and `/focus` sections open one asset or one close-up, such as `#/digital-twin/asset/elec-panel-thead`. The tool turns these into its own `?asset=` and `?focus=` addresses in [index.html](https://github.com/Town-of-Provincetown/macmillan/blob/production/index.html). Its plain address, `?asset=` and `?focus=` forward here. Shared views, the board, the 2D map, marks after # and a saved offline copy keep the tool's own address, because an address here cannot carry them.
 
-Serve this site, the Design System and the built tool at their live paths on one port. Then run `node scripts/macmillan.cjs`. Software rendering is slow, so allow two minutes.
+Serve this site, the Design System and the built tool at their live paths on one port. Then run `node scripts/digital-twin.cjs`. Software rendering is slow, so allow two minutes.
 
 ## Lex
 

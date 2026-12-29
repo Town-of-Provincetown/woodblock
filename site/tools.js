@@ -31,8 +31,8 @@ const directory = [
     "logo": "prints/water-level.svg"
   },
   {
-    "id": "macmillan",
-    "name": "MacMillan Pier",
+    "id": "digital-twin",
+    "name": "Digital Twin",
     "logo": "prints/macmillan.svg"
   },
   {
@@ -224,8 +224,8 @@ const integrations = [
     ]
   },
   {
-    "id": "macmillan",
-    "name": "MacMillan Pier",
+    "id": "digital-twin",
+    "name": "Digital Twin",
     "logo": "prints/macmillan.svg",
     "family": "land",
     "root": "/macmillan/",
@@ -245,11 +245,12 @@ const integrations = [
     "sections": [
       {
         "id": "home",
-        "name": "Pier in 3D",
+        "name": "3D view",
         "template": "full",
         "keywords": [
-          "digital twin",
-          "pier",
+          "MacMillan Pier",
+          "structures",
+          "buildings",
           "flood",
           "storm surge",
           "piles",
