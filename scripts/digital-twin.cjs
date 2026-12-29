@@ -1,5 +1,5 @@
 // Digital Twin in WoodBlock: the 3D view fills the window under the header,
-// and an asset has its own address.
+// and an asset and a close-up have their own addresses.
 const assert = require('node:assert')
 const {chromium} = require('playwright')
 const origin = process.env.TEST_ORIGIN || 'http://127.0.0.1:8474'
@@ -38,6 +38,13 @@ async function check(width) {
     await shot('asset')
     await p.goBack()
     await p.waitForURL(url => url.hash === '#/digital-twin')
+
+    await p.goto(origin + '/woodblock/#/digital-twin/focus/ferryBarge')
+    await tool.getByRole('button', {name:'Mark damage'}).waitFor({timeout:30000})
+    await shot('close-up')
+    await tool.locator('.focus-view').getByRole('button', {name:/^(✕|Close)/}).first().click()
+    await p.waitForURL(url => url.hash === '#/digital-twin', {timeout:20000})
+    await tool.locator('.focus-view').waitFor({state:'detached'})
     assert.equal(await p.locator('.wb-fallback').count(), 0)
     assert.equal(await p.getByText('Open directly').count(), 0)
     assert.deepEqual(errors, [])
