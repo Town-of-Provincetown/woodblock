@@ -16,7 +16,7 @@ async function check(width) {
     const shot = name => shots && p.screenshot({path:`${shots}/${width}-${name}.png`})
 
     await p.goto(origin + '/woodblock/#/digital-twin')
-    await tool.getByRole('button', {name:'Inspect', exact:true}).waitFor({timeout:60000})
+    await tool.getByRole('button', {name:'Pier', exact:true}).waitFor({timeout:60000})
     await p.locator('.wb-progress').waitFor({state:'detached', timeout:9000})
     assert.equal(await p.locator('.wb-fallback').count(), 0)
     const box = await p.locator('main iframe').boundingBox()
@@ -25,7 +25,8 @@ async function check(width) {
     assert(await tool.locator('html').evaluate(e => e.scrollWidth <= innerWidth), 'overflows at ' + width)
     assert(await tool.locator('html').evaluate(() => document.fullscreenEnabled), 'Full screen is allowed')
     await shot('home')
-    await tool.getByRole('button', {name:'Inspect', exact:true}).click({timeout:60000})
+    await tool.locator('#btn-views:not([disabled])').waitFor({timeout:60000})
+    if (await tool.locator('#drawer.collapsed').count()) await tool.getByRole('button', {name:'Pier', exact:true}).click()
     await tool.locator('#drawer:not(.collapsed)').waitFor({timeout:60000})
     assert(await tool.locator('html').evaluate(e => e.scrollWidth <= innerWidth), 'tools overflow at ' + width)
     await shot('tools')
