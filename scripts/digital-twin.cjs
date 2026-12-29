@@ -100,7 +100,7 @@ async function check(width) {
     await at('#/digital-twin/scenarios/level950')
     await tool.locator('#compare-ryder').click()
     await at('#/digital-twin/scenarios/level950-ryder')
-    await tool.locator('#marine-wind-presets [data-wind-preset="ne30"]').click()
+    await tool.locator('#wind-presets [data-wind="45x30"], #marine-wind-presets [data-wind-preset="ne30"]').click()
     await at('#/digital-twin/scenarios/level950-wind45x30-ryder')
     await shot('scenario')
     await p.goBack()
