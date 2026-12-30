@@ -37,7 +37,8 @@
     "shell": {"root": "/macmillan/", "direct": false,
       "unlisted": [{"id": "asset", "name": "Asset", "template": "full"}, {"id": "focus", "name": "Close-up", "template": "full"}],
       "sections": [
-        {"id": "home", "name": "3D view", "template": "full", "keywords": ["MacMillan Pier", "structures", "buildings", "flood", "storm surge", "piles", "floats", "utilities"]}
+        {"id": "home", "name": "3D view", "template": "full", "keywords": ["MacMillan Pier", "structures", "buildings", "flood", "storm surge", "piles", "floats", "utilities"]},
+        {"id": "ferry-barge", "name": "Ferry Barge", "template": "full", "keywords": ["Steel Ferry Barge", "close-up", "containers", "flooding", "buoyancy", "welders"]}
       ]}},
   {
     "id": "design-system", "family": "all", "name": "Design System", "task": "Try design patterns", "logo": "prints/design-system.svg", "url": "https://town-of-provincetown.github.io/design-system/",
