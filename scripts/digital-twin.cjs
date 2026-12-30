@@ -127,6 +127,63 @@ async function check(width) {
     await browser.close()
   }
 }
-Promise.all([1440, 390].map(check))
+// The barge's flooding and damage marks are in its address, and a link opens them.
+async function links(width) {
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,
+    args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']})
+  try {
+    const open = async address => {
+      const context = await browser.newContext({viewport:{width, height:900}})
+      const p = await context.newPage()
+      p.on('pageerror', e => { throw e })
+      await p.goto(origin + address)
+      const tool = p.frameLocator('main iframe')
+      await tool.getByRole('button', {name:'Mark damage'}).waitFor({timeout:40000})
+      return {p, tool, at: hash => p.waitForURL(url => hash.test(url.hash), {timeout:15000})}
+    }
+    const own = await open('/woodblock/#/digital-twin/ferry-barge')
+    const flood = () => own.tool.locator('[data-act="flood"]').click()
+    await own.tool.locator('.fv-map [data-container="1"]').click()
+    await flood()
+    await own.at(/^#\/digital-twin\/ferry-barge\/wet1$/)
+    // Reloading keeps this browser's own barge, and changes still go in the address.
+    await own.p.reload()
+    await own.tool.locator('.fv-map [data-container="4"]').click({timeout:40000})
+    await flood()
+    await own.at(/\/ferry-barge\/wet14$/)
+    await flood()
+    await own.at(/\/ferry-barge\/wet1$/)
+    // Opening the plain address brings them back.
+    await own.p.goto(origin + '/woodblock/')
+    await own.p.goto(origin + '/woodblock/#/digital-twin/ferry-barge')
+    await own.at(/\/ferry-barge\/wet1$/)
+    await own.p.goBack()
+    await own.p.waitForURL(url => !url.hash, {timeout:15000})
+
+    // Someone else's link, with a note longer than an ordinary address, in the old and new forms.
+    const note = 'Hole <b>"4 in"</b> é ' + 'x'.repeat(150)
+    const marks = Buffer.from(JSON.stringify([{c:4, f:'bottom', a:11.5, b:25.3, n:note}])).toString('base64url')
+    const old = '/macmillan/?focus=ferryBarge#marks=' + marks + '&wet=4&side=0'
+    const code = marks.replaceAll('-', '-0').replaceAll('_', '-1')
+    const link = '/woodblock/#/digital-twin/ferry-barge/wet4-noside/' + code
+    for (const address of origin.startsWith('https:') ? [old, link] : [link]) {
+      const sent = await open(address)
+      await sent.at(new RegExp('/wet4-noside/' + code + '$'))
+      await sent.tool.locator('.fv-map [data-container="4"]').click()
+      await sent.tool.locator('[data-mark="0"]').first().click()
+      assert.equal(await sent.tool.locator('[name="note"]').inputValue(), note)
+      assert.equal(await sent.tool.locator('html').evaluate(() =>
+        localStorage.getItem('macmillan.focus.ferryBarge.marks')), null, 'A link leaves this browser alone')
+      await sent.p.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+      await sent.tool.locator('[data-act="copy"]').click()
+      if (address === link) shots && await sent.p.screenshot({path:`${shots}/${width}-barge-link.png`})
+      await sent.tool.locator('.fv-close').click()
+      await sent.p.waitForURL(url => url.hash === '#/digital-twin', {timeout:20000})
+    }
+  } finally {
+    await browser.close()
+  }
+}
+Promise.all([1440, 390].flatMap(width => [check(width), links(width)]))
   .then(() => console.log('Digital Twin: ok'))
   .catch(e => { console.error(e); process.exit(1) })

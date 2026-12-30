@@ -34,7 +34,7 @@ Run `CHROMIUM_EXECUTABLE=/usr/bin/chromium node scripts/home-cache-test.cjs` to 
 
 ## Messages
 
-Every message has version 1, tool equal to the registered ID and type as below. Use the exact origin for postMessage. Check origin, source window, version, tool and payload before acting. Paths are slash-separated alphanumeric or hyphen segments, at most three segments and 160 characters. A request is a shell-issued integer.
+Every message has version 1, tool equal to the registered ID and type as below. Use the exact origin for postMessage. Check origin, source window, version, tool and payload before acting. Paths are slash-separated alphanumeric or hyphen segments, at most three segments and 2000 characters. A request is a shell-issued integer.
 
 | Direction | Type | Payload and effect |
 | --- | --- | --- |
@@ -90,7 +90,7 @@ Serve this site, the Design System and the built tool at their live paths on one
 
 ## Digital Twin
 
-Use `#/digital-twin` for the 3D town. It was named MacMillan Pier, so its repository and own address are still `macmillan`. `#/digital-twin/ferry-barge` opens the close-up of the Steel Ferry Barge. `#/digital-twin/scenarios` opens the scenarios. The address follows the settings, such as `#/digital-twin/scenarios/level950-rain20-ryder` for 9.50 ft NAVD88 and 2 inches of rain an hour with the Ryder project. The unlisted `/asset` section opens one asset, such as `#/digital-twin/asset/elec-panel-thead`. The unlisted `/focus` section keeps older close-up links working. Opening or closing one of these inside the tool changes the address here. The tool turns these into its own `?asset=`, `?focus=` and `?scenarios=` addresses in [index.html](https://github.com/Town-of-Provincetown/macmillan/blob/production/index.html). Its plain address and these three forward here. Old `?view=` links and marks after # keep the tool's own address, because an address here cannot carry them.
+Use `#/digital-twin` for the 3D town. It was named MacMillan Pier, so its repository and own address are still `macmillan`. `#/digital-twin/ferry-barge` opens the close-up of the Steel Ferry Barge. `#/digital-twin/scenarios` opens the scenarios. The address follows the settings, such as `#/digital-twin/scenarios/level950-rain20-ryder` for 9.50 ft NAVD88 and 2 inches of rain an hour with the Ryder project. The unlisted `/asset` section opens one asset, such as `#/digital-twin/asset/elec-panel-thead`. The unlisted `/focus` section keeps older close-up links working. Opening or closing one of these inside the tool changes the address here. The tool turns these into its own `?asset=`, `?focus=` and `?scenarios=` addresses in [index.html](https://github.com/Town-of-Provincetown/macmillan/blob/production/index.html). Its plain address and these three forward here. The barge's address also follows its flooding and damage marks, such as `#/digital-twin/ferry-barge/wet14` for containers 1 and 4 flooded. Notes on marks are in that address, so a shared link shows them. Older barge links with marks after # forward here too. Old `?view=` links keep the tool's own address.
 
 Serve this site, the Design System and the built tool at their live paths on one port. Then run `node scripts/digital-twin.cjs`. Software rendering is slow, so allow two minutes.
 

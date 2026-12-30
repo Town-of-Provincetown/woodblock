@@ -331,7 +331,7 @@ function load(state) {
     },1000)
   } else main.replaceChildren(frame,progress)
 }
-const validPath = path => typeof path === 'string' && path.length <= 160 && /^[a-z0-9-]+(?:\/[a-z0-9-]+){0,2}$/i.test(path)
+const validPath = path => typeof path === 'string' && path.length <= 2000 && /^[a-z0-9-]+(?:\/[a-z0-9-]+){0,2}$/i.test(path)
 // Preserve bookmarked staff routes without listing them. The tool server
 // authenticates the user and authorizes access independently.
 function findSection(tool,id) {
