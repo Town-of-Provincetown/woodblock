@@ -1,9 +1,11 @@
 // Digital Twin in WoodBlock: the 3D view fills the window under the header,
-// and an asset and a close-up have their own addresses.
+// and an asset and the Ferry Barge have their own addresses.
 const assert = require('node:assert')
 const {chromium} = require('playwright')
 const origin = process.env.TEST_ORIGIN || 'http://127.0.0.1:8474'
 const shots = process.env.SCREENSHOTS
+
+const closed = tool => tool.locator('#inspector:not(.open)').waitFor({state:'attached', timeout:20000})
 
 async function check(width) {
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,
@@ -40,16 +42,15 @@ async function check(width) {
 
     await p.goto(origin + '/woodblock/#/digital-twin/focus/ferryBarge')
     await tool.getByRole('button', {name:'Mark damage'}).waitFor({timeout:30000})
-    await shot('close-up')
-    await tool.locator('.focus-view').getByRole('button', {name:/^(✕|Close)/}).first().click()
+    await shot('barge')
+    await tool.locator('#insp-close').click()
     await p.waitForURL(url => url.hash === '#/digital-twin', {timeout:20000})
-    await tool.locator('.focus-view').waitFor({state:'detached'})
+    await closed(tool)
 
     // Opening the barge from the tool's own menu moves the address and the
-    // heading, and keeps the 3D view running underneath.
+    // heading, and keeps the same 3D view.
     const at = hash => p.waitForURL(url => url.hash === hash, {timeout:20000})
     const heading = text => p.locator('#page', {hasText:text}).waitFor()
-    const view = tool.locator('.focus-view')
     const barge = tool.getByRole('button', {name:'Mark damage'})
     await p.goto(origin + '/woodblock/')
     await p.goto(origin + '/woodblock/#/digital-twin')
@@ -61,22 +62,51 @@ async function check(width) {
     await at('#/digital-twin/ferry-barge')
     await heading('Ferry Barge')
     await shot('from-views')
-    await view.getByRole('button', {name:/^(✕|Close)/}).first().click()
+    await tool.locator('#insp-close').click()
     await at('#/digital-twin')
     await heading('3D view')
-    await view.waitFor({state:'detached'})
+    await closed(tool)
     await p.goBack()
     await barge.waitFor({timeout:30000})
     await at('#/digital-twin/ferry-barge')
     await p.goBack()
     await at('#/digital-twin')
-    await view.waitFor({state:'detached'})
+    await closed(tool)
     await p.locator('#sections summary').click()
     await p.locator('#sections').getByRole('link', {name:'Ferry Barge', exact:true}).click()
     await barge.waitFor({timeout:30000})
     await heading('Ferry Barge')
     await p.goBack()
-    await view.waitFor({state:'detached'})
+    await closed(tool)
+
+    // A click on the barge or zooming in to it shows the same controls. Zooming out hides them.
+    const camera = (radius, x) => tool.locator('html').evaluate((_, [radius, x]) => {
+      const {sceneCtx:{controls:c, camera}, pier:{barge}} = window.__PTOWN_APP__
+      c.tTarget.copy(barge.root.localToWorld(c.tTarget.clone().set(x, 2, 22)))
+      c.target.copy(c.tTarget)
+      c.radius = c.tRadius = radius
+      c.phi = c.tPhi = .5
+      c.updateCamera()
+      const at = barge.root.localToWorld(c.target.clone().set(43, 14, 22)).project(camera)
+      return {x:(at.x + 1) / 2 * innerWidth, y:(1 - at.y) / 2 * innerHeight}
+    }, [radius, x])
+    await tool.locator('html').evaluate(async () => { while (!window.__PTOWN_APP__) await new Promise(r => setTimeout(r, 200)) })
+    await camera(900, 43)
+    await p.waitForTimeout(3000) // The controls come back only after a frame from farther away.
+    await camera(150, 43)
+    await barge.waitFor({timeout:20000})
+    await at('#/digital-twin/ferry-barge')
+    await camera(900, 43)
+    await closed(tool)
+    await at('#/digital-twin')
+    if (await tool.locator('#drawer:not(.collapsed)').count()) await tool.getByRole('button', {name:'Pier', exact:true}).click()
+    const point = await camera(400, 43)
+    await tool.locator('canvas').first().click({position:point})
+    await barge.waitFor({timeout:20000})
+    await at('#/digital-twin/ferry-barge')
+    await tool.locator('#insp-close').click()
+    await camera(900, 43)
+    await at('#/digital-twin')
 
     // The same for an asset, found by search.
     await tool.locator('#town-search-input').fill('T-Head')
@@ -143,22 +173,21 @@ async function links(width) {
     }
     const own = await open('/woodblock/#/digital-twin/ferry-barge')
     const flood = () => own.tool.locator('[data-act="flood"]').click()
-    await own.tool.locator('.fv-map [data-container="1"]').click()
+    await own.tool.locator('.inspector [data-container="1"]').click()
     await flood()
     await own.at(/^#\/digital-twin\/ferry-barge\/wet1$/)
-    // Reloading keeps this browser's own barge, and changes still go in the address.
+    // Reloading keeps it, and changes still go in the address.
     await own.p.reload()
-    await own.tool.locator('.fv-map [data-container="4"]').click({timeout:40000})
+    await own.tool.locator('.inspector [data-container="4"]').click({timeout:40000})
     await flood()
     await own.at(/\/ferry-barge\/wet14$/)
     await flood()
     await own.at(/\/ferry-barge\/wet1$/)
-    // Opening the plain address brings them back.
+    // Flooding lives in the address, so the plain address opens a dry barge.
     await own.p.goto(origin + '/woodblock/')
     await own.p.goto(origin + '/woodblock/#/digital-twin/ferry-barge')
-    await own.at(/\/ferry-barge\/wet1$/)
-    await own.p.goBack()
-    await own.p.waitForURL(url => !url.hash, {timeout:15000})
+    await own.tool.locator('.inspector [data-container="1"]').click({timeout:40000})
+    await own.tool.getByRole('button', {name:'Show flooded'}).waitFor()
 
     // Someone else's link, with a note longer than an ordinary address, in the old and new forms.
     const note = 'Hole <b>"4 in"</b> é ' + 'x'.repeat(150)
@@ -169,7 +198,7 @@ async function links(width) {
     for (const address of origin.startsWith('https:') ? [old, link] : [link]) {
       const sent = await open(address)
       await sent.at(new RegExp('/wet4-noside/' + code + '$'))
-      await sent.tool.locator('.fv-map [data-container="4"]').click()
+      await sent.tool.locator('.inspector [data-container="4"]').click()
       await sent.tool.locator('[data-mark="0"]').first().click()
       assert.equal(await sent.tool.locator('[name="note"]').inputValue(), note)
       assert.equal(await sent.tool.locator('html').evaluate(() =>
@@ -177,7 +206,7 @@ async function links(width) {
       await sent.p.context().grantPermissions(['clipboard-read', 'clipboard-write'])
       await sent.tool.locator('[data-act="copy"]').click()
       if (address === link) shots && await sent.p.screenshot({path:`${shots}/${width}-barge-link.png`})
-      await sent.tool.locator('.fv-close').click()
+      await sent.tool.locator('#insp-close').click()
       await sent.p.waitForURL(url => url.hash === '#/digital-twin', {timeout:20000})
     }
   } finally {
