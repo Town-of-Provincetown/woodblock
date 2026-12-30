@@ -92,5 +92,6 @@
   {"date":"2026-12-28","tool":"bid-manager","note":"Use Bid Manager inside WoodBlock. Share a link to any bid, and read every screen more easily on a phone.","source":"tools@a561433bb79efafbcc4a1c7e9709b9712f0b374b"},
   {"noImpact":"Opens Digital Twin, formerly MacMillan Pier, inside WoodBlock with an address for each asset. Its own release carries the public note."},
   {"date":"2026-12-29","tool":"data-catalog","note":"Find and open engineering drawings in the Data Catalog, starting with the Steel Ferry Barge at MacMillan Pier.","source":"data-catalog@3088b374e2f6343cefda14b3cdb4b9da689c9f59"},
-  {"date":"2026-12-29","tool":"digital-twin","note":"MacMillan Pier is now Digital Twin, and it opens inside WoodBlock. Link straight to a piece of pier equipment.","source":"macmillan@42a944b1c4ecd27e2445b359d08ebf7170b728f9"}
+  {"date":"2026-12-29","tool":"digital-twin","note":"MacMillan Pier is now Digital Twin, and it opens inside WoodBlock. Link straight to a piece of pier equipment.","source":"macmillan@42a944b1c4ecd27e2445b359d08ebf7170b728f9"},
+  {"date":"2026-12-29","tool":"data-catalog","note":"Open the 2003 MacMillan Pier as-built drawings and the 2018 marina design drawings in the Data Catalog.","source":"data-catalog@b0b81f105f53279e73622bddf62993ad4336e7de"}
 ]
