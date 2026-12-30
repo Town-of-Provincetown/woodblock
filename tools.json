@@ -38,6 +38,7 @@
       "unlisted": [{"id": "asset", "name": "Asset", "template": "full"}, {"id": "focus", "name": "Close-up", "template": "full"}],
       "sections": [
         {"id": "home", "name": "3D view", "template": "full", "keywords": ["MacMillan Pier", "structures", "buildings", "flood", "storm surge", "piles", "floats", "utilities"]},
+        {"id": "scenarios", "name": "Scenarios", "template": "full", "keywords": ["storm surge", "flood", "tide", "wind", "waves", "sea level rise", "2030", "2050", "2070"]},
         {"id": "ferry-barge", "name": "Ferry Barge", "template": "full", "keywords": ["Steel Ferry Barge", "close-up", "containers", "flooding", "buoyancy", "welders"]}
       ]}},
   {
