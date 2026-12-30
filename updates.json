@@ -96,5 +96,7 @@
   {"date":"2026-12-29","tool":"data-catalog","note":"Open the 2003 MacMillan Pier as-built drawings and the 2018 marina design drawings in the Data Catalog.","source":"data-catalog@b0b81f105f53279e73622bddf62993ad4336e7de"},
   {"noImpact":"Lists the Ferry Barge close-up in the Digital Twin menu. Its own release carries the public note."},
   {"noImpact":"Lists Scenarios in the Digital Twin menu. Its own release carries the public note."},
-  {"noImpact":"Allows longer addresses, for damage marks in Digital Twin links. The tool's release carries the public note."}
+  {"noImpact":"Allows longer addresses, for damage marks in Digital Twin links. The tool's release carries the public note."},
+  {"date":"2026-12-30","tool":"digital-twin","note":"Digital Twin is simpler, with a Pier screen and a Scenarios screen. Scenarios shows estimated waves for any wind and water level, and compares two settings side by side.","source":"macmillan@b12e4d55ca1ad7c67ff6880ec3d43bdf2ef52c14"},
+  {"noImpact":"Allows longer WoodBlock addresses for a later Digital Twin release.","source":"design-system@a125fda26dbba286de3ba2d8bae4a5d014a8e6b8"}
 ]
